@@ -50,57 +50,24 @@ export default function BountyDetailsPage() {
     return (
       <div className="flex flex-col w-full h-full place-content-center items-center py-12 px-4 gap-8">
         <h1 className="sr-only">Bounty Details</h1>
-        <div className="flex flex-col w-full max-w-2xl h-fit gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] w-full max-w-6xl h-fit gap-8">
           {queryStatus === "complete" && bounty ? (
             <>
-              <BountyCard bounty={bounty} />
-              <BountyFunding bounty={bounty} refresh={refreshFunding}>
-                {(fundingAction) => (
-                  <BountyActions
-                    bounty={bounty}
-                    refresh={refreshBounty}
-                    refreshEngagement={refreshEngagement}
-                    availableActions={availableActions}
-                    isAuthenticated={isAuthenticated}
-                    fundingAction={fundingAction}
-                  />
-                )}
-              </BountyFunding>
-              <div
-                role="group"
-                aria-label="Bounty views"
-                className="flex w-full flex-col sm:flex-row flex-wrap justify-center items-center border-y border-border py-2 mt-4"
-              >
-                {(
-                  [
-                    ["overview", "Overview"],
-                    ["engagement", "Engagement"],
-                    ["activity", "Activity"],
-                    ["funding", "Funding"],
-                    ["comments", "Comments"],
-                  ] as const
-                ).map(([value, label], index) => (
-                  <Fragment key={label}>
-                    {index > 0 ? (
-                      <span
-                        aria-hidden="true"
-                        className="text-border hidden md:inline"
-                      >
-                        •
-                      </span>
-                    ) : null}
-                    <Button
-                      variant="textual"
-                      size="md"
-                      aria-pressed={view === value}
-                      onClick={() => setView(value)}
-                    >
-                      {label}
-                    </Button>
-                  </Fragment>
-                ))}
-              </div>
-              {view === "overview" ? (
+              <div className="flex flex-col gap-4 min-w-0">
+                <BountyCard bounty={bounty} />
+                <BountyFunding bounty={bounty} refresh={refreshFunding}>
+                  {(fundingAction) => (
+                    <BountyActions
+                      bounty={bounty}
+                      refresh={refreshBounty}
+                      refreshEngagement={refreshEngagement}
+                      availableActions={availableActions}
+                      isAuthenticated={isAuthenticated}
+                      fundingAction={fundingAction}
+                    />
+                  )}
+                </BountyFunding>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <InfoSection title="Goal">
                     <GoalCategory bounty={bounty} />
@@ -114,7 +81,6 @@ export default function BountyDetailsPage() {
                     <BeatmapRequirement bounty={bounty} />
                   </InfoSection>
                 </div>
-              ) : view === "engagement" ? (
                 <div className="grid grid-cols-2 w-full gap-4">
                   <UserStatsCardContainer cols={1} size="lg">
                     <StatContainer
@@ -139,20 +105,66 @@ export default function BountyDetailsPage() {
                     />
                   </UserStatsCardContainer>
                 </div>
-              ) : view === "activity" ? (
-                <InfoSection title="Activity">
-                  <p>Activity feed coming soon.</p>
-                </InfoSection>
-              ) : view === "funding" ? (
-                <BountyFundingBreakdown
-                  bountyId={bounty.id}
-                  rewardBp={bounty.rewardBp}
-                />
-              ) : (
-                <InfoSection title="Comments">
-                  <p>Comments coming soon.</p>
-                </InfoSection>
-              )}
+              </div>
+              <div className="flex flex-col gap-4 min-w-0">
+                <div
+                  role="group"
+                  aria-label="Bounty views"
+                  className="flex w-full flex-col sm:flex-row flex-wrap justify-center items-center bg-surface rounded border border-border"
+                >
+                  {(
+                    [
+                      ["activity", "Activity"],
+                      ["funding", "Funding"],
+                      ["comments", "Comments"],
+                    ] as const
+                  ).map(([value, label], index) => (
+                    <Fragment key={label}>
+                      {index > 0 ? (
+                        <span
+                          aria-hidden="true"
+                          className="text-border hidden md:inline"
+                        >
+                          •
+                        </span>
+                      ) : null}
+                      <Button
+                        variant="textual"
+                        size="md"
+                        aria-pressed={view === value}
+                        onClick={() => setView(value)}
+                      >
+                        {label}
+                      </Button>
+                    </Fragment>
+                  ))}
+                </div>
+                {view === "activity" ? (
+                  <div className="grid grid-cols-1 gap-4">
+                    <div className="flex flex-col items-center">
+                      <h2 className="sr-only">Recent Attempts</h2>
+                      <p className="text-xs italic w-full text-center text-foreground-muted">
+                        Recent recorded attempts from hunters on this bounty
+                      </p>
+                    </div>
+                    <div className="flex flex-col items-center">
+                      <h2 className="sr-only">Recent Activity</h2>
+                      <p className="text-xs italic w-full text-center text-foreground-muted">
+                        Bounty activity feed
+                      </p>
+                    </div>
+                  </div>
+                ) : view === "funding" ? (
+                  <BountyFundingBreakdown
+                    bountyId={bounty.id}
+                    rewardBp={bounty.rewardBp}
+                  />
+                ) : (
+                  <InfoSection title="Comments">
+                    <p>Comments coming soon.</p>
+                  </InfoSection>
+                )}
+              </div>
             </>
           ) : null}
           {queryStatus === "loading" ? <p>Loading bounty...</p> : null}

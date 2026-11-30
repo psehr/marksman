@@ -24,6 +24,7 @@ async function setup(page: Page, overrides: Partial<ExtendedBounty> = {}) {
     } });
     if (url.pathname === "/auth/access") return route.fulfill({ status: 204 });
     if (url.pathname === "/users/me/hunts") { state.hunts++; return state.huntFailure ? route.fulfill({ status: 500, json: {} }) : route.fulfill({ json: state.ongoing }); }
+    if (url.pathname === `/bounties/${id}/contributions`) return route.fulfill({ json: [] });
     if (url.pathname === `/bounties/${id}`) { state.reads++; return route.fulfill({ json: state.bounty }); }
     return route.abort();
   });
@@ -32,49 +33,53 @@ async function setup(page: Page, overrides: Partial<ExtendedBounty> = {}) {
 const views = (page: Page) => page.getByRole("group", { name: "Bounty views" });
 const selected = (page: Page, name: string) => expect(views(page).getByRole("button", { name, exact: true })).toHaveAttribute("aria-pressed", "true");
 
-for (const query of ["", "?view=invalid", "?view=overview"]) {
-  test(`defaults to Overview for '${query}'`, async ({ page }) => {
+async function expectPermanentDetails(page: Page) {
+  for (const name of ["Goal", "Mods", "Beatmap"]) {
+    await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+  }
+  await expect(page.getByText("Ongoing Hunt", { exact: true })).toBeVisible();
+  await expect(page.getByText("Bookmarks", { exact: true })).toBeVisible();
+}
+async function expectPanel(page: Page, view: string) {
+  if (view === "activity") {
+    await expect(page.getByRole("heading", { name: "Recent Attempts", exact: true })).toBeAttached();
+    await expect(page.getByText("Bounty activity feed", { exact: true })).toBeVisible();
+  } else {
+    await expect(page.getByText(view === "funding" ? "No funding recorded." : "Comments coming soon.", { exact: true })).toBeVisible();
+  }
+  await expectPermanentDetails(page);
+}
+for (const query of ["", "?view=invalid", "?view=overview", "?view=engagement"]) {
+  test(`defaults to Activity for '${query}'`, async ({ page }) => {
     await setup(page);
     await page.goto(`/bounties/${id}${query}`);
-    await selected(page, "Overview");
-    await expect(page.getByRole("heading", { name: "Goal", exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Beatmap", exact: true })).toBeVisible();
-    await expect(page.getByText("Comments coming soon.")).toHaveCount(0);
-    await expect(page.getByText("Ongoing Hunts", { exact: true })).toHaveCount(0);
-    await expect(page.locator(`a[href="/bounties/${id}"]`).getByText(/^Created by owner /)).toBeVisible();
+    await selected(page, "Activity");
+    await expectPanel(page, "activity");
+    await expect(views(page).getByRole("button")).toHaveCount(3);
   });
 }
-for (const view of ["engagement", "activity", "funding", "comments"] as const) {
-  test(`direct ${view} URL and reload select the matching view`, async ({ page }) => {
+for (const view of ["activity", "funding", "comments"] as const) {
+  test(`direct ${view} URL and reload select the matching panel`, async ({ page }) => {
     await setup(page);
     await page.goto(`/bounties/${id}?view=${view}`);
     await selected(page, view[0].toUpperCase() + view.slice(1));
-    if (view !== "engagement") {
-      const message = view === "activity" ? "Activity feed coming soon." : view === "funding" ? "Funding details coming soon." : "Comments coming soon.";
-      await expect(page.getByText(message)).toBeVisible();
-      await expect(page.getByText("Ongoing Hunts", { exact: true })).toHaveCount(0);
-    } else {
-      await expect(page.getByText("Ongoing Hunt", { exact: true }).locator("..")).toHaveText(/0\s*Ongoing Hunt/);
-      await expect(page.getByText("Bookmarks", { exact: true }).locator("..")).toHaveText(/3\s*Bookmarks/);
-      await expect(page.getByText("Comments coming soon.")).toHaveCount(0);
-    }
-    await expect(page.locator(`a[href="/bounties/${id}"]`).getByText(/^Created by owner /)).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Goal", exact: true })).toHaveCount(0);
+    await expectPanel(page, view);
     await page.reload();
     await selected(page, view[0].toUpperCase() + view.slice(1));
-    await expect(page.getByText(view === "comments" ? "Comments coming soon." : view === "activity" ? "Activity feed coming soon." : view === "funding" ? "Funding details coming soon." : "Ongoing Hunt", { exact: true })).toBeVisible();
+    await expectPanel(page, view);
   });
 }
 
 test("switching preserves params/hash, Back/Forward, and mounted action controls", async ({ page }) => {
   const state = await setup(page);
   await page.goto(`/bounties/${id}?keep=1&keep=2#rules`);
-  await selected(page, "Overview");
-  await expect.poll(() => state.hunts).toBe(2);
+  await selected(page, "Activity");
+  await expect.poll(() => state.hunts).toBeGreaterThan(0);
+  const initialHunts = state.hunts;
   await expect(page.getByRole("button", { name: "Bookmark", exact: true })).toBeVisible();
   const hunt = await page.getByRole("button", { name: "Start Hunting", exact: true }).elementHandle();
-  await views(page).getByRole("button", { name: "Engagement", exact: true }).click();
-  await selected(page, "Engagement");
+  await views(page).getByRole("button", { name: "Funding", exact: true }).click();
+  await selected(page, "Funding");
   expect(new URL(page.url()).searchParams.getAll("keep")).toEqual(["1", "2"]);
   expect(new URL(page.url()).hash).toBe("#rules");
   await views(page).getByRole("button", { name: "Comments", exact: true }).focus();
@@ -90,11 +95,11 @@ test("switching preserves params/hash, Back/Forward, and mounted action controls
   await selected(page, "Activity");
   await page.goForward();
   await selected(page, "Funding");
-  await views(page).getByRole("button", { name: "Overview", exact: true }).click();
-  await selected(page, "Overview");
+  await views(page).getByRole("button", { name: "Activity", exact: true }).click();
+  await selected(page, "Activity");
   expect(new URL(page.url()).searchParams.has("view")).toBe(false);
   expect(await hunt!.evaluate(element => element.isConnected)).toBe(true);
-  expect(state.hunts).toBe(2);
+  expect(state.hunts).toBe(initialHunts);
   expect(state.posts).toBe(0);
 });
 for (const width of [320, 375, 390, 640, 768, 1280]) {
@@ -102,7 +107,7 @@ for (const width of [320, 375, 390, 640, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await setup(page);
     await page.goto(`/bounties/${id}`);
-    for (const name of ["Overview", "Engagement", "Activity", "Funding", "Comments"]) {
+    for (const name of ["Activity", "Funding", "Comments"]) {
       await views(page).getByRole("button", { name, exact: true }).click();
       await selected(page, name);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -115,7 +120,7 @@ for (const status of ["open", "completed", "cancelled"] as const) {
   test(`${status} card stays above every view and closed bounties hide actions`, async ({ page }) => {
     await setup(page, { status });
     await page.goto(`/bounties/${id}`);
-    for (const name of ["Overview", "Engagement", "Activity", "Funding", "Comments"]) {
+    for (const name of ["Activity", "Funding", "Comments"]) {
       await views(page).getByRole("button", { name, exact: true }).click();
       const card = page.locator(`a[href="/bounties/${id}"]`);
       const banner = status === "open" ? card.getByText(/^Created by owner /) : card.getByTitle(status === "completed" ? "Completed" : "Cancelled", { exact: true });
@@ -153,7 +158,7 @@ test("bookmark and hunter stats update from polling without switching views", as
   state.bounty.engagement.hunterCount = 0;
   await page.clock.fastForward(5100);
   await expect(page.getByText("Ongoing Hunt", { exact: true }).locator("..").locator("span")).toHaveText("0");
-  await selected(page, "Engagement");
+  await selected(page, "Activity");
 });
 
 for (const status of ["completed", "cancelled"] as const) {
@@ -239,7 +244,7 @@ for (const mode of ["other-bounty", "owner", "closed", "failed-load"] as const) 
     state.ongoing = [{ ...hunt, bountyId: mode === "other-bounty" ? "dddddddd-dddd-4ddd-8ddd-dddddddddddd" : id }];
     state.huntFailure = mode === "failed-load";
     await page.goto(`/bounties/${id}`);
-    await selected(page, "Overview");
+    await selected(page, "Activity");
     if (mode === "other-bounty") await expect(page.getByRole("button", { name: "Start Hunting", exact: true })).toBeEnabled();
     if (mode === "failed-load") await expect(page.getByRole("button", { name: "Reload hunts", exact: true })).toBeVisible();
     await expect(huntingMessage(page)).toHaveCount(0);

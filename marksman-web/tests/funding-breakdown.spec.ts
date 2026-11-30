@@ -36,6 +36,7 @@ for (const width of [320, 390, 640, 768, 1280]) {
         && Math.min(box.y + box.height, amountBox.y + amountBox.height) > Math.max(box.y, amountBox.y);
       expect(overlap, 'amount must not overlap username or avatar').toBe(false);
     }
+    await amount.scrollIntoViewIfNeeded();
     const centerHitsLink = await amount.evaluate(el => {
       const box = el.getBoundingClientRect();
       return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)?.closest('a')?.getAttribute('href');
@@ -142,7 +143,7 @@ test('leaving Funding discards the old response and reopening reads fresh data',
   await page.goto(`/bounties/${bounty.id}?view=funding`);
   await expect(page.getByText('Loading funding...', { exact: true })).toBeVisible();
   await expect.poll(() => reads).toBe(1);
-  await page.getByRole('button', { name: 'Overview', exact: true }).click();
+  await page.getByRole('button', { name: 'Activity', exact: true }).click();
   await page.getByRole('button', { name: 'Funding', exact: true }).click();
   const row = page.locator('li').filter({ has: fundingLink(page) });
   await expect(row).toContainText('100');
