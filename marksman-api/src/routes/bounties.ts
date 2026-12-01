@@ -2,6 +2,7 @@ import { Router } from "express";
 import { db } from "../db";
 import { findBountyById, listBounties } from "../db/bounties";
 import {
+  bountyAttemptListQuerySchema,
   bountyCompletionRequestSchema,
   bountyContributionRequestSchema,
   bountySearchQuerySchema,
@@ -45,6 +46,7 @@ import {
   contributeToBounty,
   getBountyFundingBreakdown,
 } from "../services/bounty-contributions";
+import { getBountyAttempts } from "../services/bounty-attempts";
 
 export const bountiesRouter = Router();
 
@@ -216,6 +218,43 @@ bountiesRouter.get("/:id/contributions", async (req, res) => {
   try {
     const breakdown = await getBountyFundingBreakdown(parsed.data);
     return res.json(breakdown);
+  } catch (error) {
+    if (error instanceof BountyNotFoundError) {
+      return res.status(404).json({
+        code: "BOUNTY_NOT_FOUND",
+        error: error.message,
+      });
+    }
+    throw error;
+  }
+});
+
+bountiesRouter.get("/:id/attempts", async (req, res) => {
+  const parsed = uuidSchema.safeParse(req.params.id);
+
+  if (!parsed.success) {
+    return res.status(400).json({
+      code: "MALFORMED_BOUNTY_ID",
+      error: "Malformed bounty ID",
+    });
+  }
+
+  const parsedQuery = bountyAttemptListQuerySchema.safeParse(req.query);
+
+  if (!parsedQuery.success) {
+    return res.status(400).json({
+      code: "MALFORMED_ATTEMPT_LIST_QUERY",
+      error:
+        "Malformed bounty attempts list query, please provide a valid page.",
+    });
+  }
+
+  try {
+    const attempts = await getBountyAttempts(
+      parsed.data,
+      parsedQuery.data.page,
+    );
+    return res.json(attempts);
   } catch (error) {
     if (error instanceof BountyNotFoundError) {
       return res.status(404).json({
@@ -601,12 +640,10 @@ bountiesRouter.post(
           .json({ code: "BOUNTY_REWARD_LIMIT", error: error.message });
       }
       if (error instanceof ContributionIdempotencyConflictError) {
-        return res
-          .status(409)
-          .json({
-            code: "CONTRIBUTION_IDEMPOTENCY_CONFLICT",
-            error: error.message,
-          });
+        return res.status(409).json({
+          code: "CONTRIBUTION_IDEMPOTENCY_CONFLICT",
+          error: error.message,
+        });
       }
       if (error instanceof InsufficientBpError) {
         return res

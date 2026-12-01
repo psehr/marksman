@@ -13,7 +13,8 @@ are marked until deployment is confirmed. Deployment names increment as
 
 - 84b286d — feat: search beatmaps by text, ID or URL in bounty creation, with three mapsets per page and selectable difficulties ordered easiest first.
 - 163affe — feat: add a paginated beatmap search API returning eligible osu!standard difficulties.
-- feat: add a responsive side panel to bounty details for Activity, Funding and Comments, with permanent bounty information and compact funding rows.
+- ba09d30 — feat: add a responsive side panel to bounty details for Activity, Funding and Comments, with permanent bounty information and compact funding rows.
+- feat: expose paginated bounty attempts with player identity, score details and verification results through the API.
 
 ### Styles
 

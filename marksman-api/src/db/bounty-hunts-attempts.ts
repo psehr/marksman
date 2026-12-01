@@ -1,12 +1,13 @@
 import {
+  BountyAttemptListResponse,
   HuntAttempt,
   HuntAttemptScoreEvidence,
   HuntAttemptStatus,
   HuntAttemptVerificationResult,
 } from "@marksman/contracts";
 import { db, Transaction } from ".";
-import { bountyHunts, huntAttempts } from "./schema";
-import { and, asc, eq, inArray, lte, sql } from "drizzle-orm";
+import { bountyHunts, huntAttempts, users } from "./schema";
+import { and, asc, count, desc, eq, inArray, lte, sql } from "drizzle-orm";
 
 function toHuntAttempt(row: typeof huntAttempts.$inferSelect): HuntAttempt {
   return {
@@ -156,4 +157,57 @@ export async function findLeadingHuntAttempt(
     .limit(1);
 
   return row ? toHuntAttempt(row.huntAttempts) : undefined;
+}
+
+export async function findBountyAttempts(
+  connection: Transaction | typeof db,
+  bountyId: string,
+  page: number,
+): Promise<BountyAttemptListResponse> {
+  const pageNumber = Number.isInteger(page) && page > 0 ? page : 1;
+
+  const BOUNTY_ATTEMPTS_PAGE_SIZE = 20;
+
+  const rows = await connection
+    .select({
+      id: huntAttempts.id,
+      scoreId: huntAttempts.scoreId,
+      scoreEndedAt: huntAttempts.scoreEndedAt,
+      scoreEvidence: huntAttempts.scoreEvidence,
+      verificationStatus: huntAttempts.verificationStatus,
+      verificationResult: huntAttempts.verificationResult,
+      verifiedAt: huntAttempts.verifiedAt,
+      user: {
+        id: users.id,
+        osuUserId: users.osuUserId,
+        username: users.username,
+        coverUrl: users.coverUrl,
+        countryCode: users.countryCode,
+        countryName: users.countryName,
+      },
+    })
+    .from(huntAttempts)
+    .innerJoin(bountyHunts, eq(bountyHunts.id, huntAttempts.huntId))
+    .innerJoin(users, eq(users.id, bountyHunts.userId))
+    .where(eq(bountyHunts.bountyId, bountyId))
+    .orderBy(desc(huntAttempts.scoreEndedAt), desc(huntAttempts.id))
+    .limit(BOUNTY_ATTEMPTS_PAGE_SIZE)
+    .offset((pageNumber - 1) * BOUNTY_ATTEMPTS_PAGE_SIZE);
+
+  const [result] = await connection
+    .select({ total: count() })
+    .from(huntAttempts)
+    .leftJoin(bountyHunts, eq(bountyHunts.id, huntAttempts.huntId))
+    .where(eq(bountyHunts.bountyId, bountyId));
+
+  return {
+    items: rows.map((row) => ({
+      ...row,
+      scoreEndedAt: row.scoreEndedAt.toISOString(),
+      verifiedAt: row.verifiedAt?.toISOString() ?? null,
+    })),
+    total: result.total,
+    page: pageNumber,
+    pageSize: BOUNTY_ATTEMPTS_PAGE_SIZE,
+  };
 }
