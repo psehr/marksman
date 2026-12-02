@@ -19,11 +19,12 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Styles
 
+- style: refine bounty detail requirement panels and Activity placeholders, and update shared section heading typography.
 - 060a359 — style: remove page header badges from the bounty board, details, creation and profile pages while preserving screen-reader headings.
 
 ### Refactoring
 
-- refactor: remove the duplicate bookmark action from bounty details while keeping the card bookmark control.
+- 774bb0c — refactor: remove the duplicate bookmark action from bounty details while keeping the card bookmark control.
 
 ## Alpha - Update 3 — 2026-11-26
 

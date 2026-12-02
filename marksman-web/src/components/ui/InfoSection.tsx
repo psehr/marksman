@@ -1,3 +1,5 @@
+import { aes_font } from "@/lib/fonts";
+
 export function InfoSection({
   title,
   children,
@@ -16,7 +18,7 @@ export function InfoSection({
       className={`flex flex-col  rounded border border-border bg-surface text-center ${className}`}
     >
       <h1
-        className={`bg-linear-to-br from-transparent to-background rounded-t px-4 p-2 font-bold text-lg text-right border-b border-dashed border-border ${titleClassName}`}
+        className={`${aes_font.className} text-foreground-muted bg-linear-to-br from-transparent to-background rounded-t px-4 p-2 font-bold text-lg text-right border-b border-dashed border-border ${titleClassName}`}
       >
         {title}
       </h1>

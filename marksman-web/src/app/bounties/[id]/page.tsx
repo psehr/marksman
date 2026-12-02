@@ -66,15 +66,18 @@ export default function BountyDetailsPage() {
                 </BountyFunding>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <InfoSection title="Goal">
+                  <InfoSection title="Main Goal">
                     <GoalCategory bounty={bounty} />
                   </InfoSection>
 
-                  <InfoSection title="Mods">
+                  <InfoSection title="Mod Requirements">
                     <ModsRequirement bounty={bounty} />
                   </InfoSection>
 
-                  <InfoSection title="Beatmap" className="col-span-full">
+                  <InfoSection
+                    title="Beatmap Requirement"
+                    className="col-span-full"
+                  >
                     <BeatmapRequirement bounty={bounty} />
                   </InfoSection>
                 </div>
@@ -138,13 +141,13 @@ export default function BountyDetailsPage() {
                 </div>
                 {view === "activity" ? (
                   <div className="grid grid-cols-1 gap-4">
-                    <div className="flex flex-col items-center">
+                    <div className="flex flex-col items-center bg-surface border border-border rounded px-4 p-2">
                       <h2 className="sr-only">Recent Attempts</h2>
                       <p className="text-xs italic w-full text-center text-foreground-muted">
                         Recent recorded attempts from hunters on this bounty
                       </p>
                     </div>
-                    <div className="flex flex-col items-center">
+                    <div className="flex flex-col items-center bg-surface border border-border rounded px-4 p-2">
                       <h2 className="sr-only">Recent Activity</h2>
                       <p className="text-xs italic w-full text-center text-foreground-muted">
                         Bounty activity feed

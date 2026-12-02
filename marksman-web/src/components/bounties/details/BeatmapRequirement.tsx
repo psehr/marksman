@@ -1,6 +1,5 @@
 import { ExtendedBounty } from "@marksman/contracts";
 import { BeatmapCard } from "@/components/beatmaps/BeatmapCard";
-import { aes_font } from "@/lib/fonts";
 import CopyText from "@/components/ui/CopyText";
 
 export default function BeatmapRequirement({
@@ -9,13 +8,7 @@ export default function BeatmapRequirement({
   bounty: ExtendedBounty;
 }) {
   return bounty.beatmap ? (
-    <div
-      className={`flex flex-col w-full p-2 gap-2 ${aes_font.className} font-bold`}
-    >
-      <p>
-        The following <span className="text-accent">beatmap</span> must be
-        played
-      </p>
+    <div className={`flex flex-col w-full p-2 gap-2 font-bold`}>
       <BeatmapCard beatmapMetadata={bounty.beatmap} />
       <CopyText
         key={bounty.goal.beatmapId}
