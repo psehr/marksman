@@ -4,7 +4,6 @@ import ActionIcon from "@/components/ui/ActionIcon";
 
 import type { ExtendedBounty } from "@marksman/contracts";
 import { useAuth } from "../../auth/AuthProvider";
-import Button from "@/components/ui/Button";
 import ButtonLink from "@/components/ui/ButtonLink";
 import BountyHunt from "@/components/hunts/BountyHunt";
 import { useBountyActions } from "@/hooks/useBountyActions";
@@ -18,8 +17,6 @@ import CancelBountyAction from "./CancelBountyAction";
 export type AvailableActions = {
   canCancel: boolean;
   canHunt: boolean;
-  canBookmark: boolean;
-  canUnbookmark: boolean;
 };
 
 type Props = {
@@ -39,7 +36,7 @@ function ConnectedActions({
   fundingAction,
 }: Props) {
   const { user, refreshUser } = useAuth();
-  const { cancel, bookmark } = useBountyActions(
+  const { cancel } = useBountyActions(
     bounty.id,
     bounty.engagement.isBookmarkedByCurrentUser === true,
     async () => {
@@ -48,7 +45,7 @@ function ConnectedActions({
     },
     refreshEngagement,
   );
-  const { canCancel, canHunt, canBookmark, canUnbookmark } = availableActions;
+  const { canCancel, canHunt } = availableActions;
 
   function renderActions(huntControls?: ReactNode) {
     return (
@@ -56,33 +53,7 @@ function ConnectedActions({
         {huntControls}
         {canCancel && <CancelBountyAction cancel={cancel} />}
         <BeatmapActions bounty={bounty} />
-        {(canBookmark || canUnbookmark) && (bounty.status === "open" || bookmark.isBookmarked || bookmark.refreshFailed) && (
-          <div className="flex flex-col gap-2">
-            <Button
-              size="lg"
-              disabled={bookmark.pending}
-              onClick={() => void bookmark.run()}
-            >
-              <ActionIcon
-                action={
-                  bookmark.pending || bookmark.refreshFailed
-                    ? "refresh"
-                    : bookmark.isBookmarked
-                      ? "bookmarked"
-                      : "bookmark"
-                }
-              />
-              {bookmark.pending
-                ? "Saving..."
-                : bookmark.refreshFailed
-                  ? "Retry refresh"
-                  : bookmark.isBookmarked
-                    ? "Unbookmark"
-                    : "Bookmark"}
-            </Button>
-            {bookmark.error && <p role="alert">{bookmark.error}</p>}
-          </div>
-        )}
+
         {fundingAction}
         <ShareBounty key={bounty.id} bountyId={bounty.id} />
       </div>

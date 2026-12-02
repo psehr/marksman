@@ -14,12 +14,16 @@ are marked until deployment is confirmed. Deployment names increment as
 - 84b286d — feat: search beatmaps by text, ID or URL in bounty creation, with three mapsets per page and selectable difficulties ordered easiest first.
 - 163affe — feat: add a paginated beatmap search API returning eligible osu!standard difficulties.
 - ba09d30 — feat: add a responsive side panel to bounty details for Activity, Funding and Comments, with permanent bounty information and compact funding rows.
-- feat: add frontend data access for paginated bounty attempts, with refresh, retry and request cancellation.
+- 508320d — feat: add frontend data access for paginated bounty attempts, with refresh, retry and request cancellation.
 - a97e8a5 — feat: expose paginated bounty attempts with player identity, score details and verification results through the API.
 
 ### Styles
 
 - 060a359 — style: remove page header badges from the bounty board, details, creation and profile pages while preserving screen-reader headings.
+
+### Refactoring
+
+- refactor: remove the duplicate bookmark action from bounty details while keeping the card bookmark control.
 
 ## Alpha - Update 3 — 2026-11-26
 

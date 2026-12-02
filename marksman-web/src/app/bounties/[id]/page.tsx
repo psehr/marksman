@@ -35,13 +35,10 @@ export default function BountyDetailsPage() {
   const isAuthenticated = user !== null;
   const isOpen = bounty?.status === "open";
   const isOwner = bounty?.creatorOsuUserId === user?.identity.osuUserId;
-  const isBookmarked = bounty?.engagement.isBookmarkedByCurrentUser === true;
 
   const availableActions: AvailableActions = {
     canCancel: isAuthenticated && isOpen && isOwner,
     canHunt: isAuthenticated && !isOwner && isOpen,
-    canBookmark: isAuthenticated && !isOwner && isOpen && !isBookmarked,
-    canUnbookmark: isAuthenticated && !isOwner && isBookmarked,
   };
 
   if (queryStatus === "notFound") {

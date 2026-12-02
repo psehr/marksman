@@ -62,6 +62,7 @@ const bounty: ExtendedBounty = {
 
 async function setupDetail(page: Page, owner = false, signedIn = true, closed = false) {
   const state = { reads: 0, accounts: 0, bounty: { ...bounty, status: closed ? "cancelled" : "open", engagement: { hunterCount: 0, bookmarkCount: 1, isBookmarkedByCurrentUser: closed } } };
+  await page.route('**/auth/access', route => route.fulfill({ status: 204 }));
   await page.route('**/auth/me', route => {
     state.accounts++;
     return route.fulfill({ status: signedIn ? 200 : 401, json: signedIn ? { ...user, identity: owner ? bounty.owner : user.identity } : {} });
@@ -96,23 +97,26 @@ for (const action of ['bookmark', 'cancel'] as const) {
         return route.fulfill({ json: { bounty: state.bounty } });
       });
       await page.goto(`/bounties/${bounty.id}`);
-      const button = page.getByRole('button', { name: action === 'cancel' ? 'Cancel bounty' : 'Bookmark', exact: true });
+      const button = page.getByRole('button', { name: action === 'cancel' ? 'Cancel bounty' : 'Bookmark bounty', exact: true });
       await expect(button).toBeEnabled();
       const accounts = state.accounts;
       await button.click();
-      await expect(page.getByRole('alert')).toBeVisible();
+      if (action === 'cancel') await page.getByRole('button', { name: 'Confirm cancellation', exact: true }).click();
+      await expect(page.getByRole('alert').first()).toBeVisible();
       await expect(button).toBeEnabled();
       expect(state.accounts).toBe(accounts);
-      await button.click();
-      const pending = page.getByRole('button', { name: action === 'cancel' ? 'Cancelling...' : 'Saving...', exact: true });
+      if (action === 'cancel') await page.getByRole('button', { name: 'Confirm cancellation', exact: true }).click();
+      else await button.click();
+      const pending = page.getByRole('button', { name: action === 'cancel' ? 'Cancelling...' : 'Saving bounty bookmark...', exact: true });
       try {
-        await expect(pending).toBeDisabled();
-        await pending.evaluate((element: HTMLButtonElement) => element.click());
+        await expect(pending).toHaveCount(action === 'cancel' ? 2 : 1);
+        await expect(pending.first()).toBeDisabled();
+        await pending.first().evaluate((element: HTMLButtonElement) => element.click());
         expect(posts).toBe(2);
-        if (action === 'bookmark') await expect(page.getByRole('button', { name: 'Start Hunt', exact: true })).toBeEnabled();
+        if (action === 'bookmark') await expect(page.getByRole('button', { name: 'Start Hunting', exact: true })).toBeEnabled();
       } finally { release(); }
-      if (action === 'bookmark') await expect(page.getByRole('button', { name: 'Unbookmark', exact: true })).toBeVisible();
-      else await expect(page.getByText('There are currently no available actions')).toBeVisible();
+      if (action === 'bookmark') await expect(page.getByRole('button', { name: 'Remove bounty bookmark', exact: true })).toBeVisible();
+      else await expect(page.getByText('This bounty has been cancelled by its creator.', { exact: true })).toBeVisible();
       if (action === "cancel") await expect.poll(() => state.accounts).toBeGreaterThan(accounts);
       else expect(state.accounts).toBe(accounts);
     });
@@ -126,15 +130,16 @@ test('closed bounty allows unbookmark only and accepts an empty success response
     return route.fulfill({ status: 204 });
   });
   await page.goto(`/bounties/${bounty.id}`);
-  await page.getByRole('button', { name: 'Unbookmark', exact: true }).click();
-  await expect(page.getByText('There are currently no available actions')).toBeVisible();
-  await expect(page.getByRole('button', { name: /Start Hunt|Cancel bounty|Bookmark/ })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Remove bounty bookmark', exact: true }).click();
+  await expect(page.getByText('This bounty has been cancelled by its creator.', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Start Hunting|Cancel bounty|Bookmark bounty|Remove bounty bookmark/ })).toHaveCount(0);
 });
 
-test('signed-out detail uses a working OAuth link', async ({ page }) => {
+test('signed-out detail shows the alpha sign-in gate', async ({ page }) => {
   await setupDetail(page, false, false);
   await page.goto(`/bounties/${bounty.id}`);
-  await expect(page.getByRole('link', { name: 'Log in with osu! to interact' })).toHaveAttribute('href', /\/auth\/osu$/);
+  await expect(page.getByText('To access this content, start by logging in to osu!.')).toBeVisible();
+  await expect(page.locator('section').getByRole('link', { name: 'Log in with osu!', exact: true })).toHaveAttribute('href', /\/auth\/osu$/);
   await expect(page.getByRole('button', { name: /Bookmark|Cancel bounty|Start Hunt/ })).toHaveCount(0);
 });
 
@@ -145,10 +150,10 @@ test('hunt restores ongoing state and stops and starts using shared controls', a
   await page.route(`**/hunts/${hunt.id}/stop`, route => route.fulfill({ json: { ...hunt, status: 'stopped', endedAt: '2026-01-02T00:00:00.000Z' } }));
   await page.route(`**/bounties/${bounty.id}/hunt`, route => route.fulfill({ json: hunt }));
   await page.goto(`/bounties/${bounty.id}`);
-  await expect(page.getByRole('button', { name: 'Stop Hunt', exact: true })).toHaveCount(1);
-  await page.getByRole('button', { name: 'Stop Hunt', exact: true }).click();
-  await page.getByRole('button', { name: 'Start Hunt', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Stop Hunt', exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Stop Hunting', exact: true })).toHaveCount(1);
+  await page.getByRole('button', { name: 'Stop Hunting', exact: true }).click();
+  await page.getByRole('button', { name: 'Start Hunting', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Stop Hunting', exact: true })).toBeEnabled();
 });
 
 test('failed hunt mutation requires reload before retry and leaves bookmark usable', async ({ page }) => {
@@ -159,30 +164,34 @@ test('failed hunt mutation requires reload before retry and leaves bookmark usab
     return route.abort('failed');
   });
   await page.goto(`/bounties/${bounty.id}`);
-  await page.getByRole('button', { name: 'Start Hunt', exact: true }).click();
-  await expect(page.getByRole('alert')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Start Hunt', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Bookmark', exact: true })).toBeEnabled();
+  await page.getByRole('button', { name: 'Start Hunting', exact: true }).click();
+  await expect(page.getByRole('alert').first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start Hunting', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Bookmark bounty', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Reload hunts', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Start Hunt', exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Start Hunting', exact: true })).toBeEnabled();
   expect(posts).toBe(1);
 });
 
 for (const width of [375, 1280]) {
-  test(`top hunt and bookmark buttons align at ${width}px without a hunting panel`, async ({ page }) => {
+  test(`card keeps one bookmark control at ${width}px without a duplicate action`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await setupDetail(page);
     await page.goto(`/bounties/${bounty.id}`);
-    const hunt = page.getByRole('button', { name: 'Start Hunt', exact: true });
-    const bookmark = page.getByRole('button', { name: 'Bookmark', exact: true });
+    const hunt = page.getByRole('button', { name: 'Start Hunting', exact: true });
+    const bookmark = page.getByRole('button', { name: 'Bookmark bounty', exact: true });
     await expect(hunt).toBeEnabled();
-    const huntBox = (await hunt.boundingBox())!;
+    await expect(bookmark).toBeEnabled();
+    await expect(bookmark).toHaveCount(1);
+    await expect(page.getByRole('button', { name: /^(Bookmark|Unbookmark)$/ })).toHaveCount(0);
+    const cardHunt = page.getByRole('button', { name: 'Start hunting bounty', exact: true });
+    await expect(cardHunt).toBeEnabled();
+    const huntBox = (await cardHunt.boundingBox())!;
     const bookmarkBox = (await bookmark.boundingBox())!;
     expect(huntBox.y).toBe(bookmarkBox.y);
-    expect(huntBox.height).toBe(bookmarkBox.height);
-    expect(Math.abs(huntBox.width - bookmarkBox.width)).toBeLessThan(1);
-    expect(bookmarkBox.x).toBeGreaterThan(huntBox.x + huntBox.width);
+    expect(bookmarkBox.x).toBeGreaterThan(huntBox.x);
     expect(bookmarkBox.x + bookmarkBox.width).toBeLessThanOrEqual(width);
+    await expect(page.getByRole('link', { name: 'Open in osu!', exact: true })).toBeVisible();
     await expect(page.getByText(/active hunt\(s\)|Scores finished while hunting/)).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Reload hunts' })).toHaveCount(0);
   });
@@ -193,6 +202,7 @@ for (const failRefresh of [false, true]) {
     const state = await setupDetail(page);
     let posts = 0;
     let refreshReads = 0;
+    let rejectRefresh = failRefresh;
     let release!: () => void;
     const gate = new Promise<void>(resolve => { release = resolve; });
     await page.route(`**/bounties/${bounty.id}/bookmark`, route => {
@@ -202,30 +212,32 @@ for (const failRefresh of [false, true]) {
     });
     await page.route(`**/bounties/${bounty.id}`, async route => {
       if (route.request().isNavigationRequest() || route.request().headers()['rsc']) return route.fallback();
-      if (posts > 0 && ++refreshReads === 1) {
+      if (posts > 0) {
+        refreshReads++;
         await gate;
-        if (failRefresh) return route.fulfill({ status: 503, json: { error: 'Unavailable' } });
+        if (rejectRefresh) return route.fulfill({ status: 503, json: { error: 'Unavailable' } });
       }
       return route.fulfill({ json: state.bounty });
     });
     await page.goto(`/bounties/${bounty.id}`);
-    const hunt = page.getByRole('button', { name: 'Start Hunt', exact: true });
+    const hunt = page.getByRole('button', { name: 'Start Hunting', exact: true });
     await expect(hunt).toBeEnabled();
     const handle = await hunt.elementHandle();
     const accounts = state.accounts;
-    await page.getByRole('button', { name: 'Bookmark', exact: true }).click();
+    await page.getByRole('button', { name: 'Bookmark bounty', exact: true }).click();
     try {
-      await expect.poll(() => refreshReads).toBe(1);
-      await expect(page.getByRole('button', { name: 'Saving...', exact: true })).toBeDisabled();
+      await expect.poll(() => refreshReads).toBeGreaterThan(0);
+      await expect(page.getByRole('button', { name: 'Saving bounty bookmark...', exact: true })).toBeDisabled();
       await expect(page.getByText('Loading bounty...', { exact: true })).toHaveCount(0);
       expect(await handle!.evaluate(element => element.isConnected)).toBe(true);
       await expect(hunt).toBeEnabled();
     } finally { release(); }
     if (failRefresh) {
       await expect(page.getByRole('alert').filter({ hasText: 'Bookmark change saved' })).toBeVisible();
-      await page.getByRole('button', { name: 'Retry refresh', exact: true }).click();
+      rejectRefresh = false;
+      await page.getByRole('button', { name: 'Retry bookmark refresh', exact: true }).click();
     }
-    await expect(page.getByRole('button', { name: 'Unbookmark', exact: true })).toBeEnabled();
+    await expect(page.getByRole('button', { name: 'Remove bounty bookmark', exact: true })).toBeEnabled();
     expect(posts).toBe(1);
     expect(state.accounts).toBe(accounts);
     expect(await handle!.evaluate(element => element.isConnected)).toBe(true);
@@ -240,7 +252,7 @@ for (const width of [320, 375, 390]) {
     await page.goto(`/bounties/${bounty.id}`);
     const link = page.locator('a[href="https://osu.ppy.sh/beatmaps/42"]');
     await expect(link).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Start Hunt', exact: true })).toBeEnabled();
+    await expect(page.getByRole('button', { name: 'Start Hunting', exact: true })).toBeEnabled();
     await link.scrollIntoViewIfNeeded();
     await page.screenshot({ path: `/tmp/marksman-detail-mobile-${width}.png`, fullPage: true });
     const metrics = await link.evaluate(element => {
