@@ -1,4 +1,6 @@
 import {
+  bountyAttemptListQuerySchema,
+  bountyAttemptListResponseSchema,
   bountyListResponseSchema,
   bountyContributionRequestSchema,
   bountyContributionSchema,
@@ -13,6 +15,21 @@ import {
 } from "@marksman/contracts";
 import { apiFetch } from "./client";
 import { z } from "zod";
+
+export async function getBountyAttempts(
+  bountyId: string,
+  page = 1,
+  signal?: AbortSignal,
+) {
+  const query = bountyAttemptListQuerySchema.parse({ page });
+  const params = new URLSearchParams({ page: String(query.page) });
+  return bountyAttemptListResponseSchema.parse(
+    await apiFetch(`/bounties/${encodeURIComponent(bountyId)}/attempts?${params}`, {
+      method: "GET",
+      signal,
+    }),
+  );
+}
 
 export async function contributeToBounty(
   bountyId: string,
