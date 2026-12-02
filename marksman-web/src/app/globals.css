@@ -4,6 +4,15 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+@keyframes attempt-pending-border {
+  0%, 100% {
+    border-color: var(--color-accent);
+  }
+  50% {
+    border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+}
+
 @theme {
   --color-background: #151508;
 

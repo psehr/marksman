@@ -67,11 +67,16 @@ export type BountyCardDisplay = {
 export default function BountyCard({ bounty }: { bounty: ExtendedBounty }) {
   const { user } = useAuth();
   const userId = user?.identity.id;
-  const [updated, setUpdated] = useState<{ source: ExtendedBounty; userId: string | undefined; bounty: ExtendedBounty }>();
+  const [updated, setUpdated] = useState<{
+    source: ExtendedBounty;
+    userId: string | undefined;
+    bounty: ExtendedBounty;
+  }>();
   const original = bounty;
   const generation = useRef(0);
   const revision = useRef(0);
-  if (updated?.source === original && updated.userId === userId) bounty = updated.bounty;
+  if (updated?.source === original && updated.userId === userId)
+    bounty = updated.bounty;
   async function refresh() {
     const current = generation.current;
     const request = ++revision.current;
@@ -85,9 +90,13 @@ export default function BountyCard({ bounty }: { bounty: ExtendedBounty }) {
     const unsubscribe = subscribeBountyActions((event) => {
       if (event.type === "hunt-invalidated") return;
       const id = event.type === "hunt" ? event.hunt.bountyId : event.bountyId;
-      if (event.userId === userId && id === original.id) void refresh().catch(() => {});
+      if (event.userId === userId && id === original.id)
+        void refresh().catch(() => {});
     });
-    return () => { generation.current++; unsubscribe(); };
+    return () => {
+      generation.current++;
+      unsubscribe();
+    };
   }, [original, userId]);
   const content: BountyCardDisplay = {
     beatmap: bounty.beatmap,

@@ -17,18 +17,28 @@ export function useBountyAttempts(bountyId: string, page = 1) {
   useEffect(() => {
     const controller = new AbortController();
     let ignore = false;
+    let hasLoaded = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
-    getBountyAttempts(bountyId, page, controller.signal).then(
-      (data) => {
-        if (!ignore) setState({ key, status: "complete", data });
-      },
-      () => {
-        if (!ignore) setState({ key, status: "errored" });
-      },
-    );
+    async function load() {
+      try {
+        const data = await getBountyAttempts(bountyId, page, controller.signal);
+        if (ignore) return;
+        hasLoaded = true;
+        setState({ key, status: "complete", data });
+      } catch {
+        // Keep the last successful page visible during a background failure.
+        if (!ignore && !hasLoaded) setState({ key, status: "errored" });
+      } finally {
+        if (!ignore) timer = setTimeout(() => void load(), 3_000);
+      }
+    }
+
+    void load();
 
     return () => {
       ignore = true;
+      clearTimeout(timer);
       controller.abort();
     };
   }, [bountyId, page, key]);

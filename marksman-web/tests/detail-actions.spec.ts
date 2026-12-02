@@ -72,6 +72,7 @@ async function setupDetail(page: Page, owner = false, signedIn = true, closed = 
     state.reads++;
     return route.fulfill({ json: state.bounty });
   });
+  await page.route(`**/bounties/${bounty.id}/attempts?*`, route => route.fulfill({ json: { items: [], total: 0, page: 1, pageSize: 5 } }));
   await page.route('**/users/me/hunts', route => route.fulfill({ json: [] }));
   await page.route('**/_next/image?**', route => route.fulfill({ status: 204 }));
   return state;

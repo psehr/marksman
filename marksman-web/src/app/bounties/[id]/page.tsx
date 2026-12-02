@@ -18,6 +18,7 @@ import UserStatsCardContainer from "@/components/users/UserStatsCard";
 import StatContainer from "@/components/users/StatContainer";
 import BountyFunding from "@/components/bounties/details/BountyFunding";
 import BountyFundingBreakdown from "@/components/bounties/details/BountyFundingBreakdown";
+import BountyRecentAttempts from "@/components/bounties/details/BountyRecentAttempts";
 
 export default function BountyDetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -141,18 +142,12 @@ export default function BountyDetailsPage() {
                 </div>
                 {view === "activity" ? (
                   <div className="grid grid-cols-1 gap-4">
-                    <div className="flex flex-col items-center bg-surface border border-border rounded px-4 p-2">
-                      <h2 className="sr-only">Recent Attempts</h2>
-                      <p className="text-xs italic w-full text-center text-foreground-muted">
-                        Recent recorded attempts from hunters on this bounty
-                      </p>
-                    </div>
-                    <div className="flex flex-col items-center bg-surface border border-border rounded px-4 p-2">
-                      <h2 className="sr-only">Recent Activity</h2>
-                      <p className="text-xs italic w-full text-center text-foreground-muted">
-                        Bounty activity feed
-                      </p>
-                    </div>
+                    <InfoSection title="Recent Activity">
+                      This section is not ready yet
+                    </InfoSection>
+                    <InfoSection title="Recent Attempts">
+                      <BountyRecentAttempts bounty={bounty} />
+                    </InfoSection>
                   </div>
                 ) : view === "funding" ? (
                   <BountyFundingBreakdown

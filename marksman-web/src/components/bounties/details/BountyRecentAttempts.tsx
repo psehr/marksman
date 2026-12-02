@@ -1,0 +1,90 @@
+"use client";
+
+import { useBountyAttempts } from "@/hooks/useBountyAttempts";
+import Button from "@/components/ui/Button";
+import { useState } from "react";
+import BountyAttemptCard from "./BountyAttemptCard";
+import { ExtendedBounty } from "@marksman/contracts";
+import { aes_font } from "@/lib/fonts";
+
+function AttemptsList({ bounty }: { bounty: ExtendedBounty }) {
+  const [page, setPage] = useState(1);
+  const { attempts, total, pageSize, queryStatus, refreshAttempts } =
+    useBountyAttempts(bounty.id, page);
+
+  if (queryStatus === "loading")
+    return <p role="status">Loading attempts...</p>;
+  if (queryStatus === "errored") {
+    return (
+      <div role="alert" className="flex flex-col items-center gap-2">
+        <p>Could not load attempts.</p>
+        <Button onClick={refreshAttempts}>Retry</Button>
+        {page > 1 && (
+          <Button onClick={() => setPage(page - 1)}>Previous</Button>
+        )}
+      </div>
+    );
+  }
+
+  const totalPages = Math.max(1, Math.ceil(total / (pageSize ?? 5)));
+
+  const attemptList = attempts.map((attempt) => {
+    return (
+      <li key={attempt.id} className="min-w-0">
+        <BountyAttemptCard
+          attempt={attempt}
+          beatmapMaxCombo={bounty.beatmap?.specs.maxCombo}
+          coverUrl={bounty.beatmap?.covers?.["cover@2x"]}
+        />
+      </li>
+    );
+  });
+
+  return (
+    <div className="flex flex-col gap-2 w-full min-w-0">
+      {attempts.length ? (
+        <ul className="flex flex-col gap-1 min-w-0">{attemptList}</ul>
+      ) : (
+        <p
+          className={`text-foreground-muted/30 font-bold text-center ${aes_font.className}`}
+        >
+          {total === 0
+            ? "[ There's no attempts to show yet. ]"
+            : "[ No attempts on this page. ]"}
+        </p>
+      )}
+      {(totalPages > 1 || page > 1) && (
+        <nav
+          aria-label="Attempts pagination"
+          className="flex flex-wrap items-center justify-center gap-2 text-xs text-foreground-muted"
+        >
+          <Button
+            size="sm"
+            disabled={page === 1}
+            onClick={() => setPage(page - 1)}
+          >
+            Previous
+          </Button>
+          <span aria-live="polite">
+            Page {page} of {totalPages}
+          </span>
+          <Button
+            size="sm"
+            disabled={page >= totalPages}
+            onClick={() => setPage(page + 1)}
+          >
+            Next
+          </Button>
+        </nav>
+      )}
+    </div>
+  );
+}
+
+export default function BountyRecentAttempts({
+  bounty,
+}: {
+  bounty: ExtendedBounty;
+}) {
+  return <AttemptsList key={bounty.id} bounty={bounty} />;
+}
