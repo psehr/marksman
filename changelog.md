@@ -11,7 +11,11 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Fixes
 
-- fix: fall back to the base beatmap cover in bounty attempts when a higher-resolution cover is unavailable.
+- 3f8a061 — fix: fall back to the base beatmap cover in bounty attempts when a higher-resolution cover is unavailable.
+
+### Styles
+
+- style: refine bounty attempt cards with compact player and score details, official icons for recorded score mods and a No Mod badge for empty mod lists.
 
 ## Alpha - Update 4 — 2026-12-02
 

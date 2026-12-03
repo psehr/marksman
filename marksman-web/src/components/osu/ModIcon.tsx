@@ -1,20 +1,82 @@
-import type { ExtendedBounty } from "@marksman/contracts";
+// Icon support is separate from the selectable bounty mod contract.
+const icons = {
+  "EZ": { name: "Easy", file: "easy", color: "#a3cf83" },
+  "NF": { name: "No Fail", file: "no-fail", color: "#a3cf83" },
+  "HT": { name: "Half Time", file: "half-time", color: "#a3cf83" },
+  "DC": { name: "Daycore", file: "daycore", color: "#a3cf83" },
+  "HR": { name: "Hard Rock", file: "hard-rock", color: "#ed8d83" },
+  "SD": { name: "Sudden Death", file: "sudden-death", color: "#ed8d83" },
+  "PF": { name: "Perfect", file: "perfect", color: "#ed8d83" },
+  "DT": { name: "Double Time", file: "double-time", color: "#ed8d83" },
+  "NC": { name: "Nightcore", file: "nightcore", color: "#ed8d83" },
+  "HD": { name: "Hidden", file: "hidden", color: "#ed8d83" },
+  "TC": { name: "Traceable", file: "traceable", color: "#ed8d83" },
+  "FL": { name: "Flashlight", file: "flashlight", color: "#ed8d83" },
+  "BL": { name: "Blinds", file: "blinds", color: "#ed8d83" },
+  "ST": { name: "Strict Tracking", file: "strict-tracking", color: "#ed8d83" },
+  "AC": { name: "Accuracy Challenge", file: "accuracy-challenge", color: "#ed8d83" },
+  "TP": { name: "Target Practice", file: "target-practice", color: "#b99cdb" },
+  "DA": { name: "Difficulty Adjust", file: "difficulty-adjust", color: "#b99cdb" },
+  "CL": { name: "Classic", file: "classic", color: "#b99cdb" },
+  "RD": { name: "Random", file: "random", color: "#b99cdb" },
+  "MR": { name: "Mirror", file: "mirror", color: "#b99cdb" },
+  "AL": { name: "Alternate", file: "alternate", color: "#b99cdb" },
+  "SG": { name: "Single Tap", file: "single-tap", color: "#b99cdb" },
+  "AT": { name: "Autoplay", file: "autoplay", color: "#83bfdb" },
+  "CN": { name: "Cinema", file: "cinema", color: "#83bfdb" },
+  "RX": { name: "Relax", file: "relax", color: "#83bfdb" },
+  "AP": { name: "Autopilot", file: "autopilot", color: "#83bfdb" },
+  "SO": { name: "Spun Out", file: "spun-out", color: "#83bfdb" },
+  "TR": { name: "Transform", file: "transform", color: "#e5bf75" },
+  "WG": { name: "Wiggle", file: "wiggle", color: "#e5bf75" },
+  "SI": { name: "Spin In", file: "spin-in", color: "#e5bf75" },
+  "GR": { name: "Grow", file: "grow", color: "#e5bf75" },
+  "DF": { name: "Deflate", file: "deflate", color: "#e5bf75" },
+  "WU": { name: "Wind Up", file: "wind-up", color: "#e5bf75" },
+  "WD": { name: "Wind Down", file: "wind-down", color: "#e5bf75" },
+  "BR": { name: "Barrel Roll", file: "barrel-roll", color: "#e5bf75" },
+  "AD": { name: "Approach Different", file: "approach-different", color: "#e5bf75" },
+  "MU": { name: "Muted", file: "muted", color: "#e5bf75" },
+  "NS": { name: "No Scope", file: "no-scope", color: "#e5bf75" },
+  "MG": { name: "Magnetised", file: "magnetised", color: "#e5bf75" },
+  "RP": { name: "Repel", file: "repel", color: "#e5bf75" },
+  "AS": { name: "Adaptive Speed", file: "adaptive-speed", color: "#e5bf75" },
+  "FR": { name: "Freeze Frame", file: "freeze-frame", color: "#e5bf75" },
+  "BU": { name: "Bubbles", file: "bubbles", color: "#e5bf75" },
+  "SY": { name: "Synesthesia", file: "synesthesia", color: "#e5bf75" },
+  "DP": { name: "Depth", file: "depth", color: "#e5bf75" },
+  "BM": { name: "Bloom", file: "bloom", color: "#e5bf75" },
+  "TD": { name: "Touch Device", file: "touch-device", color: "#bebc99" },
+  "SV2": { name: "Score V2", file: "score-v2", color: "#bebc99" },
+  "SR": { name: "Simplified Rhythm", file: "simplified-rhythm", color: "#a3cf83" },
+  "SW": { name: "Swap", file: "swap", color: "#b99cdb" },
+  "CS": { name: "Constant Speed", file: "constant-speed", color: "#b99cdb" },
+  "FF": { name: "Floating Fruits", file: "floating-fruits", color: "#e5bf75" },
+  "MF": { name: "Moving Fast", file: "moving-fast", color: "#e5bf75" },
+  "NR": { name: "No Release", file: "no-release", color: "#a3cf83" },
+  "FI": { name: "Fade In", file: "fade-in", color: "#ed8d83" },
+  "CO": { name: "Cover", file: "cover", color: "#ed8d83" },
+  "DS": { name: "Dual Stages", file: "dual-stages", color: "#b99cdb" },
+  "IN": { name: "Invert", file: "invert", color: "#b99cdb" },
+  "HO": { name: "Hold Off", file: "hold-off", color: "#b99cdb" },
+  "1K": { name: "One Key", file: "one-key", color: "#b99cdb" },
+  "2K": { name: "Two Keys", file: "two-keys", color: "#b99cdb" },
+  "3K": { name: "Three Keys", file: "three-keys", color: "#b99cdb" },
+  "4K": { name: "Four Keys", file: "four-keys", color: "#b99cdb" },
+  "5K": { name: "Five Keys", file: "five-keys", color: "#b99cdb" },
+  "6K": { name: "Six Keys", file: "six-keys", color: "#b99cdb" },
+  "7K": { name: "Seven Keys", file: "seven-keys", color: "#b99cdb" },
+  "8K": { name: "Eight Keys", file: "eight-keys", color: "#b99cdb" },
+  "9K": { name: "Nine Keys", file: "nine-keys", color: "#b99cdb" },
+  "10K": { name: "Ten Keys", file: "ten-keys", color: "#b99cdb" },
+  "NM": { name: "No mods", file: "no-mod", color: "#bebc99" },
+} as const;
 
-type RequiredMod = ExtendedBounty["goal"]["modRequirement"]["required"][number];
+export type ModAcronym = keyof typeof icons | "ANY";
 
-export type ModAcronym = RequiredMod | "NM" | "ANY";
-
-const modNames = {
-  EZ: "Easy",
-  HD: "Hidden",
-  HR: "Hard Rock",
-  DT: "Double Time",
-  HT: "Half Time",
-  FL: "Flashlight",
-  NF: "No Fail",
-  NM: "No mods",
-  ANY: "Any mods",
-} satisfies Record<ModAcronym, string>;
+export function hasModIcon(acronym: string): acronym is keyof typeof icons {
+  return Object.prototype.hasOwnProperty.call(icons, acronym);
+}
 
 const sizes = {
   xs: "h-5 text-xs",
@@ -24,17 +86,6 @@ const sizes = {
 };
 
 // Official osu-web SVG artwork; see public/images/mods/README.md and LICENCE.
-const icons = {
-  EZ: { file: "easy", color: "#a3cf83" },
-  NF: { file: "no-fail", color: "#a3cf83" },
-  HT: { file: "half-time", color: "#a3cf83" },
-  HD: { file: "hidden", color: "#ed8d83" },
-  HR: { file: "hard-rock", color: "#ed8d83" },
-  DT: { file: "double-time", color: "#ed8d83" },
-  FL: { file: "flashlight", color: "#ed8d83" },
-  NM: { file: "no-mod", color: "#bebc99" },
-} satisfies Record<Exclude<ModAcronym, "ANY">, { file: string; color: string }>;
-
 function mask(file: string) {
   const value = `url(/images/mods/${file}.svg) center / contain no-repeat`;
   return { mask: value, WebkitMask: value };
@@ -56,7 +107,7 @@ export default function ModIcon({
   grayed = false,
   className = "",
 }: ModIconProps) {
-  const name = modNames[mod] ?? mod;
+  const name = mod === "ANY" ? "Any mods" : icons[mod].name;
   const label = crossed ? `${name} forbidden` : name;
   const icon = mod === "ANY" ? undefined : icons[mod];
 

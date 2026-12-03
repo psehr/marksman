@@ -1,15 +1,8 @@
 import GradeIcon from "@/components/osu/GradeIcon";
-import ModIcon from "@/components/osu/ModIcon";
-import { BountyAttempt, modsSchema } from "@marksman/contracts";
+import ModIcon, { hasModIcon } from "@/components/osu/ModIcon";
+import { BountyAttempt } from "@marksman/contracts";
 import { formatDistance } from "date-fns";
 import Image from "next/image";
-import { z } from "zod";
-
-type IconMod = z.infer<typeof modsSchema>[number];
-
-function hasModIcon(acronym: string): acronym is IconMod {
-  return modsSchema.element.safeParse(acronym).success;
-}
 
 const statusBorder = {
   pending:
@@ -49,82 +42,79 @@ export default function BountyAttemptCard({
 
   return (
     <a
-      className={`px-2 py-1 relative flex flex-wrap items-center content-center gap-x-2 gap-y-1 w-full min-w-0 min-h-12 bg-surface-raised border hover:border-accent focus-visible:outline-2 focus-visible:outline-accent transition-colors ${statusBorder[attempt.verificationStatus]} rounded shadow-lg place-content-between`}
+      className={`px-3 py-2 relative flex items-center gap-2 w-full min-w-0 bg-surface-raised border hover:border-accent focus-visible:outline-2 focus-visible:outline-accent transition-colors ${statusBorder[attempt.verificationStatus]} rounded shadow-lg`}
       href={`https://osu.ppy.sh/scores/${attempt.scoreId}`}
       target="_blank"
     >
       {beatmap_cover}
       {overlay}
       {attempt.verificationStatus === "valid" ? winnerOverlay : null}
-      <div className="gap-2 flex z-10 min-w-0 flex-[1_1_9rem] items-center">
+      <div className="relative z-10 flex w-full min-w-0 items-center gap-2">
         <Image
           src={`https://a.ppy.sh/${attempt.user.osuUserId}`}
           alt=""
           width={96}
           height={96}
-          className="size-8 shrink-0 rounded object-cover"
+          className="size-10 shrink-0 rounded object-cover"
         />
-        <div className="text-xs text-left min-w-0">
-          <p
-            className="text-accent font-bold truncate"
-            title={attempt.user.username}
-          >
-            {attempt.user.username}
-          </p>
-          <p
-            className="text-foreground-muted italic"
-            title={attempt.scoreEndedAt}
-          >
-            {formatDistance(attempt.scoreEndedAt, new Date(), {
-              addSuffix: true,
-            })}
-          </p>
-        </div>
-      </div>
-      <div className="gap-2 flex flex-wrap z-10 min-w-0 flex-[1_1_12rem] items-center content-center justify-end">
-        <div className="flex flex-1 min-w-0 flex-wrap items-center justify-end gap-1">
-          {attempt.scoreEvidence.mods.map((mod) =>
-            hasModIcon(mod.acronym) ? (
-              <ModIcon mod={mod.acronym} size="xs" key={mod.acronym} />
-            ) : (
-              <span
-                className="text-xs text-card font-bold p-0.5 px-1 max-w-full wrap-anywhere rounded-sm bg-danger"
-                key={mod.acronym}
-              >
-                {mod.acronym}
+        <div className="flex min-w-0 flex-1 flex-col gap-1 text-xs text-left">
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+            <p
+              className="min-w-0 text-accent font-bold truncate"
+              title={attempt.user.username}
+            >
+              {attempt.user.username}
+            </p>
+            <p
+              className="shrink-0 text-foreground-muted"
+              title={attempt.scoreEndedAt}
+            >
+              {formatDistance(attempt.scoreEndedAt, new Date(), {
+                addSuffix: true,
+              })}
+            </p>
+          </div>
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+            <div className="flex min-w-0 flex-wrap items-center gap-0.5">
+              {attempt.scoreEvidence.mods.length === 0 && (
+                <ModIcon mod="NM" size="xs" />
+              )}
+              {attempt.scoreEvidence.mods.map((mod) =>
+                hasModIcon(mod.acronym) ? (
+                  <ModIcon mod={mod.acronym} size="xs" key={mod.acronym} />
+                ) : (
+                  <span
+                    className="text-xs text-card font-bold p-0.5 px-1 max-w-full wrap-anywhere rounded-sm bg-danger"
+                    key={mod.acronym}
+                  >
+                    {mod.acronym}
+                  </span>
+                ),
+              )}
+            </div>
+            <div className="flex min-w-0 flex-wrap gap-x-1 text-xs text-foreground-muted tabular-nums">
+              <span>{(attempt.scoreEvidence.accuracy * 100).toFixed(2)}%</span>
+              {attempt.scoreEvidence.statistics.miss !== null && (
+                <span title="Misses">
+                  · {attempt.scoreEvidence.statistics.miss ?? 0}×
+                </span>
+              )}
+              <span title="Combo">
+                · {attempt.scoreEvidence.max_combo}
+                {beatmapMaxCombo ? `/${beatmapMaxCombo}` : ""}
               </span>
-            ),
-          )}
-        </div>
-        <div className="text-xs text-end text-foreground-muted shrink-0">
-          <p>{(attempt.scoreEvidence.accuracy * 100).toFixed(2)}%</p>
-          <p
-            title={[
-              attempt.scoreEvidence.statistics.miss !== null
-                ? `Misses: ${attempt.scoreEvidence.statistics.miss ?? 0}`
-                : null,
-              beatmapMaxCombo
-                ? `Combo: ${attempt.scoreEvidence.max_combo} / ${beatmapMaxCombo}`
-                : null,
-            ]
-              .filter(Boolean)
-              .join(" • ")}
-          >
-            {attempt.scoreEvidence.statistics.miss !== null
-              ? `${attempt.scoreEvidence.statistics.miss ?? 0}x`
-              : null}
-            {attempt.scoreEvidence.statistics.miss !== null && beatmapMaxCombo
-              ? " • "
-              : null}
-            {beatmapMaxCombo
-              ? `${attempt.scoreEvidence.max_combo} / ${beatmapMaxCombo}`
-              : null}
-          </p>
+            </div>
+          </div>
         </div>
         {attempt.scoreEvidence.rank !== "F" ? (
-          <GradeIcon grade={attempt.scoreEvidence.rank} />
+          <GradeIcon grade={attempt.scoreEvidence.rank} size="md" />
         ) : (
-          <span>F</span>
+          <span
+            className="text-sm font-bold text-foreground-muted"
+            aria-label="Grade: F"
+          >
+            F
+          </span>
         )}
       </div>
     </a>
