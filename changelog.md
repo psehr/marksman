@@ -7,13 +7,19 @@ commits are excluded from these public release notes. Pending sections
 are marked until deployment is confirmed. Deployment names increment as
 **Alpha - Update 1**, **Alpha - Update 2**, and so on.
 
-## Alpha - Update 4 — Pending
+## Alpha - Update 5 — Pending
+
+### Fixes
+
+- fix: fall back to the base beatmap cover in bounty attempts when a higher-resolution cover is unavailable.
+
+## Alpha - Update 4 — 2026-12-02
 
 ### Features
 
 - 84b286d — feat: search beatmaps by text, ID or URL in bounty creation, with three mapsets per page and selectable difficulties ordered easiest first.
 - 163affe — feat: add a paginated beatmap search API returning eligible osu!standard difficulties.
-- feat: show recorded bounty attempts five per page, with score links, player and score details, verification status borders and automatic refresh.
+- 974780a — feat: show recorded bounty attempts five per page, with score links, player and score details, verification status borders and automatic refresh.
 - ba09d30 — feat: add a responsive side panel to bounty details for Activity, Funding and Comments, with permanent bounty information and compact funding rows.
 - 508320d — feat: add frontend data access for paginated bounty attempts, with refresh, retry and request cancellation.
 - a97e8a5 — feat: expose paginated bounty attempts with player identity, score details and verification results through the API.

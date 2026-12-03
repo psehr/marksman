@@ -34,7 +34,10 @@ function AttemptsList({ bounty }: { bounty: ExtendedBounty }) {
         <BountyAttemptCard
           attempt={attempt}
           beatmapMaxCombo={bounty.beatmap?.specs.maxCombo}
-          coverUrl={bounty.beatmap?.covers?.["cover@2x"]}
+          coverUrl={
+            bounty.beatmap?.covers?.["cover@2x"] ??
+            bounty.beatmap?.covers?.cover
+          }
         />
       </li>
     );
