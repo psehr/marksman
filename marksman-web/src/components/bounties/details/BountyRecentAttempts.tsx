@@ -26,7 +26,7 @@ function AttemptsList({ bounty }: { bounty: ExtendedBounty }) {
     );
   }
 
-  const totalPages = Math.max(1, Math.ceil(total / (pageSize ?? 5)));
+  const totalPages = Math.max(1, Math.ceil(total / (pageSize ?? 4)));
 
   const attemptList = attempts.map((attempt) => {
     return (
@@ -44,7 +44,7 @@ function AttemptsList({ bounty }: { bounty: ExtendedBounty }) {
   });
 
   return (
-    <div className="flex flex-col gap-2 w-full min-w-0">
+    <div className={`flex flex-1 flex-col gap-2 w-full min-w-0 ${attempts.length === 0 ? "justify-center" : "justify-start"}`}>
       {attempts.length ? (
         <ul className="flex flex-col gap-1 min-w-0">{attemptList}</ul>
       ) : (

@@ -151,3 +151,90 @@ test('leaving Funding discards the old response and reopening reads fresh data',
   await oldFinished;
   await expect(row).toContainText('100');
 });
+
+for (const width of [390, 1280]) {
+  test(`funding pagination shows four contributors in order at ${width}px`, async ({ page }) => {
+    await page.clock.install();
+    let count = 9;
+    await page.setViewportSize({ width, height: 1000 });
+    const state = await setupFlow(page);
+    await page.route(fundingUrl, route => route.fulfill({ json: Array.from({ length: count }, (_, i) => ({
+      user: { ...identity, id: `00000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`, username: `Funder ${i + 1}` },
+      amountBp: 90 - i,
+    })) }));
+    await page.goto(`/bounties/${bounty.id}?view=funding`);
+    const links = page.getByRole('link', { name: /Funder \d+'s Marksman profile/ });
+    const nav = page.getByRole('navigation', { name: 'Funding pagination' });
+    await expect(links).toHaveCount(4);
+    await expect(links.first()).toHaveAttribute('aria-label', "Funder 1's Marksman profile");
+    await expect(links.last()).toHaveAttribute('aria-label', "Funder 4's Marksman profile");
+    await expect(nav.getByRole('button', { name: 'Previous' })).toBeDisabled();
+    await nav.getByRole('button', { name: 'Next' }).click();
+    await expect(links).toHaveCount(4);
+    await expect(links.first()).toHaveAttribute('aria-label', "Funder 5's Marksman profile");
+    await expect(links.last()).toHaveAttribute('aria-label', "Funder 8's Marksman profile");
+    await expect(nav.getByText('Page 2 of 3')).toBeVisible();
+    await nav.getByRole('button', { name: 'Next' }).click();
+    await expect(links).toHaveCount(1);
+    await expect(links.first()).toHaveAttribute('aria-label', "Funder 9's Marksman profile");
+    await expect(nav.getByRole('button', { name: 'Next' })).toBeDisabled();
+    await nav.getByRole('button', { name: 'Previous' }).click();
+    await expect(links).toHaveCount(4);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await nav.getByRole('button', { name: 'Next' }).click();
+    count = 5;
+    state.reward++;
+    await page.clock.fastForward(5100);
+    await expect(nav.getByText('Page 2 of 2')).toBeVisible();
+    await expect(links).toHaveCount(1);
+    await expect(links.first()).toHaveAttribute('aria-label', "Funder 5's Marksman profile");
+    count = 4;
+    state.reward++;
+    await page.clock.fastForward(5100);
+    await expect(nav).toHaveCount(0);
+    await expect(links).toHaveCount(4);
+    await expect(links.first()).toHaveAttribute('aria-label', "Funder 1's Marksman profile");
+    expect(state.posts).toBe(0);
+  });
+}
+
+for (const width of [320, 640, 1024, 1280]) {
+  test(`detail layout and copy action remain usable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+        writeText: async (text: string) => { (window as unknown as { copiedId: string }).copiedId = text; },
+      } });
+    });
+    await setupFlow(page);
+    await page.goto(`/bounties/${bounty.id}`);
+    const requirements = page.getByRole('heading', { name: 'Requirements', exact: true }).locator('..');
+    const comments = page.getByRole('heading', { name: 'Comments', exact: true }).locator('..');
+    await expect(requirements).toBeVisible();
+    const tabs = page.getByRole('group', { name: 'Bounty views' });
+    await expect(tabs.getByRole('button')).toHaveText(['Attempts', 'Activity', 'Funding']);
+    const copy = page.getByRole('button', { name: 'Copy Beatmap ID', exact: true });
+    await expect(copy).toHaveCount(1);
+    await copy.click();
+    await expect(page.getByText('Beatmap ID copied!', { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => (window as unknown as { copiedId: string }).copiedId)).toBe('42');
+    const overflowing = await page.locator('a, button').evaluateAll(elements => elements.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent?.trim()));
+    expect(overflowing).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    const card = page.locator(`a[href="/bounties/${bounty.id}"]`).first();
+    const cardBox = (await card.boundingBox())!;
+    const requirementsBox = (await requirements.boundingBox())!;
+    const commentsBox = (await comments.boundingBox())!;
+    if (width >= 1024) {
+      expect(Math.abs(cardBox.height - requirementsBox.height)).toBeLessThan(2);
+      expect(Math.abs(cardBox.y - requirementsBox.y)).toBeLessThan(2);
+      expect(commentsBox.width).toBeGreaterThan(cardBox.width);
+    } else expect(requirementsBox.y).toBeGreaterThan(cardBox.y + cardBox.height);
+    for (const name of ['Activity', 'Funding', 'Attempts']) {
+      await tabs.getByRole('button', { name, exact: true }).click();
+      await expect(tabs.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true');
+      await expect(comments).toBeVisible();
+      await expect(requirements).toBeVisible();
+    }
+  });
+}

@@ -4,9 +4,12 @@ import { useBountyFundingBreakdown } from "@/hooks/useBountyFundingBreakdown";
 import Button from "@/components/ui/Button";
 import BPIcon from "@/components/economy/BPIcon";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { aes_font } from "@/lib/fonts";
 
-export default function BountyFundingBreakdown({
+const FUNDERS_PAGE_SIZE = 4;
+
+function FundingList({
   bountyId,
   rewardBp,
 }: {
@@ -17,6 +20,14 @@ export default function BountyFundingBreakdown({
     bountyId,
     rewardBp,
   );
+
+  const [page, setPage] = useState(1);
+  const totalPages = Math.max(1, Math.ceil(funders.length / FUNDERS_PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+
+  useEffect(() => {
+    if (status === "complete") setPage((previous) => Math.min(previous, totalPages));
+  }, [status, totalPages]);
 
   if (status === "loading") return <p>Loading funding...</p>;
 
@@ -31,6 +42,11 @@ export default function BountyFundingBreakdown({
 
   if (!funders.length) return <p>No funding recorded.</p>;
 
+  const visibleFunders = funders.slice(
+    (currentPage - 1) * FUNDERS_PAGE_SIZE,
+    currentPage * FUNDERS_PAGE_SIZE,
+  );
+
   return (
     <div className="flex flex-col w-full min-w-0 gap-2">
       <p className="text-xs italic w-full text-center text-foreground-muted">
@@ -38,7 +54,7 @@ export default function BountyFundingBreakdown({
         contributions
       </p>
       <ul>
-        {funders.map(({ user, amountBp }) => (
+        {visibleFunders.map(({ user, amountBp }) => (
           <li key={user.id} className="py-2">
             <div className="flex w-full h-20">
               <a
@@ -92,6 +108,21 @@ export default function BountyFundingBreakdown({
           </li>
         ))}
       </ul>
+      {totalPages > 1 && (
+        <nav aria-label="Funding pagination" className="flex flex-wrap items-center justify-center gap-2 text-xs text-foreground-muted">
+          <Button size="sm" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>
+            Previous
+          </Button>
+          <span aria-live="polite">Page {currentPage} of {totalPages}</span>
+          <Button size="sm" disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>
+            Next
+          </Button>
+        </nav>
+      )}
     </div>
   );
+}
+
+export default function BountyFundingBreakdown(props: { bountyId: string; rewardBp: number }) {
+  return <FundingList key={props.bountyId} {...props} />;
 }

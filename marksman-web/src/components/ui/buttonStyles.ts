@@ -6,8 +6,16 @@ const sizes = {
   lg: "h-12 px-6 gap-2",
 };
 
-const textSizes = { sm: "text-sm", md: "text-sm", lg: "text-base" };
-const textualTextSizes = { sm: "text-lg", md: "text-xl", lg: "text-2xl" };
+const textSizes = {
+  sm: "text-sm",
+  md: "text-sm",
+  lg: "text-base",
+};
+const textualTextSizes = {
+  sm: "text-lg",
+  md: "text-xl",
+  lg: "text-2xl",
+};
 
 const variants = {
   primary:

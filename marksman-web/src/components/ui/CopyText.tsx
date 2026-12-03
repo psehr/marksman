@@ -33,7 +33,12 @@ export default function CopyText({
   const busy = useRef(false);
   const revision = useRef(0);
 
-  useEffect(() => () => { revision.current++; }, []);
+  useEffect(
+    () => () => {
+      revision.current++;
+    },
+    [],
+  );
   useEffect(() => {
     if (!copied) return;
     const timer = setTimeout(() => setCopied(false), 2500);
@@ -61,19 +66,33 @@ export default function CopyText({
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <Button size={size} variant={variant} disabled={pending} onClick={() => void share()}>
+      <Button
+        size={size}
+        variant={variant}
+        disabled={pending}
+        onClick={() => void share()}
+      >
         <ActionIcon action={pending ? "refresh" : icon} />
         {pending ? "Copying…" : label}
       </Button>
-      {copied ? <p role="status" className="text-sm text-success">{copiedMessage}</p> : null}
+      {copied ? (
+        <p
+          role="status"
+          className="text-sm font-normal text-success text-center"
+        >
+          {copiedMessage}
+        </p>
+      ) : null}
       {fallbackText !== null ? (
         <>
-          <p role="alert" className="text-sm">{errorMessage}</p>
+          <p role="alert" className="text-sm">
+            {errorMessage}
+          </p>
           <textarea
             aria-label={fallbackLabel}
             readOnly
             value={fallbackText}
-            onFocus={event => event.currentTarget.select()}
+            onFocus={(event) => event.currentTarget.select()}
             className="w-full min-w-0 rounded border border-border bg-surface p-2 text-sm"
           />
         </>

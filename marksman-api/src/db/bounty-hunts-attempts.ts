@@ -166,7 +166,7 @@ export async function findBountyAttempts(
 ): Promise<BountyAttemptListResponse> {
   const pageNumber = Number.isInteger(page) && page > 0 ? page : 1;
 
-  const BOUNTY_ATTEMPTS_PAGE_SIZE = 5;
+  const BOUNTY_ATTEMPTS_PAGE_SIZE = 4;
 
   const rows = await connection
     .select({

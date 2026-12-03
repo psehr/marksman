@@ -1,6 +1,5 @@
 import { base_font } from "@/lib/fonts";
-import { ExtendedBounty } from "@marksman/contracts";
-import GradeIcon from "@/components/osu/GradeIcon";
+import type { ExtendedBounty } from "@marksman/contracts";
 import Link from "next/link";
 
 export default function GoalCategory({ bounty }: { bounty: ExtendedBounty }) {
@@ -11,17 +10,15 @@ export default function GoalCategory({ bounty }: { bounty: ExtendedBounty }) {
       : null;
 
   return (
-    <div className={`flex flex-col gap-4 py-2`}>
+    <div className="flex flex-col gap-1">
       {bounty.goal.type === "full_combo" ? (
         <>
-          <p className="text-foreground font-bold">
-            A <span className="text-accent">full-combo</span> is required
-          </p>
+          <p className="text-accent font-bold">Full-Combo</p>
           <div className={`${base_font.className} font-normal`}>
             <p className="text-xs text-foreground-muted font-bold">
               osu!stable requirements:
             </p>
-            <div className="flex gap-2 place-content-center border-separate">
+            <div className="flex flex-wrap gap-x-3 gap-y-1">
               <p className="text-xs text-foreground-muted">
                 SCT: {(bounty.goal.minimumComboRatio ?? 0.99) * 100}%
               </p>
@@ -40,32 +37,9 @@ export default function GoalCategory({ bounty }: { bounty: ExtendedBounty }) {
           </div>
         </>
       ) : null}
-      {bounty.goal.type === "pass" ? (
-        <div className="flex flex-col items-center">
-          <p className="text-foreground font-bold">
-            <span className="text-accent">Clear</span> the map without using
-            No-Fail.
-          </p>
-        </div>
-      ) : null}
-      {bounty.goal.minimumGrade !== undefined ? (
-        <div className="flex flex-col gap-2 items-center">
-          <p className="text-foreground">
-            A <span className="text-accent font-bold">minimum grade</span> is
-            required
-          </p>
-          <GradeIcon grade={bounty.goal.minimumGrade} size="md" />
-        </div>
-      ) : null}
-      {bounty.goal.minimumAccuracy !== undefined ? (
-        <p className="text-foreground">
-          Achieve at least{" "}
-          <span className="text-accent font-bold">
-            {bounty.goal.minimumAccuracy}%
-          </span>{" "}
-          accuracy
-        </p>
-      ) : null}
+      {bounty.goal.type === "pass" && (
+        <p className="text-accent font-bold">Clear/Pass</p>
+      )}
     </div>
   );
 }

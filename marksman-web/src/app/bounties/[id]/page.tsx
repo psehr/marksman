@@ -6,8 +6,7 @@ import { useParams, notFound } from "next/navigation";
 import BountyActions, {
   type AvailableActions,
 } from "@/components/bounties/details/BountyActions";
-import GoalCategory from "@/components/bounties/details/GoalCategory";
-import ModsRequirement from "@/components/bounties/details/ModsRequirement";
+import BountyRequirements from "@/components/bounties/details/BountyRequirements";
 import BeatmapRequirement from "@/components/bounties/details/BeatmapRequirement";
 import { useBountyDetails } from "@/hooks/useBountyDetails";
 import BountyCard from "@/components/bounties/BountyCard";
@@ -48,118 +47,114 @@ export default function BountyDetailsPage() {
     return (
       <div className="flex flex-col w-full h-full place-content-center items-center py-12 px-4 gap-8">
         <h1 className="sr-only">Bounty Details</h1>
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] w-full max-w-6xl h-fit gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] w-full max-w-6xl h-fit gap-x-8 gap-y-4">
           {queryStatus === "complete" && bounty ? (
             <>
-              <div className="flex flex-col gap-4 min-w-0">
+              <div className="flex min-w-0 flex-col gap-4 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
                 <BountyCard bounty={bounty} />
-                <BountyFunding bounty={bounty} refresh={refreshFunding}>
-                  {(fundingAction) => (
-                    <BountyActions
-                      bounty={bounty}
-                      refresh={refreshBounty}
-                      refreshEngagement={refreshEngagement}
-                      availableActions={availableActions}
-                      isAuthenticated={isAuthenticated}
-                      fundingAction={fundingAction}
-                    />
+                <div className="flex min-w-0 flex-col gap-4">
+                  <BountyFunding bounty={bounty} refresh={refreshFunding}>
+                    {(fundingAction) => (
+                      <BountyActions
+                        bounty={bounty}
+                        refresh={refreshBounty}
+                        refreshEngagement={refreshEngagement}
+                        availableActions={availableActions}
+                        isAuthenticated={isAuthenticated}
+                        fundingAction={fundingAction}
+                      />
+                    )}
+                  </BountyFunding>
+
+                  {bounty.beatmap && (
+                    <section aria-label="Beatmap requirement" className="min-w-0 font-bold">
+                      <BeatmapRequirement bounty={bounty} />
+                    </section>
                   )}
-                </BountyFunding>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <InfoSection title="Main Goal">
-                    <GoalCategory bounty={bounty} />
-                  </InfoSection>
-
-                  <InfoSection title="Mod Requirements">
-                    <ModsRequirement bounty={bounty} />
-                  </InfoSection>
-
-                  <InfoSection
-                    title="Beatmap Requirement"
-                    className="col-span-full"
-                  >
-                    <BeatmapRequirement bounty={bounty} />
-                  </InfoSection>
-                </div>
-                <div className="grid grid-cols-2 w-full gap-4">
-                  <UserStatsCardContainer cols={1} size="lg">
-                    <StatContainer
-                      stat={bounty.engagement.hunterCount}
-                      title={
-                        bounty.engagement.hunterCount > 1
-                          ? "Ongoing Hunts"
-                          : "Ongoing Hunt"
-                      }
-                      unit="count"
-                    />
-                  </UserStatsCardContainer>
-                  <UserStatsCardContainer cols={1} size="lg">
-                    <StatContainer
-                      stat={bounty.engagement.bookmarkCount}
-                      title={
-                        bounty.engagement.bookmarkCount > 1
-                          ? "Bookmarks"
-                          : "Bookmark"
-                      }
-                      unit="count"
-                    />
-                  </UserStatsCardContainer>
+                  <div className="grid grid-cols-2 w-full gap-4 lg:flex-1">
+                    <UserStatsCardContainer cols={1} size="lg" className="lg:h-auto lg:min-h-26">
+                      <StatContainer
+                        stat={bounty.engagement.hunterCount}
+                        title={
+                          bounty.engagement.hunterCount > 1
+                            ? "Ongoing Hunts"
+                            : "Ongoing Hunt"
+                        }
+                        unit="count"
+                      />
+                    </UserStatsCardContainer>
+                    <UserStatsCardContainer cols={1} size="lg" className="lg:h-auto lg:min-h-26">
+                      <StatContainer
+                        stat={bounty.engagement.bookmarkCount}
+                        title={
+                          bounty.engagement.bookmarkCount > 1
+                            ? "Bookmarks"
+                            : "Bookmark"
+                        }
+                        unit="count"
+                      />
+                    </UserStatsCardContainer>
+                  </div>
                 </div>
               </div>
-              <div className="flex flex-col gap-4 min-w-0">
-                <div
-                  role="group"
-                  aria-label="Bounty views"
-                  className="flex w-full flex-col sm:flex-row flex-wrap justify-center items-center bg-surface rounded border border-border"
-                >
-                  {(
-                    [
-                      ["activity", "Activity"],
-                      ["funding", "Funding"],
-                      ["comments", "Comments"],
-                    ] as const
-                  ).map(([value, label], index) => (
-                    <Fragment key={label}>
-                      {index > 0 ? (
-                        <span
-                          aria-hidden="true"
-                          className="text-border hidden md:inline"
+              <div className="flex min-w-0 flex-col gap-4 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
+                <BountyRequirements bounty={bounty} />
+                <div className="flex min-w-0 flex-col gap-4">
+                  <div
+                    role="group"
+                    aria-label="Bounty views"
+                    className="flex w-full flex-col sm:flex-row flex-wrap justify-center items-center bg-surface rounded border border-border"
+                  >
+                    {(
+                      [
+                        ["attempts", "Attempts"],
+                        ["activity", "Activity"],
+                        ["funding", "Funding"],
+                      ] as const
+                    ).map(([value, label], index) => (
+                      <Fragment key={label}>
+                        {index > 0 ? (
+                          <span
+                            aria-hidden="true"
+                            className="text-border hidden md:inline"
+                          >
+                            •
+                          </span>
+                        ) : null}
+                        <Button
+                          variant="textual"
+                          size="md"
+                          aria-pressed={view === value}
+                          onClick={() => setView(value)}
                         >
-                          •
-                        </span>
-                      ) : null}
-                      <Button
-                        variant="textual"
-                        size="md"
-                        aria-pressed={view === value}
-                        onClick={() => setView(value)}
-                      >
-                        {label}
-                      </Button>
-                    </Fragment>
-                  ))}
-                </div>
-                {view === "activity" ? (
-                  <div className="grid grid-cols-1 gap-4">
+                          {label}
+                        </Button>
+                      </Fragment>
+                    ))}
+                  </div>
+                  {view === "attempts" ? (
+                    <InfoSection
+                      title="Recent Attempts"
+                      className="min-h-0 lg:flex-1"
+                      contentClassName="mx-4 my-2 flex min-w-0 flex-1 flex-col items-stretch justify-start text-foreground-muted"
+                    >
+                      <BountyRecentAttempts bounty={bounty} />
+                    </InfoSection>
+                  ) : view === "activity" ? (
                     <InfoSection title="Recent Activity">
                       This section is not ready yet
                     </InfoSection>
-                    <InfoSection title="Recent Attempts">
-                      <BountyRecentAttempts bounty={bounty} />
-                    </InfoSection>
-                  </div>
-                ) : view === "funding" ? (
-                  <BountyFundingBreakdown
-                    bountyId={bounty.id}
-                    rewardBp={bounty.rewardBp}
-                  />
-                ) : (
-                  <InfoSection title="Comments">
-                    <p>Comments coming soon.</p>
-                  </InfoSection>
-                )}
+                  ) : (
+                    <BountyFundingBreakdown
+                      bountyId={bounty.id}
+                      rewardBp={bounty.rewardBp}
+                    />
+                  )}
+                </div>
               </div>
+              <InfoSection title="Comments" className="mt-4 min-w-0 lg:col-span-2">
+                <p>Comments coming soon.</p>
+              </InfoSection>
             </>
           ) : null}
           {queryStatus === "loading" ? <p>Loading bounty...</p> : null}

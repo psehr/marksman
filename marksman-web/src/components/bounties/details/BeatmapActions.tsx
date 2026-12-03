@@ -1,3 +1,4 @@
+import CopyText from "@/components/ui/CopyText";
 import ActionIcon from "@/components/ui/ActionIcon";
 import type { ExtendedBounty } from "@marksman/contracts";
 import Button from "@/components/ui/Button";
@@ -7,7 +8,7 @@ import { getBeatmapDownloadUrl } from "@/lib/beatmap-links";
 export default function BeatmapActions({ bounty }: { bounty: ExtendedBounty }) {
   const downloadUrl = getBeatmapDownloadUrl(bounty.beatmap);
   return (
-    <>
+    <div className="col-span-full grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-3">
       <ButtonLink
         size="lg"
         variant="primary"
@@ -38,6 +39,18 @@ export default function BeatmapActions({ bounty }: { bounty: ExtendedBounty }) {
           Download on osu!
         </Button>
       )}
-    </>
+
+      <CopyText
+        key={bounty.goal.beatmapId}
+        text={String(bounty.goal.beatmapId)}
+        label="Copy Beatmap ID"
+        icon="copy"
+        copiedMessage="Beatmap ID copied!"
+        errorMessage="Could not copy the beatmap ID. You can copy it below."
+        fallbackLabel="Beatmap ID"
+        size="lg"
+        variant="primary"
+      />
+    </div>
   );
 }

@@ -62,7 +62,7 @@ async function attempt(overrides: Partial<typeof huntAttempts.$inferInsert> = {}
 
 test("existing empty bounty succeeds while missing bounty throws", async () => {
   assert.deepEqual(await getBountyAttempts(bountyId, 1), {
-    items: [], total: 0, page: 1, pageSize: 5,
+    items: [], total: 0, page: 1, pageSize: 4,
   });
   await assert.rejects(getBountyAttempts(randomUUID(), 1), BountyNotFoundError);
 });
@@ -121,13 +121,13 @@ test("orders by played time then unique ID across page boundaries and excludes o
   const third = await findBountyAttempts(db, bountyId, 3);
   const expected = seeded.sort((a, b) => b.scoreEndedAt.getTime() - a.scoreEndedAt.getTime()
     || b.id.localeCompare(a.id)).map(row => row.id);
-  assert.deepEqual(first.items.map(item => item.id), expected.slice(0, 5));
-  assert.deepEqual(second.items.map(item => item.id), expected.slice(5));
+  assert.deepEqual(first.items.map(item => item.id), expected.slice(0, 4));
+  assert.deepEqual(second.items.map(item => item.id), expected.slice(4));
   assert.equal(new Set([...first.items, ...second.items].map(item => item.id)).size, 7);
   for (const [index, response] of [first, second, third].entries()) {
     assert.equal(response.total, 7);
     assert.equal(response.page, index + 1);
-    assert.equal(response.pageSize, 5);
+    assert.equal(response.pageSize, 4);
     bountyAttemptListResponseSchema.parse(response);
   }
   assert.deepEqual(third.items, []);

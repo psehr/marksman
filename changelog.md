@@ -9,13 +9,17 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ## Alpha - Update 5 — Pending
 
+### Features
+
+- feat: reorganize bounty details with compact requirements, separate Attempts/Activity/Funding views, full-width Comments, grouped beatmap actions and four entries per page for attempts and contributors.
+
 ### Fixes
 
 - 3f8a061 — fix: fall back to the base beatmap cover in bounty attempts when a higher-resolution cover is unavailable.
 
 ### Styles
 
-- style: refine bounty attempt cards with compact player and score details, official icons for recorded score mods and a No Mod badge for empty mod lists.
+- d543b17 — style: refine bounty attempt cards with compact player and score details, official icons for recorded score mods and a No Mod badge for empty mod lists.
 
 ## Alpha - Update 4 — 2026-12-02
 

@@ -1,14 +1,14 @@
 import { useSearchParams } from "next/navigation";
 
-export type BountyView = "activity" | "funding" | "comments";
+export type BountyView = "attempts" | "activity" | "funding";
 
 export function parseBountyView(value: string | null): BountyView {
-  return value === "funding" || value === "comments" ? value : "activity";
+  return value === "funding" || value === "activity" ? value : "attempts";
 }
 
 export function getBountyViewUrl(currentUrl: string, view: BountyView): URL {
   const url = new URL(currentUrl);
-  if (view === "activity") url.searchParams.delete("view");
+  if (view === "attempts") url.searchParams.delete("view");
   else url.searchParams.set("view", view);
   return url;
 }

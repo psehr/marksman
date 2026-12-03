@@ -16,14 +16,16 @@ export default function UserStatsCardContainer({
   children,
   cols,
   size = "md",
+  className = "",
 }: {
   children: React.ReactNode;
   cols: ColumnClass;
   size?: ContainerSize;
+  className?: string;
 }) {
   return (
     <div
-      className={`w-full min-w-0 ${sizes[size]} sm:h-26 flex bg-card border border-border rounded p-2 gap-4`}
+      className={`w-full min-w-0 ${sizes[size]} sm:h-26 flex bg-card border border-border rounded p-2 gap-4 ${className}`}
     >
       <div
         className={`grid ${columnStyles[cols]} size-full gap-2 sm:gap-0 p-1 bg-card-darker rounded border border-border/30 shadow-[inset_0_2px_8px_rgb(0_0_0/0.7)]`}
