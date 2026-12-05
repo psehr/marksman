@@ -56,7 +56,9 @@ function ConnectedActions({
         <BeatmapActions bounty={bounty} />
 
         {fundingAction}
-        <ShareBounty key={bounty.id} bountyId={bounty.id} />
+        <div className={!fundingAction ? "col-span-full" : "col-span-1"}>
+          <ShareBounty key={bounty.id} bountyId={bounty.id} />
+        </div>
       </div>
     );
   }

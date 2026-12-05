@@ -23,13 +23,14 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Styles
 
-- style: align Attempts and Funding pagination to panel bottoms and standardize detail and profile pagination with labeled arrows, bold page numbers and disabled boundary controls.
+- 7587e12 — style: align Attempts and Funding pagination to panel bottoms and standardize detail and profile pagination with labeled arrows, bold page numbers and disabled boundary controls.
 - 9040b97 — style: anchor bounty board pagination at the bottom of the content area and use labeled arrow buttons with a refined page indicator.
 - e37d16d — style: add a centered lighter background panel with subtle side shadows and spacing below the navbar and above the footer, excluding the homepage.
 - d543b17 — style: refine bounty attempt cards with compact player and score details, official icons for recorded score mods and a No Mod badge for empty mod lists.
 - 75bf2e4 — style: widen the stable combo threshold slider across mobile and desktop bounty creation layouts and highlight its threshold and required combo.
 - 8ee9093 — style: widen the minimum accuracy slider across mobile and desktop bounty creation layouts and highlight its selected threshold.
 - 440e112 — style: show the selected bounty sort icon inside the sorting dropdown.
+- style: expand the bounty share action across the full row when no funding action is present.
 - e326ff8 — style: outline the beatmap search button in bounty creation.
 - 8e00ac2 — style: refine bounty list empty messages with bold muted typography and bracketed labels.
 
