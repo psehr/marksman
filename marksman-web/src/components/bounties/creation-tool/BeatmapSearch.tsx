@@ -60,7 +60,7 @@ export default function BeatmapSearch({ onSelect }: BeatmapSearchProps) {
             required
             className="min-w-0 flex-1"
           />
-          <Button type="submit" disabled={!query.trim()}>
+          <Button type="submit" disabled={!query.trim()} variant="outline">
             Search
           </Button>
         </div>
