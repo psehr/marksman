@@ -173,10 +173,24 @@ export default function BountyFilters(props: {
           >
             Sort by
           </label>
-          <div className="flex gap-2">
+          <div className="relative flex gap-2">
+            <span
+              className="pointer-events-none absolute inset-y-0 left-3 flex w-5 items-center justify-center text-foreground-muted"
+              aria-hidden="true"
+            >
+              {props.selectedSortingMethod.type === "hunters" ? (
+                <ActionIcon action="hunt" />
+              ) : null}
+              {props.selectedSortingMethod.type === "date" ? (
+                <ActionIcon action="calendar" />
+              ) : null}
+              {props.selectedSortingMethod.type === "bpReward" ? (
+                <ActionIcon action="economy" />
+              ) : null}
+            </span>
             <select
               id="bounty-sort"
-              className="rounded border text-foreground-muted border-border bg-surface px-4 h-10 text-sm"
+              className="rounded border text-foreground-muted border-border bg-surface h-10 text-sm pl-10 pr-8"
               value={props.selectedSortingMethod.type}
               onChange={(event) => {
                 const type = event.currentTarget.value;

@@ -15,12 +15,13 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Fixes
 
-- fix: default completed bounties to newest completion, reset sorting when switching status filters and preserve explicit sort choices with a single browser-history entry per switch.
+- b28d6d9 — fix: default completed bounties to newest completion, reset sorting when switching status filters and preserve explicit sort choices with a single browser-history entry per switch.
 - 3f8a061 — fix: fall back to the base beatmap cover in bounty attempts when a higher-resolution cover is unavailable.
 
 ### Styles
 
 - d543b17 — style: refine bounty attempt cards with compact player and score details, official icons for recorded score mods and a No Mod badge for empty mod lists.
+- style: show the selected bounty sort icon inside the sorting dropdown.
 
 ## Alpha - Update 4 — 2026-12-02
 

@@ -17,6 +17,7 @@ type Action =
   | "rankings"
   | "wiki"
   | "completed"
+  | "calendar"
   | "create"
   | "back"
   | "continue"
@@ -27,6 +28,14 @@ type Action =
 export default function ActionIcon({ action }: { action: Action }) {
   let artwork: ReactNode;
   switch (action) {
+    case "calendar":
+      artwork = (
+        <>
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M7 3v4m10-4v4M3 11h18M7 15h2m4 0h2m-8 3h2" />
+        </>
+      );
+      break;
     case "completed":
       artwork = <><circle cx="12" cy="12" r="9" /><path d="m7 12 3 3 7-7" /></>;
       break;
