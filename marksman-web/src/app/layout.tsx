@@ -5,6 +5,7 @@ import NavBar from "@/components/layout/NavBar";
 import { base_font } from "@/lib/fonts";
 import Footer from "@/components/layout/Footer";
 import AlphaAccessGate from "@/components/auth/AlphaAccessGate";
+import SiteContent from "@/components/layout/SiteContent";
 
 export const metadata: Metadata = {
   title: "🎯 Marksman - osu! bounties",
@@ -21,9 +22,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AuthProvider>
           <NavBar />
 
-          <div className="flex flex-1 flex-col">
+          <SiteContent>
             <AlphaAccessGate>{children}</AlphaAccessGate>
-          </div>
+          </SiteContent>
           <Footer />
         </AuthProvider>
       </body>

@@ -12,7 +12,7 @@ are marked until deployment is confirmed. Deployment names increment as
 ### Features
 
 - c73cb32 — feat: reorganize bounty details with compact requirements, separate Attempts/Activity/Funding views, full-width Comments, grouped beatmap actions and four entries per page for attempts and contributors.
-- feat: reorganize bounty creation into responsive columns with separate search and beatmap preview panels, an evenly spaced reward tier grid, a bottom-aligned create button and a pulsing search outline until a beatmap is selected.
+- 7bc53b4 — feat: reorganize bounty creation into responsive columns with separate search and beatmap preview panels, an evenly spaced reward tier grid, a bottom-aligned create button and a pulsing search outline until a beatmap is selected.
 - eeae136 — feat: add shared loading spinners to page and panel loading messages and pending actions, with accessible labels and reduced-motion support.
 
 ### Fixes
@@ -23,6 +23,7 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Styles
 
+- style: add a centered lighter background panel with subtle side shadows and spacing below the navbar and above the footer, excluding the homepage.
 - d543b17 — style: refine bounty attempt cards with compact player and score details, official icons for recorded score mods and a No Mod badge for empty mod lists.
 - 75bf2e4 — style: widen the stable combo threshold slider across mobile and desktop bounty creation layouts and highlight its threshold and required combo.
 - 8ee9093 — style: widen the minimum accuracy slider across mobile and desktop bounty creation layouts and highlight its selected threshold.
