@@ -21,19 +21,19 @@ export default function RewardStep({ props }: { props: RewardStepProps }) {
   function tierBreakdown() {
     return (
       <div className="flex flex-col gap-2 flex-1 min-w-0 w-full p-2 place-content-around items-end">
-        <div className="grid grid-cols-2 md:flex md:flex-row flex-wrap gap-1 w-full place-content-end">
+        <div className="grid w-full grid-cols-2 gap-1 sm:grid-cols-3">
           {allTiers.map((tier) => (
             <button
               key={tier.name}
               type="button"
               onClick={() => props.setReward(tier.minimumBp)}
               aria-label={`Set reward to ${tier.minimumBp.toLocaleString()} BP (${tier.name})`}
-              className="cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+              className="min-w-0 cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
             >
               <BountyTierBadge
                 tier={tier.name}
                 size="xl"
-                className={`${currentTier !== tier.name ? "opacity-20" : ""} w-28 sm:w-fit`}
+                className={`${currentTier !== tier.name ? "opacity-20" : ""} w-full`}
               />
             </button>
           ))}

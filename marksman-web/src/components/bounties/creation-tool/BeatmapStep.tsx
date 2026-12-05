@@ -1,9 +1,9 @@
 import Button from "@/components/ui/Button";
 import LoadingStatus from "@/components/ui/LoadingStatus";
 import type { BeatmapStepProps } from "./creation-tool.types";
-import BeatmapSearch from "./BeatmapSearch";
 import { BeatmapCard } from "@/components/beatmaps/BeatmapCard";
 import { osuBeatmapMetadatatoBountyBeatmapMetadata } from "@marksman/contracts";
+import { aes_font } from "@/lib/fonts";
 
 export default function BeatmapStep({ props }: { props: BeatmapStepProps }) {
   const beatmapMetadata = props.beatmapMetadata
@@ -44,8 +44,14 @@ export default function BeatmapStep({ props }: { props: BeatmapStepProps }) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 w-full">
-      <BeatmapSearch onSelect={props.onBeatmapSelect} />
+    <div className="flex flex-col items-center place-content-center gap-4 h-full w-full">
+      {props.beatmapLookupStatus === "idle" ? (
+        <p
+          className={`text-center text-sm text-foreground-muted/50 font-bold ${aes_font.className}`}
+        >
+          [ Try selecting a beatmap first. ]
+        </p>
+      ) : null}
       {beatmapMetadata ? (
         <div className="flex flex-col gap-2 w-full min-w-0">
           <BeatmapCard beatmapMetadata={beatmapMetadata} />

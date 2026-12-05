@@ -4,6 +4,15 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+@keyframes beatmap-search-outline {
+  0%, 100% {
+    outline-color: var(--color-accent);
+  }
+  50% {
+    outline-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+}
+
 @keyframes attempt-pending-border {
   0%, 100% {
     border-color: var(--color-accent);

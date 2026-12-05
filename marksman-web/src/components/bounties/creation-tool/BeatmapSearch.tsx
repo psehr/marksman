@@ -9,9 +9,13 @@ import { parseBeatmapSearchInput } from "./creation-tool.utils";
 
 type BeatmapSearchProps = {
   onSelect: (beatmapId: number) => void;
+  highlight?: boolean;
 };
 
-export default function BeatmapSearch({ onSelect }: BeatmapSearchProps) {
+export default function BeatmapSearch({
+  onSelect,
+  highlight = false,
+}: BeatmapSearchProps) {
   const inputId = useId();
   const [query, setQuery] = useState("");
   const [inputError, setInputError] = useState<string | null>(null);
@@ -58,9 +62,13 @@ export default function BeatmapSearch({ onSelect }: BeatmapSearchProps) {
             size="lg"
             maxLength={200}
             required
-            className="min-w-0 flex-1"
+            className={`min-w-0 flex-1 ${highlight ? "outline-2 outline-accent motion-safe:animate-[beatmap-search-outline_1s_ease-in-out_infinite] focus-visible:animate-none" : ""}`}
           />
-          <Button type="submit" disabled={!query.trim()} variant="outline">
+          <Button
+            type="submit"
+            disabled={!query.trim()}
+            variant={highlight ? "accent" : "outline"}
+          >
             Search
           </Button>
         </div>

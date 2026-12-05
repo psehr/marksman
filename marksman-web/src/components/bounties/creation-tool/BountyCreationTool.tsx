@@ -2,9 +2,10 @@
 
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useBeatmapMetadata } from "@/hooks/useBeatmapMetadata";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import LoginStep from "./LoginStep";
 import BeatmapStep from "./BeatmapStep";
+import BeatmapSearch from "./BeatmapSearch";
 import GoalStep from "./GoalStep";
 import ModsStep from "./ModsStep";
 import {
@@ -260,58 +261,84 @@ export default function BountyCreationTool() {
     );
   }
 
-  const sections = [
-    {
-      title: "Beatmap Selection",
-      content: <BeatmapStep props={beatmapStepProps} />,
-    },
-    { title: "Mod Requirements", content: <ModsStep props={modsStepProps} /> },
-    { title: "Completion Goal", content: <GoalStep props={goalStepProps} /> },
-    {
-      title: "Reward Selection",
-      content: (
-        <div className="flex flex-col gap-4">
-          <RewardStep props={rewardStepProps} />
-          <CreationSubmit props={submissionProps} />
-        </div>
-      ),
-    },
-  ];
+  function renderSection(title: string, content: ReactNode, className = "") {
+    return (
+      <section
+        key={title}
+        aria-label={title}
+        className={`flex w-full min-w-0 flex-col text-end ${className}`}
+      >
+        <h2
+          className={`text-lg sm:text-2xl font-bold text-foreground-muted ${aes_font.className}`}
+        >
+          {title}
+        </h2>
+        <fieldset
+          disabled={creation.pending}
+          className="flex min-w-0 flex-1 flex-col bg-surface border border-border rounded p-4"
+        >
+          <legend className="sr-only">{title}</legend>
+          {content}
+        </fieldset>
+      </section>
+    );
+  }
 
   return (
-    <>
-      {previewCardContent ? (
-        <div className="w-full max-w-2xl text-end">
-          <h2
-            className={`text-lg sm:text-2xl font-bold text-foreground-muted ${aes_font.className}`}
-          >
-            Bounty Preview
-          </h2>
+    <div className="grid w-full max-w-6xl grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
+      {renderSection(
+        "Beatmap Selection",
+        <BeatmapSearch
+          onSelect={beatmapStepProps.onBeatmapSelect}
+          highlight={beatmapId == null}
+        />,
+        "lg:col-start-1 lg:row-start-1",
+      )}
+      <section
+        aria-label="Bounty Preview"
+        className="flex w-full min-w-0 flex-col text-end lg:col-start-2 lg:row-start-1"
+      >
+        <h2
+          className={`text-lg sm:text-2xl font-bold text-foreground-muted ${aes_font.className}`}
+        >
+          Bounty Preview
+        </h2>
+        {previewCardContent ? (
           <BountyPreview content={previewCardContent} />
-        </div>
-      ) : null}
-      <div className="flex w-full max-w-2xl flex-col gap-6">
-        {sections.map(({ title, content }) => (
-          <section
-            key={title}
-            aria-label={title}
-            className="w-full min-w-0 text-end"
+        ) : (
+          <p
+            className={`flex flex-1 items-center justify-center text-center rounded border border-border bg-surface p-4 text-sm text-foreground-muted/50 font-bold ${aes_font.className}`}
           >
-            <h2
-              className={`text-lg sm:text-2xl font-bold text-foreground-muted ${aes_font.className}`}
-            >
-              {title}
-            </h2>
-            <fieldset
-              disabled={creation.pending}
-              className="min-w-0 bg-surface border border-border rounded p-4"
-            >
-              <legend className="sr-only">{title}</legend>
-              {content}
-            </fieldset>
-          </section>
-        ))}
+            [ Try selecting a beatmap first. ]
+          </p>
+        )}
+      </section>
+      {renderSection(
+        "Beatmap Preview",
+        <BeatmapStep props={beatmapStepProps} />,
+        "lg:col-start-2 lg:row-start-2",
+      )}
+      {renderSection(
+        "Mod Requirements",
+        <ModsStep props={modsStepProps} />,
+        "lg:col-start-1 lg:row-start-2",
+      )}
+      {renderSection(
+        "Completion Goal",
+        <GoalStep props={goalStepProps} />,
+        "lg:col-start-1 lg:row-start-3",
+      )}
+      <div className="flex min-w-0 lg:col-start-2 lg:row-start-3">
+        {renderSection(
+          "Reward Selection",
+          <div className="flex flex-1 flex-col gap-4">
+            <RewardStep props={rewardStepProps} />
+            <div className="mt-auto">
+              <CreationSubmit props={submissionProps} />
+            </div>
+          </div>,
+        )}
       </div>
-    </>
+    </div>
   );
 }
