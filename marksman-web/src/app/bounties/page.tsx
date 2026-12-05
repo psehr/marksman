@@ -137,9 +137,9 @@ function Bounties() {
   }
 
   return (
-    <div className="flex flex-col w-full h-full items-center gap-8 py-12 px-4">
+    <div className="flex flex-1 flex-col w-full items-center gap-8 py-12 px-4">
       <h1 className="sr-only">Bounty Board</h1>
-      <div className="flex flex-col w-full max-w-6xl h-full items-center gap-4">
+      <div className="flex flex-1 flex-col w-full max-w-6xl items-center gap-4">
         <div className="flex flex-col w-full gap-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <ButtonLink
@@ -197,7 +197,7 @@ function Bounties() {
             }}
           />
         </div>
-        <div className="w-full max-w-6xl h-1/2 flex place-content-center items-center">
+        <div className="w-full max-w-6xl flex place-content-center items-center">
           {queryStatus === "complete" ? (
             <BountyList
               bounties={bounties}
@@ -212,24 +212,27 @@ function Bounties() {
         {queryStatus === "complete" && (totalPages > 1 || page > 1) ? (
           <nav
             aria-label="Bounty pagination"
-            className="flex flex-wrap items-center justify-center gap-4"
+            className="mt-auto flex flex-wrap items-center justify-center gap-4"
           >
             <Button
+              aria-label="Previous page"
               disabled={page <= 1}
               onClick={() =>
                 updateFilters({ page: page === 2 ? null : String(page - 1) })
               }
             >
-              Previous
+              <ActionIcon action="back" />
             </Button>
-            <span>
-              Page {page} of {totalPages}
+            <span className="text-foreground-muted">
+              Page <span className="font-bold">{page}</span> of{" "}
+              <span className="font-bold">{totalPages}</span>
             </span>
             <Button
+              aria-label="Next page"
               disabled={page >= totalPages}
               onClick={() => updateFilters({ page: String(page + 1) })}
             >
-              Next
+              <ActionIcon action="continue" />
             </Button>
             {page > totalPages ? (
               <Button onClick={() => updateFilters({ page: null })}>
