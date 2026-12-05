@@ -3,6 +3,7 @@
 import LoadingStatus from "@/components/ui/LoadingStatus";
 import { useBountyAttempts } from "@/hooks/useBountyAttempts";
 import Button from "@/components/ui/Button";
+import ActionIcon from "@/components/ui/ActionIcon";
 import { useState } from "react";
 import BountyAttemptCard from "./BountyAttemptCard";
 import { ExtendedBounty } from "@marksman/contracts";
@@ -60,24 +61,27 @@ function AttemptsList({ bounty }: { bounty: ExtendedBounty }) {
       {(totalPages > 1 || page > 1) && (
         <nav
           aria-label="Attempts pagination"
-          className="flex flex-wrap items-center justify-center gap-2 text-xs text-foreground-muted"
+          className="mt-auto flex flex-wrap items-center justify-center gap-2 text-xs text-foreground-muted"
         >
           <Button
             size="sm"
+            aria-label="Previous page"
             disabled={page === 1}
             onClick={() => setPage(page - 1)}
           >
-            Previous
+            <ActionIcon action="back" />
           </Button>
           <span aria-live="polite">
-            Page {page} of {totalPages}
+            Page <span className="font-bold">{page}</span> of{" "}
+            <span className="font-bold">{totalPages}</span>
           </span>
           <Button
             size="sm"
+            aria-label="Next page"
             disabled={page >= totalPages}
             onClick={() => setPage(page + 1)}
           >
-            Next
+            <ActionIcon action="continue" />
           </Button>
         </nav>
       )}

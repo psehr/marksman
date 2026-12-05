@@ -134,7 +134,7 @@ function UserProfile({ id }: { id: string }) {
               {eventsQueryStatus === "complete" && events ? (
                 <div className="flex min-h-0 flex-1 flex-col gap-4">
                   <EventHistory events={events} />
-                  <div className="shrink-0 self-center">
+                  <div className="mt-auto shrink-0 self-center">
                     <PageSelector
                       entriesLength={events.length}
                       pageSize={PROFILE_HISTORY_PAGE_SIZE}
@@ -168,7 +168,7 @@ function UserProfile({ id }: { id: string }) {
                 ledgerEntries ? (
                   <div className="flex min-h-0 flex-1 flex-col gap-4">
                     <LedgerEntries entries={ledgerEntries} />
-                    <div className="shrink-0 self-center">
+                    <div className="mt-auto shrink-0 self-center">
                       <PageSelector
                         entriesLength={ledgerEntries.length}
                         pageSize={PROFILE_HISTORY_PAGE_SIZE}

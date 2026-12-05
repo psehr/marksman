@@ -3,6 +3,7 @@
 import LoadingStatus from "@/components/ui/LoadingStatus";
 import { useBountyFundingBreakdown } from "@/hooks/useBountyFundingBreakdown";
 import Button from "@/components/ui/Button";
+import ActionIcon from "@/components/ui/ActionIcon";
 import BPIcon from "@/components/economy/BPIcon";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -49,7 +50,7 @@ function FundingList({
   );
 
   return (
-    <div className="flex flex-col w-full min-w-0 gap-2">
+    <div className="flex flex-1 flex-col w-full min-w-0 gap-2">
       <p className="text-xs italic w-full text-center text-foreground-muted">
         List of the players that funded this bounty, with their cumulated
         contributions
@@ -110,13 +111,13 @@ function FundingList({
         ))}
       </ul>
       {totalPages > 1 && (
-        <nav aria-label="Funding pagination" className="flex flex-wrap items-center justify-center gap-2 text-xs text-foreground-muted">
-          <Button size="sm" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>
-            Previous
+        <nav aria-label="Funding pagination" className="mt-auto flex flex-wrap items-center justify-center gap-2 text-xs text-foreground-muted">
+          <Button size="sm" aria-label="Previous page" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>
+            <ActionIcon action="back" />
           </Button>
-          <span aria-live="polite">Page {currentPage} of {totalPages}</span>
-          <Button size="sm" disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>
-            Next
+          <span aria-live="polite">Page <span className="font-bold">{currentPage}</span> of <span className="font-bold">{totalPages}</span></span>
+          <Button size="sm" aria-label="Next page" disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>
+            <ActionIcon action="continue" />
           </Button>
         </nav>
       )}
