@@ -101,23 +101,34 @@ export default function GoalStep({ props }: { props: GoalStepProps }) {
             </p>
           </label>
           {props.customizeStableComboThreshold ? (
-            <label className="flex flex-col w-full items-end">
-              <div className="flex flex-col sm:gap-2 sm:flex-row tabular-nums">
-                <span>Threshold: {props.selectedMinimumComboPercentage}%</span>
-                <span>•</span>
-                <span>Minimum required combo: </span>
-                {minimumRequiredCombo && maxCombo ? (
-                  <span>
-                    {minimumRequiredCombo} / {props.beatmapMaxCombo}
+            <label className="flex flex-col w-full text-start sm:items-end">
+              <div className="flex flex-col sm:gap-2 sm:flex-row tabular-nums font-bold">
+                <span>
+                  SCT:{" "}
+                  <span className="text-accent">
+                    {props.selectedMinimumComboPercentage}%
                   </span>
-                ) : (
-                  <span>data unavailable</span>
-                )}
+                </span>
+                <span className="hidden sm:inline">•</span>
+                <span>
+                  Combo{" "}
+                  {minimumRequiredCombo && maxCombo ? (
+                    <span>
+                      ≥{" "}
+                      <span className="text-accent">
+                        {minimumRequiredCombo}
+                      </span>{" "}
+                      / {props.beatmapMaxCombo}
+                    </span>
+                  ) : (
+                    <span>data unavailable</span>
+                  )}
+                </span>
               </div>
 
               <input
                 type="range"
-                className="accent-accent"
+                className="accent-accent w-full sm:w-2/3"
                 min={1}
                 max={100}
                 step={1}

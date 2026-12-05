@@ -22,7 +22,8 @@ are marked until deployment is confirmed. Deployment names increment as
 ### Styles
 
 - d543b17 — style: refine bounty attempt cards with compact player and score details, official icons for recorded score mods and a No Mod badge for empty mod lists.
-- style: widen the minimum accuracy slider across mobile and desktop bounty creation layouts and highlight its selected threshold.
+- style: widen the stable combo threshold slider across mobile and desktop bounty creation layouts and highlight its threshold and required combo.
+- 8ee9093 — style: widen the minimum accuracy slider across mobile and desktop bounty creation layouts and highlight its selected threshold.
 - 440e112 — style: show the selected bounty sort icon inside the sorting dropdown.
 - e326ff8 — style: outline the beatmap search button in bounty creation.
 
