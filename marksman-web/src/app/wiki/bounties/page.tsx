@@ -17,8 +17,8 @@ export default function WikiBountiesPage() {
         <p>
           Bounties are <AccentText>user-made challenges</AccentText> that can be
           completed by other players using the{" "}
-          <WikiLink url="/wiki/hunting">hunting system</WikiLink>, they can
-          be created by any player using the{" "}
+          <WikiLink url="/wiki/hunting">hunting system</WikiLink>, they can be
+          created by any player using the{" "}
           <AccentText>Bounty Creation Tool</AccentText>.
         </p>
         <p>
@@ -84,8 +84,8 @@ export default function WikiBountiesPage() {
             </p>
             <p>
               Due to osu! limitations, there is an important{" "}
-              <WikiLink url="/wiki/bounties#fc-ruling">ruling</WikiLink> on
-              what qualifies as a full-combo in Marksman.
+              <WikiLink url="/wiki/bounties#fc-ruling">ruling</WikiLink> on what
+              qualifies as a full-combo in Marksman.
             </p>
             <p>
               The full-combo type has a “Stable-Combo-Threshold” property that
@@ -120,17 +120,20 @@ export default function WikiBountiesPage() {
             A <AccentText>minimum grade</AccentText> is an optional requirement
             for either Pass or Full-Combo bounties. The score must achieve the
             selected grade or higher, as explained in the{" "}
-            <WikiLink url="/wiki/bounties#grade-requirement">grade requirement</WikiLink>
-            {" "}section. If minimum accuracy is also set, both requirements must
-            be met alongside the goal and mod requirements.
+            <WikiLink url="/wiki/bounties#grade-requirement">
+              grade requirement
+            </WikiLink>{" "}
+            section. If minimum accuracy is also set, both requirements must be
+            met alongside the goal and mod requirements.
           </p>
         </WikiSubSection>
         <WikiSubSection id="mod-rules" index="VI.">
           <p>
             A bounty's mod requirements determine which mods a qualifying score
             must use or avoid. Mods can be <AccentText>required</AccentText>,{" "}
-            <AccentText>forbidden</AccentText> or <AccentText>optional</AccentText>.
-            A bounty can require some mods while forbidding others.
+            <AccentText>forbidden</AccentText> or{" "}
+            <AccentText>optional</AccentText>. A bounty can require some mods
+            while forbidding others.
           </p>
           <WikiSubSection id="any-mods" index="1.">
             <p>
@@ -145,24 +148,26 @@ export default function WikiBountiesPage() {
             <p>
               <AccentText>Exact mods</AccentText> means a score must use all
               required mods and no additional mods, in any order. An exact
-              requirement with no required mods means <AccentText>No Mod (NM)</AccentText>.
-              Classic (CL) and Spun Out (SO) are ignored when they have no custom
-              settings, including for exact and NM requirements.
+              requirement with no required mods means{" "}
+              <AccentText>No Mod (NM)</AccentText>. Classic (CL) and Spun Out
+              (SO) are ignored when they have no custom settings, including for
+              exact and NM requirements.
             </p>
           </WikiSubSection>
           <WikiSubSection id="included-mods" index="3.">
             <p>
               <AccentText>Required mods</AccentText> must all be present in the
               score. For example, requiring HD and HR means both must be used.
-              Additional supported mods are allowed unless exact mods are required.
+              Additional supported mods are allowed unless exact mods are
+              required.
             </p>
           </WikiSubSection>
           <WikiSubSection id="excluded-mods" index="4.">
             <p>
               <AccentText>Forbidden mods</AccentText> must all be absent from
               the score and appear crossed out. For example, a bounty requiring
-              HD and forbidding HT permits HDHR when additional mods are allowed,
-              but rejects any score using HT.
+              HD and forbidding HT permits HDHR when additional mods are
+              allowed, but rejects any score using HT.
             </p>
           </WikiSubSection>
         </WikiSubSection>
@@ -255,18 +260,16 @@ export default function WikiBountiesPage() {
       </WikiSection>
       <WikiSection title="Grade requirement" id="grade-requirement">
         <p>
-          Either <WikiLink url="/wiki/bounties#goal-types">goal type</WikiLink>
-          {" "}can have an optional <AccentText>minimum grade</AccentText>
-          {" "}requirement. When set, completion requires the{" "}
+          Either <WikiLink url="/wiki/bounties#goal-types">goal type</WikiLink>{" "}
+          can have an optional <AccentText>minimum grade</AccentText>{" "}
+          requirement. When set, completion requires the{" "}
           <WikiLink url="/wiki/hunting#what-is-valid-score">
             valid score
           </WikiLink>{" "}
           to be graded <AccentText>at or above</AccentText> the selected grade.
         </p>
-        <p> The grades are ordered as follows:</p>
+        <p> The selectable minimum grades are ordered as follows:</p>
         <div className="flex flex-col sm:flex-row my-2 sm:gap-2 text-xl font-bold place-content-center items-center">
-          <GradeIcon grade="D" />
-          <span>{"<"}</span>
           <GradeIcon grade="C" />
           <span>{"<"}</span>
           <GradeIcon grade="B" />
@@ -303,7 +306,8 @@ export default function WikiBountiesPage() {
           </WikiLink>
           , except for <AccentText>Classic (CL)</AccentText> and{" "}
           <AccentText>Spun Out (SO)</AccentText>, which are{" "}
-          <AccentText>ignored</AccentText> during verification when they have no custom settings.
+          <AccentText>ignored</AccentText> during verification when they have no
+          custom settings.
         </p>
         <p>
           Mod customization is also <AccentText>not allowed</AccentText>.

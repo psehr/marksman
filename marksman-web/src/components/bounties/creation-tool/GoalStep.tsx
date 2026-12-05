@@ -9,7 +9,7 @@ export const radioIconLabelClassName =
 import { osuGradeSchema } from "@marksman/contracts";
 import GradeIcon from "@/components/osu/GradeIcon";
 import Link from "next/link";
-const minimumGrades = osuGradeSchema.exclude(["F", "SH", "XH"]).options;
+const minimumGrades = osuGradeSchema.exclude(["F", "SH", "XH", "D"]).options;
 
 export default function GoalStep({ props }: { props: GoalStepProps }) {
   const minimumRequiredCombo =

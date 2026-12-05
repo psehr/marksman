@@ -18,11 +18,12 @@ are marked until deployment is confirmed. Deployment names increment as
 
 - b28d6d9 — fix: default completed bounties to newest completion, reset sorting when switching status filters and preserve explicit sort choices with a single browser-history entry per switch.
 - 3f8a061 — fix: fall back to the base beatmap cover in bounty attempts when a higher-resolution cover is unavailable.
+- fix: remove the redundant D minimum grade choice from bounty creation and update the wiki's selectable grade list.
 
 ### Styles
 
 - d543b17 — style: refine bounty attempt cards with compact player and score details, official icons for recorded score mods and a No Mod badge for empty mod lists.
-- style: widen the stable combo threshold slider across mobile and desktop bounty creation layouts and highlight its threshold and required combo.
+- 75bf2e4 — style: widen the stable combo threshold slider across mobile and desktop bounty creation layouts and highlight its threshold and required combo.
 - 8ee9093 — style: widen the minimum accuracy slider across mobile and desktop bounty creation layouts and highlight its selected threshold.
 - 440e112 — style: show the selected bounty sort icon inside the sorting dropdown.
 - e326ff8 — style: outline the beatmap search button in bounty creation.
