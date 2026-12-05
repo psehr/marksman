@@ -1,4 +1,6 @@
 "use client";
+
+import LoadingStatus from "@/components/ui/LoadingStatus";
 import { AuthButton } from "@/components/auth/AuthButton";
 import Button from "@/components/ui/Button";
 import { InfoSection } from "@/components/ui/InfoSection";
@@ -20,7 +22,7 @@ import { useProfileId } from "@/hooks/useProfileId";
 
 export default function UserPage() {
   return (
-    <Suspense fallback={<p>Loading profile...</p>}>
+    <Suspense fallback={<LoadingStatus>Loading profile...</LoadingStatus>}>
       <ResolvedUserProfile />
     </Suspense>
   );
@@ -32,7 +34,7 @@ function ResolvedUserProfile() {
 
   switch (resolution.status) {
     case "loading":
-      return <p>Loading profile...</p>;
+      return <LoadingStatus>Loading profile...</LoadingStatus>;
     case "notFound":
       return notFound();
     case "errored":
@@ -92,7 +94,7 @@ function UserProfile({ id }: { id: string }) {
   if (userQueryStatus === "loading") {
     return (
       <div className="flex size-full place-content-center items-center">
-        <p>Loading...</p>
+        <LoadingStatus>Loading...</LoadingStatus>
       </div>
     );
   }
@@ -120,7 +122,7 @@ function UserProfile({ id }: { id: string }) {
               className="min-w-0 h-96"
               contentClassName="flex min-h-0 flex-1 flex-col p-4"
             >
-              {eventsQueryStatus === "loading" ? <p>Loading...</p> : null}
+              {eventsQueryStatus === "loading" ? <LoadingStatus>Loading...</LoadingStatus> : null}
               {eventsQueryStatus === "errored" ? (
                 <div className="flex gap-2">
                   <p>Error loading events</p>
@@ -151,7 +153,7 @@ function UserProfile({ id }: { id: string }) {
                 contentClassName="flex min-h-0 flex-1 flex-col p-4"
               >
                 {userIsPageOwner && ledgerQueryStatus === "loading" ? (
-                  <p>Loading...</p>
+                  <LoadingStatus>Loading...</LoadingStatus>
                 ) : null}
                 {userIsPageOwner && ledgerQueryStatus === "errored" ? (
                   <div className="flex gap-2">
@@ -189,7 +191,7 @@ function UserProfile({ id }: { id: string }) {
                 <ProfileBountySlots hunts={hunts} />
               </div>
             ) : null}
-            {huntsQueryStatus === "loading" ? <p>Loading hunts...</p> : null}
+            {huntsQueryStatus === "loading" ? <LoadingStatus>Loading hunts...</LoadingStatus> : null}
             {huntsQueryStatus === "errored" ? (
               <>
                 <p>Error loading hunts</p>
@@ -237,7 +239,7 @@ function UserProfile({ id }: { id: string }) {
               <BountyList bounties={createdBounties} hasBounties />
             ) : null}
             {createdBountiesQueryStatus === "loading" ? (
-              <p>Loading...</p>
+              <LoadingStatus>Loading...</LoadingStatus>
             ) : null}
             {createdBountiesQueryStatus === "errored" ? (
               <>
@@ -266,7 +268,7 @@ function UserProfile({ id }: { id: string }) {
             {wonBountiesQueryStatus === "complete" ? (
               <BountyList bounties={wonBounties} hasBounties />
             ) : null}
-            {wonBountiesQueryStatus === "loading" ? <p>Loading...</p> : null}
+            {wonBountiesQueryStatus === "loading" ? <LoadingStatus>Loading...</LoadingStatus> : null}
             {wonBountiesQueryStatus === "errored" ? (
               <>
                 <p>Error loading bounties</p>

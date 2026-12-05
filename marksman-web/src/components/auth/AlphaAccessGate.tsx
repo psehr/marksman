@@ -1,5 +1,6 @@
 "use client";
 
+import LoadingStatus from "@/components/ui/LoadingStatus";
 import { aes_font } from "@/lib/fonts";
 import Button from "../ui/Button";
 import { InfoSection } from "../ui/InfoSection";
@@ -17,7 +18,7 @@ export default function AlphaAccessGate({
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-3 px-4 py-12 text-center">
-      {loading ? <p>Loading...</p> : null}
+      {loading ? <LoadingStatus>Loading...</LoadingStatus> : null}
       {error ? (
         <InfoSection
           title="Error"

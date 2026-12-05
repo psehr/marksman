@@ -1,5 +1,6 @@
 "use client";
 
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { useId, useRef, useState } from "react";
 import type { useBountyActions } from "@/hooks/useBountyActions";
 import Button from "@/components/ui/Button";
@@ -30,7 +31,7 @@ export default function CancelBountyAction({ cancel }: Props) {
           else setConfirming(true);
         }}
       >
-        <ActionIcon action={cancel.pending || cancel.refreshFailed ? "refresh" : "cancel"} />
+        {cancel.pending ? <LoadingSpinner /> : <ActionIcon action={cancel.refreshFailed ? "refresh" : "cancel"} />}
         {cancel.pending ? "Cancelling..." : cancel.refreshFailed ? "Retry refresh" : "Cancel bounty"}
       </Button>
       {confirming && !cancel.refreshFailed && (
@@ -47,6 +48,7 @@ export default function CancelBountyAction({ cancel }: Props) {
           <div className="flex flex-wrap gap-2">
             <Button autoFocus disabled={cancel.pending} onClick={dismiss}>Keep bounty</Button>
             <Button variant="danger" disabled={cancel.pending} onClick={() => void cancel.run()}>
+              {cancel.pending ? <LoadingSpinner /> : null}
               {cancel.pending ? "Cancelling..." : "Confirm cancellation"}
             </Button>
           </div>

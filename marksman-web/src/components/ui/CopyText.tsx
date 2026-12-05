@@ -1,5 +1,6 @@
 "use client";
 
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import ActionIcon from "@/components/ui/ActionIcon";
 
 import { useEffect, useRef, useState } from "react";
@@ -72,7 +73,7 @@ export default function CopyText({
         disabled={pending}
         onClick={() => void share()}
       >
-        <ActionIcon action={pending ? "refresh" : icon} />
+        {pending ? <LoadingSpinner /> : <ActionIcon action={icon} />}
         {pending ? "Copying…" : label}
       </Button>
       {copied ? (

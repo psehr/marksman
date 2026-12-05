@@ -1,5 +1,6 @@
 "use client";
 
+import LoadingStatus from "@/components/ui/LoadingStatus";
 import { Fragment } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useParams, notFound } from "next/navigation";
@@ -157,7 +158,7 @@ export default function BountyDetailsPage() {
               </InfoSection>
             </>
           ) : null}
-          {queryStatus === "loading" ? <p>Loading bounty...</p> : null}
+          {queryStatus === "loading" ? <LoadingStatus>Loading bounty...</LoadingStatus> : null}
           {queryStatus === "errored" ? <p>Could not load bounty</p> : null}
         </div>
       </div>

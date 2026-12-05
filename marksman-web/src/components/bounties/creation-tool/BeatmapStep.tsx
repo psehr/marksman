@@ -1,4 +1,5 @@
 import Button from "@/components/ui/Button";
+import LoadingStatus from "@/components/ui/LoadingStatus";
 import type { BeatmapStepProps } from "./creation-tool.types";
 import BeatmapSearch from "./BeatmapSearch";
 import { BeatmapCard } from "@/components/beatmaps/BeatmapCard";
@@ -55,7 +56,7 @@ export default function BeatmapStep({ props }: { props: BeatmapStepProps }) {
       ) : null}
 
       {props.beatmapLookupStatus === "loading" ? (
-        <p role="status">Looking up beatmap...</p>
+        <LoadingStatus>Looking up beatmap...</LoadingStatus>
       ) : null}
       {props.beatmapLookupError ? (
         <div className="flex flex-col gap-2 text-xs">

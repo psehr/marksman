@@ -1,5 +1,6 @@
 "use client";
 
+import LoadingStatus from "@/components/ui/LoadingStatus";
 import { useState } from "react";
 import { useAuth } from "./AuthProvider";
 import Button from "../ui/Button";
@@ -34,7 +35,7 @@ export function AuthButton() {
   }
 
   if (loading) {
-    return <p>Loading..</p>;
+    return <LoadingStatus>Loading..</LoadingStatus>;
   }
 
   if (error) {

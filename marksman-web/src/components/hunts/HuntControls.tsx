@@ -1,3 +1,4 @@
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import ActionIcon from "@/components/ui/ActionIcon";
 import Button from "@/components/ui/Button";
 
@@ -34,7 +35,7 @@ export default function HuntControls({
           onClick={onToggle}
           disabled={loading || pending}
         >
-          <ActionIcon action={loading || pending ? "refresh" : isHunting ? "stop" : "hunt"} />
+          {loading || pending ? <LoadingSpinner /> : <ActionIcon action={isHunting ? "stop" : "hunt"} />}
           {loading
             ? "Loading hunt..."
             : pending

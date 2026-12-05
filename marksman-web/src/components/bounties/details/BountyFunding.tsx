@@ -1,5 +1,6 @@
 "use client";
 
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { useState, type ReactNode } from "react";
 import { MAX_BOUNTY_REWARD_BP, type ExtendedBounty } from "@marksman/contracts";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -116,6 +117,7 @@ function ContributionForm({ bounty, balance, refresh, children }: Props) {
                   (!funding.retrying && (!!validation || !isOpen))
                 }
               >
+                {funding.pending ? <LoadingSpinner /> : null}
                 {funding.pending
                   ? "Saving..."
                   : funding.saved

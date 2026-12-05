@@ -1,5 +1,6 @@
 "use client";
 
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import type { ExtendedBounty } from "@marksman/contracts";
 import { useAuth } from "../auth/AuthProvider";
 import { useBountyActions } from "@/hooks/useBountyActions";
@@ -25,7 +26,7 @@ function HuntButton(controls: ReturnType<typeof useHunt>) {
         className={`${buttonStyle} ${controls.isHunting ? "text-accent border-accent/40" : "text-foreground-muted/60 border-border/20"}`}
         onClick={() => { if (controls.ready) void controls.onToggle(); else controls.onRefresh(); }}
       >
-        <ActionIcon action={controls.loading || controls.pending || !controls.ready ? "refresh" : "hunt"} />
+        {controls.loading || controls.pending ? <LoadingSpinner /> : <ActionIcon action={!controls.ready ? "refresh" : "hunt"} />}
       </button>
     </div>
   );
@@ -52,7 +53,7 @@ function ConnectedActions({ bounty, refresh }: Props) {
               className={`${buttonStyle} ${bookmark.isBookmarked ? "text-accent border-accent/40" : "text-foreground-muted/60 border-border/20"}`}
               onClick={() => void bookmark.run()}
             >
-              <ActionIcon action={bookmark.pending || bookmark.refreshFailed ? "refresh" : bookmark.isBookmarked ? "bookmarked" : "bookmark"} />
+              {bookmark.pending ? <LoadingSpinner /> : <ActionIcon action={bookmark.refreshFailed ? "refresh" : bookmark.isBookmarked ? "bookmarked" : "bookmark"} />}
             </button>
           </div>
         )}

@@ -1,5 +1,6 @@
 "use client";
 
+import LoadingStatus from "@/components/ui/LoadingStatus";
 import { useBountyAttempts } from "@/hooks/useBountyAttempts";
 import Button from "@/components/ui/Button";
 import { useState } from "react";
@@ -13,7 +14,7 @@ function AttemptsList({ bounty }: { bounty: ExtendedBounty }) {
     useBountyAttempts(bounty.id, page);
 
   if (queryStatus === "loading")
-    return <p role="status">Loading attempts...</p>;
+    return <LoadingStatus>Loading attempts...</LoadingStatus>;
   if (queryStatus === "errored") {
     return (
       <div role="alert" className="flex flex-col items-center gap-2">

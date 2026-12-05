@@ -1,5 +1,6 @@
 "use client";
 
+import LoadingStatus from "@/components/ui/LoadingStatus";
 import { useId, useState } from "react";
 import Button from "@/components/ui/Button";
 import TextInput from "@/components/ui/TextInput";
@@ -72,11 +73,11 @@ export default function BeatmapSearch({ onSelect }: BeatmapSearchProps) {
       ) : null}
 
       {loading ? (
-        <p role="status" className="text-sm text-foreground-muted">
+        <LoadingStatus className="justify-start text-sm text-foreground-muted">
           {search.status === "loading-more"
             ? "Loading more beatmaps…"
             : "Searching beatmaps…"}
-        </p>
+        </LoadingStatus>
       ) : null}
 
       {search.error ? (

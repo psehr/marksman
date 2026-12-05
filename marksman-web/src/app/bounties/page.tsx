@@ -1,5 +1,6 @@
 "use client";
 
+import LoadingStatus from "@/components/ui/LoadingStatus";
 import { useAuth } from "@/components/auth/AuthProvider";
 import BountyList from "@/components/bounties/BountyList";
 import Button from "@/components/ui/Button";
@@ -23,7 +24,7 @@ import ActionIcon from "@/components/ui/ActionIcon";
 
 export default function BountiesPage() {
   return (
-    <Suspense fallback={<p>Loading bounties...</p>}>
+    <Suspense fallback={<LoadingStatus>Loading bounties...</LoadingStatus>}>
       <Bounties />
     </Suspense>
   );
@@ -203,7 +204,9 @@ function Bounties() {
               hasBounties={hasFilters || total > 0 || page > 1}
             />
           ) : null}
-          {queryStatus === "loading" ? <p>Loading bounties</p> : null}
+          {queryStatus === "loading" ? (
+            <LoadingStatus>Loading bounties</LoadingStatus>
+          ) : null}
           {queryStatus === "errored" ? <p>Failed to load bounties</p> : null}
         </div>
         {queryStatus === "complete" && (totalPages > 1 || page > 1) ? (

@@ -1,5 +1,6 @@
 "use client";
 
+import LoadingStatus from "@/components/ui/LoadingStatus";
 import ActionIcon from "@/components/ui/ActionIcon";
 
 import type { ExtendedBounty } from "@marksman/contracts";
@@ -89,7 +90,7 @@ function ConnectedActions({
 
 export default function BountyActions(props: Props) {
   const { user, loading } = useAuth();
-  if (loading) return <p role="status">Loading actions...</p>;
+  if (loading) return <LoadingStatus>Loading actions...</LoadingStatus>;
   if (!props.isAuthenticated || !user) {
     return (
       <>

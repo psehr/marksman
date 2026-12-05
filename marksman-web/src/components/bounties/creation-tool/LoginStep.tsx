@@ -1,3 +1,4 @@
+import LoadingStatus from "@/components/ui/LoadingStatus";
 import { AuthButton } from "@/components/auth/AuthButton";
 import Button from "@/components/ui/Button";
 import type { LoginStepProps } from "./creation-tool.types";
@@ -5,7 +6,7 @@ import type { LoginStepProps } from "./creation-tool.types";
 export default function LoginStep({ props }: { props: LoginStepProps }) {
   return (
     <div className="flex place-content-center">
-      {props.accountLoading ? <p role="status">Loading account...</p> : null}
+      {props.accountLoading ? <LoadingStatus>Loading account...</LoadingStatus> : null}
       {props.accountError ? (
         <div className="flex flex-col gap-2">
           <p role="alert">{props.accountError}</p>

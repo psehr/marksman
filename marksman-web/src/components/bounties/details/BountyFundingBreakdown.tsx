@@ -1,5 +1,6 @@
 "use client";
 
+import LoadingStatus from "@/components/ui/LoadingStatus";
 import { useBountyFundingBreakdown } from "@/hooks/useBountyFundingBreakdown";
 import Button from "@/components/ui/Button";
 import BPIcon from "@/components/economy/BPIcon";
@@ -29,7 +30,7 @@ function FundingList({
     if (status === "complete") setPage((previous) => Math.min(previous, totalPages));
   }, [status, totalPages]);
 
-  if (status === "loading") return <p>Loading funding...</p>;
+  if (status === "loading") return <LoadingStatus>Loading funding...</LoadingStatus>;
 
   if (status === "errored") {
     return (

@@ -12,6 +12,7 @@ are marked until deployment is confirmed. Deployment names increment as
 ### Features
 
 - c73cb32 — feat: reorganize bounty details with compact requirements, separate Attempts/Activity/Funding views, full-width Comments, grouped beatmap actions and four entries per page for attempts and contributors.
+- feat: add shared loading spinners to page and panel loading messages and pending actions, with accessible labels and reduced-motion support.
 
 ### Fixes
 
@@ -21,7 +22,7 @@ are marked until deployment is confirmed. Deployment names increment as
 ### Styles
 
 - d543b17 — style: refine bounty attempt cards with compact player and score details, official icons for recorded score mods and a No Mod badge for empty mod lists.
-- style: show the selected bounty sort icon inside the sorting dropdown.
+- 440e112 — style: show the selected bounty sort icon inside the sorting dropdown.
 
 ## Alpha - Update 4 — 2026-12-02
 

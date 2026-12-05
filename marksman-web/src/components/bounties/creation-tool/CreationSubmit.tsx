@@ -1,3 +1,4 @@
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import type { CreateBountyInput } from "@marksman/contracts";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
@@ -36,6 +37,7 @@ export default function CreationSubmit({ props }: { props: CreationSubmitProps }
           disabled={!props.canSubmit || props.pending}
           onClick={props.onSubmit}
         >
+          {props.pending ? <LoadingSpinner /> : null}
           {props.pending
             ? "Creating…"
             : `Create bounty${total !== null ? ` · ${total.toLocaleString()} BP` : ""}`}

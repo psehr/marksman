@@ -1,3 +1,4 @@
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { DAILY_REWARD_BP } from "@marksman/contracts";
 import Button from "../ui/Button";
 
@@ -30,6 +31,7 @@ export function DailyClaim({
         }
         onClick={() => void claimDailyReward()}
       >
+        {claimStatusLoading || claimPending ? <LoadingSpinner /> : null}
         {claimStatusLoading
           ? "Checking daily BP…"
           : claimPending
