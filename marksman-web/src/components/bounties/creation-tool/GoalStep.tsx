@@ -146,16 +146,11 @@ export default function GoalStep({ props }: { props: GoalStepProps }) {
           Require minimum accuracy
         </label>
         {props.requireMinimumAccuracy ? (
-          <label className="flex flex-col tabular-nums w-full sm:items-end">
-            <span className="flex gap-1">
-              Accuracy
-              <span className="text-accent font-bold">
-                ≥{props.selectedMinimumAccuracy}%
-              </span>
-            </span>
+          <label className="flex flex-col tabular-nums w-full items-end">
+            Minimum accuracy: {props.selectedMinimumAccuracy}%
             <input
               type="range"
-              className="accent-accent w-2/3"
+              className="accent-accent"
               min={0}
               max={100}
               step={1}
