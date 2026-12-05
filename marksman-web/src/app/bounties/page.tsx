@@ -63,7 +63,11 @@ function Bounties() {
         ? "bpReward"
         : rawSort === "date"
           ? "date"
-          : "hunters",
+          : rawSort === "hunters"
+            ? "hunters"
+            : bountyType === "completed"
+              ? "date"
+              : "hunters",
     order: searchParams.get("order") === "asc" ? "asc" : "desc",
   };
 
@@ -123,7 +127,7 @@ function Bounties() {
     updateFilters({
       sort:
         method.type === "hunters"
-          ? null
+          ? "hunters"
           : method.type === "bpReward"
             ? "reward"
             : "date",
@@ -179,6 +183,8 @@ function Bounties() {
             setBountyType={(value) =>
               updateFilters({
                 status: value === "completed" ? "completed" : null,
+                sort: value === "completed" ? "date" : null,
+                order: null,
               })
             }
             setSelectedSortingMethod={setSelectedSortingMethod}
