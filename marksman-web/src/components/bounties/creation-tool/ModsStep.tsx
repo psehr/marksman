@@ -1,3 +1,4 @@
+import Checkbox from "@/components/ui/Checkbox";
 import ModIcon from "@/components/osu/ModIcon";
 import type {
   ModSelection,
@@ -59,9 +60,7 @@ export default function ModsStep({ props }: { props: ModsStepProps }) {
       </div>
 
       <label className="flex items-center gap-2 self-end">
-        <input
-          type="checkbox"
-          className="accent-accent"
+        <Checkbox
           checked={!settings.allowOtherMods}
           onChange={(event) =>
             props.onAllowOtherModsChange(!event.target.checked)

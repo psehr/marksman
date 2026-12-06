@@ -1,5 +1,7 @@
 "use client";
 
+import Checkbox from "@/components/ui/Checkbox";
+
 import { useBeatmapMetadata } from "@/hooks/useBeatmapMetadata";
 import { createBountySchema } from "@marksman/contracts";
 import Link from "next/link";
@@ -303,8 +305,7 @@ export default function CreateBountyForm() {
               />
             </label>
             <label className="block">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={requireMinimumGrade}
                 onChange={(e) => setRequireMinimumGrade(e.target.checked)}
               />{" "}
@@ -351,8 +352,7 @@ export default function CreateBountyForm() {
                 <div className="flex flex-wrap gap-3">
                   {mods.map((mod) => (
                     <label key={mod}>
-                      <input
-                        type="checkbox"
+                      <Checkbox
                         checked={selectedMods.includes(mod)}
                         disabled={goalType === "pass" && mod === "NF" && (modRule === "exact" || modRule === "includes")}
                         onChange={(e) =>

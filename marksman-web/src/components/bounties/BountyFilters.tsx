@@ -1,3 +1,4 @@
+import Checkbox from "@/components/ui/Checkbox";
 import { aes_font } from "@/lib/fonts";
 import { useAuth } from "../auth/AuthProvider";
 import BountyTierBadge from "./BountyTierBadge";
@@ -305,12 +306,10 @@ export default function BountyFilters(props: {
           </div>
         </details>
         <label className="relative z-10 row-start-1 flex items-center justify-self-end self-start gap-2 whitespace-nowrap text-sm text-foreground-muted sm:col-start-2">
-          <input
-            type="checkbox"
+          <Checkbox
             checked={props.huntable && isLogged}
             disabled={!isLogged}
             onChange={(event) => props.setHuntable(event.currentTarget.checked)}
-            className="size-4 accent-accent"
           />
           Huntable only
         </label>

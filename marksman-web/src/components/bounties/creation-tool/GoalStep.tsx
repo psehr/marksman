@@ -1,3 +1,4 @@
+import Checkbox from "@/components/ui/Checkbox";
 import type { GoalStepProps } from "./creation-tool.types";
 
 export const radioTextualLabelClassName =
@@ -80,9 +81,8 @@ export default function GoalStep({ props }: { props: GoalStepProps }) {
         <fieldset className="flex w-full flex-col gap-2 sm:items-end">
           <legend className="sr-only">Customize stable combo threshold</legend>
           <label className="flex items-start gap-2 text-left sm:text-right">
-            <input
-              type="checkbox"
-              className="accent-accent mt-1 shrink-0"
+            <Checkbox
+              className="mt-1"
               checked={props.customizeStableComboThreshold}
               onChange={(event) =>
                 props.setCustomizeStableComboThreshold(event.target.checked)
@@ -146,9 +146,8 @@ export default function GoalStep({ props }: { props: GoalStepProps }) {
       <fieldset className="flex w-full flex-col gap-2 sm:items-end">
         <legend className="sr-only">Minimum accuracy (optional)</legend>
         <label className="flex items-start gap-2 text-left sm:text-right">
-          <input
-            type="checkbox"
-            className="accent-accent mt-1 shrink-0"
+          <Checkbox
+            className="mt-1"
             checked={props.requireMinimumAccuracy}
             onChange={(event) =>
               props.setRequireMinimumAccuracy(event.target.checked)
@@ -181,9 +180,8 @@ export default function GoalStep({ props }: { props: GoalStepProps }) {
       <fieldset className="flex w-full flex-col gap-2 sm:items-end">
         <legend className="sr-only">Minimum grade (optional)</legend>
         <label className="flex items-start gap-2 text-left sm:text-right">
-          <input
-            type="checkbox"
-            className="accent-accent mt-1 shrink-0"
+          <Checkbox
+            className="mt-1"
             checked={props.requireMinimumGrade}
             onChange={(event) =>
               props.setRequireMinimumGrade(event.target.checked)
