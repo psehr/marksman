@@ -14,13 +14,14 @@ are marked until deployment is confirmed. Deployment names increment as
 - c73cb32 — feat: reorganize bounty details with compact requirements, separate Attempts/Activity/Funding views, full-width Comments, grouped beatmap actions and four entries per page for attempts and contributors.
 - 7bc53b4 — feat: reorganize bounty creation into responsive columns with separate search and beatmap preview panels, an evenly spaced reward tier grid, a bottom-aligned create button and a pulsing search outline until a beatmap is selected.
 - eeae136 — feat: add shared loading spinners to page and panel loading messages and pending actions, with accessible labels and reduced-motion support.
+- feat: add a paginated hunter ranking database query with lifetime net bounty earnings, completed win counts and shared competition ranks.
 
 ### Fixes
 
 - b28d6d9 — fix: default completed bounties to newest completion, reset sorting when switching status filters and preserve explicit sort choices with a single browser-history entry per switch.
 - 3f8a061 — fix: fall back to the base beatmap cover in bounty attempts when a higher-resolution cover is unavailable.
 - de72291 — fix: remove the redundant D minimum grade choice from bounty creation and update the wiki's selectable grade list.
-- fix: inherit the surrounding font in the bounty sort selector and its options.
+- b103ed0 — fix: inherit the surrounding font in the bounty sort selector and its options.
 - 11e549e — fix: open beatmap card links to osu! in a new tab.
 
 ### Styles
