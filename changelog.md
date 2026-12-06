@@ -7,7 +7,7 @@ commits are excluded from these public release notes. Pending sections
 are marked until deployment is confirmed. Deployment names increment as
 **Alpha - Update 1**, **Alpha - Update 2**, and so on.
 
-## Alpha - Update 5 — Pending
+## Alpha - Update 5 — 2026-12-06
 
 ### Features
 
@@ -33,7 +33,7 @@ are marked until deployment is confirmed. Deployment names increment as
 ### Styles
 
 - 178cc31 — style: use shared background-colored checkboxes with accent checkmarks, visible keyboard focus and native forced-colors support across filters and creation forms.
-- style: keep ranking table headers compact at all screen sizes.
+- 33d64f1 — style: keep ranking table headers compact at all screen sizes.
 - e473766 — style: refine ranking selector buttons with compact typography, accent text and raised backgrounds for the selected ranking.
 - ef24cb6 — style: replace outer panel borders with subtle shadows across the homepage, creation tool, bounty details, filters, profiles and wiki; soften navbar cards, logo and footer outlines while preserving interaction highlights.
 - 02d34e3 — style: show locale-formatted bounty counts to the left of the board's top and bottom pagination, hiding counts when pagination is absent or no bounties match.
