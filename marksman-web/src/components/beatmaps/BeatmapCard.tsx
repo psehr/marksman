@@ -87,6 +87,8 @@ export function BeatmapCard({
         <Link
           className="relative block min-h-24 overflow-hidden rounded border border-border hover:border-focus-ring focus-visible:border-accent focus-visible:outline-none transition-colors"
           href={mapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           {beatmap_cover}
           {overlay}
