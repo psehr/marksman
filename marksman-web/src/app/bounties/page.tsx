@@ -21,6 +21,7 @@ import {
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import ActionIcon from "@/components/ui/ActionIcon";
+import { aes_font } from "@/lib/fonts";
 
 export default function BountiesPage() {
   return (
@@ -136,12 +137,12 @@ function Bounties() {
     });
   }
 
-  const pagination = (
+  const pagination =
     queryStatus === "complete" && (totalPages > 1 || page > 1) ? (
       <nav
         aria-label="Bounty pagination"
-            className="flex w-full flex-wrap items-center justify-end gap-2 text-xs text-foreground-muted"
-          >
+        className="flex flex-wrap items-center justify-end gap-2 text-xs text-foreground-muted"
+      >
         <Button
           size="sm"
           aria-label="Previous page"
@@ -170,8 +171,7 @@ function Bounties() {
           </Button>
         ) : null}
       </nav>
-        ) : null
-  );
+    ) : null;
 
   return (
     <div className="flex flex-1 flex-col w-full items-center gap-8 py-12 px-4">
@@ -234,7 +234,18 @@ function Bounties() {
             }}
           />
         </div>
-        {pagination}
+        {pagination && (
+          <div className="flex w-full items-center justify-between gap-4">
+            <span
+              className={`text-lg font-bold text-foreground-muted/30 ${aes_font.className}`}
+            >
+              {total && queryStatus === "complete"
+                ? `${total.toLocaleString()} ${total === 1 ? "bounty found" : "bounties found"}`
+                : null}
+            </span>
+            {pagination}
+          </div>
+        )}
         <div className="w-full max-w-6xl flex place-content-center items-center">
           {queryStatus === "complete" ? (
             <BountyList
@@ -247,7 +258,20 @@ function Bounties() {
           ) : null}
           {queryStatus === "errored" ? <p>Failed to load bounties</p> : null}
         </div>
-        {pagination && <div className="mt-auto w-full">{pagination}</div>}
+        {pagination && (
+          <div className="mt-auto w-full">
+            <div className="flex w-full items-center justify-between gap-4">
+              <span
+                className={`text-lg font-bold text-foreground-muted/30 ${aes_font.className}`}
+              >
+                {total && queryStatus === "complete"
+                  ? `${total.toLocaleString()} ${total === 1 ? "bounty found" : "bounties found"}`
+                  : null}
+              </span>
+              {pagination}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -30,7 +30,8 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Styles
 
-- style: align the bounty board's top and bottom page controls to the right edge.
+- style: show locale-formatted bounty counts to the left of the board's top and bottom pagination, hiding counts when pagination is absent or no bounties match.
+- 32042c3 — style: align the bounty board's top and bottom page controls to the right edge.
 - f7ebbbe — style: arrange additional bounty filters into fixed-width grids for reward tiers, goal types and mods.
 - 6ed886c — style: match bounty board pagination sizing to Rankings and add navigation above the list alongside the existing bottom controls.
 - bd771e5 — style: refine the rankings table card with a subtle shadow, wider horizontal padding and no outer border.
