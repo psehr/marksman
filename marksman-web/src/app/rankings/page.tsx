@@ -29,8 +29,7 @@ export default function RankingsPage() {
         <h1 className="sr-only">Rankings</h1>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <Button
-            className="bg-surface hover:bg-surface-raised aria-pressed:outline aria-pressed:outline-accent"
-            variant="textual"
+            className="bg-surface aria-pressed:text-accent aria-pressed:bg-surface-raised"
             aria-pressed={type === "hunters"}
             onClick={() => {
               setType("hunters");
@@ -41,8 +40,7 @@ export default function RankingsPage() {
             Hunter Rankings
           </Button>
           <Button
-            className="bg-surface hover:bg-surface-raised aria-pressed:outline aria-pressed:outline-accent"
-            variant="textual"
+            className="bg-surface aria-pressed:text-accent aria-pressed:bg-surface-raised"
             aria-pressed={type === "funders"}
             onClick={() => {
               setType("funders");
