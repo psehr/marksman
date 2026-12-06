@@ -120,6 +120,59 @@ test("query defaults, CSV selections, duplicates and NM precedence", () => {
   assert.deepEqual(bountySearchQuerySchema.parse({ mods: "HD,NM" }).mods, ["NM"]);
 });
 
+test("huntable parses explicit booleans and rejects malformed HTTP values", async () => {
+  assert.equal(bountySearchQuerySchema.parse({}).huntable, undefined);
+  for (const [input, expected] of [["true", true], ["false", false], [true, true], [false, false]] as const) {
+    assert.equal(bountySearchQuerySchema.parse({ huntable: input }).huntable, expected);
+  }
+  for (const value of ["", "1", "0", "yes"]) {
+    const response = await httpFetch(`${baseUrl}/bounties?huntable=${value}`, {
+      headers: { cookie: await cookieFor(alice.id) },
+    });
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).code, "INVALID_BOUNTY_LIST_QUERY");
+  }
+});
+
+test("huntable excludes owned and closed bounties, retains ongoing hunts and combines with filters", async () => {
+  const { bountyHunts } = require("../src/db/schema") as typeof import("../src/db/schema");
+  const hunted = await seed();
+  const second = await seed();
+  const third = await seed();
+  const own = await seed({ creatorOsuUserId: alice.osuUserId });
+  await seed({ status: "completed", completedByOsuUserId: bob.osuUserId });
+  await seed({ status: "cancelled" });
+  await seed({ status: "draft" });
+  await db.insert(bountyHunts).values([hunted, second, third].map(bounty => ({
+    bountyId: bounty.id, userId: alice.id, status: "ongoing" as const,
+    startedAt: new Date("2026-01-01T00:00:00Z"),
+  })));
+  await expectIds({ huntable: "true" }, [hunted.id, second.id, third.id]);
+  await expectIds({ huntable: "false" }, [hunted.id, second.id, third.id, own.id]);
+  await expectIds({ huntable: "true", relationship: "hunting" }, [hunted.id, second.id, third.id]);
+  await expectIds({ huntable: "true", relationship: "created" }, []);
+  await expectIds({ huntable: "true", status: "completed" }, []);
+  await expectIds({ huntable: "true", status: "cancelled" }, []);
+  await expectIds({ huntable: "true", creatorId: creator.id, tiers: "Normal" }, [hunted.id, second.id, third.id]);
+  await expectIds({ huntable: "true" }, [hunted.id, second.id, third.id, own.id], await cookieFor(bob.id));
+  const { listBounties } = require("../src/db/bounties") as typeof import("../src/db/bounties");
+  const anonymous = await listBounties(bountySearchQuerySchema.parse({ huntable: "true" }));
+  assert.equal(anonymous.total, 0);
+  assert.deepEqual(anonymous.items, []);
+});
+
+test("huntable applies before counting and pagination", async () => {
+  const expected = [];
+  for (let i = 0; i < 25; i++) {
+    expected.push(await seed({ createdAt: new Date("2026-01-01T00:00:00Z") }));
+    await seed({ creatorOsuUserId: alice.osuUserId });
+  }
+  const pages = await Promise.all([1, 2, 3].map(page => list({ huntable: "true", page: String(page) })));
+  assert.deepEqual(pages.map(page => page.total), [25, 25, 25]);
+  assert.deepEqual(pages.map(page => page.items.length), [20, 5, 0]);
+  assert.deepEqual(pages.flatMap(page => page.items.map(item => item.id)), expected.map(row => row.id).sort());
+});
+
 test("public default list excludes closed states and returns enriched items", async () => {
   const open = await seed();
   await seed({ status: "cancelled" });

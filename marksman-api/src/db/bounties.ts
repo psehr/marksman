@@ -16,6 +16,7 @@ import {
   ilike,
   inArray,
   lt,
+  ne,
   or,
   sql,
 } from "drizzle-orm";
@@ -79,6 +80,14 @@ export async function listBounties(
     : undefined;
 
   const statusFilter = eq(bounties.status, query.status);
+  const huntableFilter = query.huntable
+    ? identity
+      ? and(
+          eq(bounties.status, "open"),
+          ne(bounties.creatorOsuUserId, identity.osuUserId),
+        )
+      : sql`false`
+    : undefined;
 
   const goalFilter = query.goals.length
     ? inArray(sql`${bounties.goal}->>'type'`, query.goals)
@@ -173,6 +182,7 @@ export async function listBounties(
 
   const filters = and(
     statusFilter,
+    huntableFilter,
     searchFilter,
     relationshipFilter,
     goalFilter,

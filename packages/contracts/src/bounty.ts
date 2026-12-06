@@ -129,6 +129,10 @@ const bountyTypeEnum = z.enum(["full_combo", "pass"]);
 
 export const bountySearchQuerySchema = z.object({
   status: z.enum(["open", "completed", "cancelled"]).default("open"),
+  huntable: z.union([
+    z.boolean(),
+    z.enum(["true", "false"]).transform((value) => value === "true"),
+  ]).optional(),
   goals: z
     .string()
     .default("")

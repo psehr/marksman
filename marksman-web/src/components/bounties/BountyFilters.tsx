@@ -76,6 +76,8 @@ function IconFilterButton({
 }
 
 export default function BountyFilters(props: {
+  huntable: boolean;
+  setHuntable: (value: boolean) => void;
   searchInput: string;
   bountyType: "open" | "completed";
   setBountyType: (status: "open" | "completed") => void;
@@ -237,70 +239,82 @@ export default function BountyFilters(props: {
           </div>
         </div>
       </div>
-      <details className="border-t border-border pt-4 text-center">
-        <summary className="cursor-pointer text-foreground-muted">
-          Show additional filters
-        </summary>
+      <div className="grid grid-cols-1 gap-y-3 border-t border-border pt-4 sm:grid-cols-[1fr_auto]">
+        <details className="col-span-full row-start-2 min-w-0 sm:row-start-1">
+          <summary className="cursor-pointer text-foreground-muted sm:pr-40">
+            Show additional filters
+          </summary>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <fieldset className="min-w-0">
-            <legend className="mb-2 text-foreground-muted font-bold">
-              Reward Tier
-            </legend>
-            <div className="overflow-x-auto">
-              <div className="grid w-max grid-cols-[repeat(3,6rem)] gap-2">
-                {tierOptions.map((tier) => (
+          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <fieldset className="min-w-0">
+              <legend className="mb-2 text-foreground-muted font-bold">
+                Reward Tier
+              </legend>
+              <div className="overflow-x-auto">
+                <div className="grid w-max grid-cols-[repeat(3,6rem)] gap-2">
+                  {tierOptions.map((tier) => (
+                    <IconFilterButton
+                      onClick={() => props.onToggleTier(tier)}
+                      pressed={props.selectedFilters.tiers.has(tier)}
+                      key={tier}
+                    >
+                      <BountyTierBadge tier={tier} size="md" className="w-full" />
+                    </IconFilterButton>
+                  ))}
+                </div>
+              </div>
+            </fieldset>
+            <fieldset className="min-w-0">
+              <legend className="mb-2 text-foreground-muted font-bold">
+                Goal Type
+              </legend>
+              <div className="grid w-max grid-cols-[repeat(2,7rem)] gap-2">
+                <IconFilterButton
+                  onClick={() => props.onToggleGoal("full_combo")}
+                  pressed={props.selectedFilters.goals.has("full_combo")}
+                  className="bg-card font-bold w-full px-4 border border-accent text-accent rounded-xs h-8"
+                >
+                  Full-Combo
+                </IconFilterButton>
+                <IconFilterButton
+                  onClick={() => props.onToggleGoal("pass")}
+                  pressed={props.selectedFilters.goals.has("pass")}
+                  className="bg-card font-bold w-full px-4 border border-danger text-danger rounded-xs h-8"
+                >
+                  Clear/Pass
+                </IconFilterButton>
+              </div>
+            </fieldset>
+            <fieldset className="min-w-0">
+              <legend className="mb-2 text-foreground-muted font-bold">
+                Mods
+              </legend>
+              <div className="grid w-max grid-cols-[repeat(4,3rem)] gap-2">
+                {modOptions.map((mod) => (
                   <IconFilterButton
-                    onClick={() => props.onToggleTier(tier)}
-                    pressed={props.selectedFilters.tiers.has(tier)}
-                    key={tier}
+                    onClick={() => props.onToggleMod(mod)}
+                    pressed={props.selectedFilters.mods.has(mod)}
+                    key={mod}
+                    className="flex w-full items-center justify-center"
                   >
-                    <BountyTierBadge tier={tier} size="md" className="w-full" />
+                    <ModIcon mod={mod} size="md" />
                   </IconFilterButton>
                 ))}
               </div>
-            </div>
-          </fieldset>
-          <fieldset className="min-w-0">
-            <legend className="mb-2 text-foreground-muted font-bold">
-              Goal Type
-            </legend>
-            <div className="grid w-max grid-cols-[repeat(2,7rem)] gap-2">
-              <IconFilterButton
-                onClick={() => props.onToggleGoal("full_combo")}
-                pressed={props.selectedFilters.goals.has("full_combo")}
-                className="bg-card font-bold w-full px-4 border border-accent text-accent rounded-xs h-8"
-              >
-                Full-Combo
-              </IconFilterButton>
-              <IconFilterButton
-                onClick={() => props.onToggleGoal("pass")}
-                pressed={props.selectedFilters.goals.has("pass")}
-                className="bg-card font-bold w-full px-4 border border-danger text-danger rounded-xs h-8"
-              >
-                Clear/Pass
-              </IconFilterButton>
-            </div>
-          </fieldset>
-          <fieldset className="min-w-0">
-            <legend className="mb-2 text-foreground-muted font-bold">
-              Mods
-            </legend>
-            <div className="grid w-max grid-cols-[repeat(4,3rem)] gap-2">
-              {modOptions.map((mod) => (
-                <IconFilterButton
-                  onClick={() => props.onToggleMod(mod)}
-                  pressed={props.selectedFilters.mods.has(mod)}
-                  key={mod}
-                  className="flex w-full items-center justify-center"
-                >
-                  <ModIcon mod={mod} size="md" />
-                </IconFilterButton>
-              ))}
-            </div>
-          </fieldset>
-        </div>
-      </details>
+            </fieldset>
+          </div>
+        </details>
+        <label className="relative z-10 row-start-1 flex items-center justify-self-end self-start gap-2 whitespace-nowrap text-sm text-foreground-muted sm:col-start-2">
+          <input
+            type="checkbox"
+            checked={props.huntable && isLogged}
+            disabled={!isLogged}
+            onChange={(event) => props.setHuntable(event.currentTarget.checked)}
+            className="size-4 accent-accent"
+          />
+          Huntable only
+        </label>
+      </div>
     </div>
   );
 }

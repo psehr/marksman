@@ -37,6 +37,7 @@ function Bounties() {
   type BountyRelationship = "created" | "bookmarked" | "hunting" | null;
 
   const { user } = useAuth();
+  const huntable = Boolean(user) && searchParams.get("huntable") === "true";
 
   const status = searchParams.get("status");
   const bountyType = status === "completed" ? "completed" : "open";
@@ -77,6 +78,7 @@ function Bounties() {
   const page = Number.isSafeInteger(rawPage) && rawPage > 0 ? rawPage : 1;
   const { bounties, queryStatus, total, pageSize } = useBounties({
     status: bountyType,
+    huntable: huntable || undefined,
     relationship: relationship ?? "all",
     search: searchInput.trim(),
     sort:
@@ -91,6 +93,7 @@ function Bounties() {
   });
   const hasFilters = Boolean(
     searchInput.trim() ||
+    huntable ||
     selectedFilters.tiers.size ||
     selectedFilters.goals.size ||
     selectedFilters.mods.size ||
@@ -193,6 +196,8 @@ function Bounties() {
             </ButtonLink>
           </div>
           <BountyFilters
+            huntable={huntable}
+            setHuntable={(value) => updateFilters({ huntable: value ? "true" : null })}
             selectedFilters={selectedFilters}
             onToggleTier={(tier) => {
               const current = parseSelection(
