@@ -33,7 +33,8 @@ are marked until deployment is confirmed. Deployment names increment as
 ### Styles
 
 - 178cc31 — style: use shared background-colored checkboxes with accent checkmarks, visible keyboard focus and native forced-colors support across filters and creation forms.
-- style: refine ranking selector buttons with compact typography, accent text and raised backgrounds for the selected ranking.
+- style: keep ranking table headers compact at all screen sizes.
+- e473766 — style: refine ranking selector buttons with compact typography, accent text and raised backgrounds for the selected ranking.
 - ef24cb6 — style: replace outer panel borders with subtle shadows across the homepage, creation tool, bounty details, filters, profiles and wiki; soften navbar cards, logo and footer outlines while preserving interaction highlights.
 - 02d34e3 — style: show locale-formatted bounty counts to the left of the board's top and bottom pagination, hiding counts when pagination is absent or no bounties match.
 - 32042c3 — style: align the bounty board's top and bottom page controls to the right edge.

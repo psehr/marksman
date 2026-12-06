@@ -76,7 +76,7 @@ export default function RankingsPage() {
                   : "Creator Rankings"}
               </caption>
               <thead>
-                <tr className="text-right text-xs sm:text-lg">
+                <tr className="text-right text-xs">
                   <th scope="col" className="pl-2">
                     <span className="sr-only">Rank</span>
                   </th>
