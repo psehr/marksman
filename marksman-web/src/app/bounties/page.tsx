@@ -140,7 +140,7 @@ function Bounties() {
     queryStatus === "complete" && (totalPages > 1 || page > 1) ? (
       <nav
         aria-label="Bounty pagination"
-        className="flex flex-wrap items-center justify-center gap-2 text-xs text-foreground-muted"
+            className="flex w-full flex-wrap items-center justify-end gap-2 text-xs text-foreground-muted"
           >
         <Button
           size="sm"
@@ -247,7 +247,7 @@ function Bounties() {
           ) : null}
           {queryStatus === "errored" ? <p>Failed to load bounties</p> : null}
         </div>
-        {pagination && <div className="mt-auto">{pagination}</div>}
+        {pagination && <div className="mt-auto w-full">{pagination}</div>}
       </div>
     </div>
   );
