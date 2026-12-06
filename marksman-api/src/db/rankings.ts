@@ -11,20 +11,8 @@ import {
 } from "drizzle-orm";
 import { db } from ".";
 import { bounties, bountyContributions, users } from "./schema";
-import { UserIdentity } from "@marksman/contracts";
+import type { RankingsPage } from "@marksman/contracts";
 import { alias } from "drizzle-orm/pg-core";
-
-type RankingRow = {
-  rank: number;
-  user: UserIdentity;
-  totalBp: number;
-  completedCount: number;
-};
-
-type RankingPage = {
-  entries: RankingRow[];
-  totalCount: number;
-};
 
 const winner = alias(users, "winner");
 const contributor = alias(users, "contributor");
@@ -32,7 +20,7 @@ const contributor = alias(users, "contributor");
 export async function getHunterRankings(
   pageNumber: number,
   pageSize: number,
-): Promise<RankingPage> {
+): Promise<RankingsPage> {
   const hunterTotals = db
     .select({
       winnerId: winner.id,
@@ -98,7 +86,7 @@ export async function getHunterRankings(
 export async function getFunderRankings(
   pageNumber: number,
   pageSize: number,
-): Promise<RankingPage> {
+): Promise<RankingsPage> {
   const funderTotals = db
     .select({
       contributorId: contributor.id,

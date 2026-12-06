@@ -2,3 +2,5 @@
 export const PROFILE_HISTORY_PAGE_SIZE = 10;
 
 export const BOUNTIES_LIST_PAGE_SIZE = 20;
+
+export const RANKINGS_PAGE_SIZE = 20;

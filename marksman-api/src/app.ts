@@ -18,6 +18,7 @@ import { beatmapsRouter } from "./routes/beatmaps";
 import { economyRouter } from "./routes/economy";
 import { huntsRouter } from "./routes/hunt";
 import { requireAlphaAccess } from "./middleware/requireAlphaAccess";
+import { rankingsRouter } from "./routes/rankings";
 
 export const app = express();
 
@@ -57,6 +58,7 @@ app.use("/users", usersRouter);
 app.use("/beatmaps", beatmapsRouter);
 app.use("/economy", economyRouter);
 app.use("/hunts", huntsRouter);
+app.use("/rankings", rankingsRouter);
 
 const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
   if (res.headersSent) {
