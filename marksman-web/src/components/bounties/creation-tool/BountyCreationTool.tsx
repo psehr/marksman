@@ -254,7 +254,7 @@ export default function BountyCreationTool() {
 
   if (!user || accountLoading || accountError) {
     return (
-      <section className="w-full max-w-2xl bg-surface border border-border rounded p-4">
+      <section className="w-full max-w-2xl bg-surface shadow-lg shadow-black/30 rounded p-4">
         <h2 className="text-lg font-bold mb-4">Authentication Status</h2>
         <LoginStep props={loginProps} />
       </section>
@@ -275,7 +275,7 @@ export default function BountyCreationTool() {
         </h2>
         <fieldset
           disabled={creation.pending}
-          className="flex min-w-0 flex-1 flex-col bg-surface border border-border rounded p-4"
+          className="flex min-w-0 flex-1 flex-col bg-surface shadow-lg shadow-black/30 rounded p-4"
         >
           <legend className="sr-only">{title}</legend>
           {content}
@@ -307,7 +307,7 @@ export default function BountyCreationTool() {
           <BountyPreview content={previewCardContent} />
         ) : (
           <p
-            className={`flex flex-1 items-center justify-center text-center rounded border border-border bg-surface p-4 text-sm text-foreground-muted/50 font-bold ${aes_font.className}`}
+            className={`flex flex-1 items-center justify-center text-center rounded shadow-lg shadow-black/30 bg-surface p-4 text-sm text-foreground-muted/50 font-bold ${aes_font.className}`}
           >
             [ Try selecting a beatmap first. ]
           </p>

@@ -100,7 +100,7 @@ export default function BountyFilters(props: {
 
   return (
     <div
-      className={`bg-surface border-border flex h-full w-full flex-col gap-4 rounded border p-4`}
+      className={`bg-surface flex h-full w-full flex-col gap-4 rounded p-4 shadow-lg shadow-black/30`}
     >
       <TextInput
         placeholder="Search bounties..."

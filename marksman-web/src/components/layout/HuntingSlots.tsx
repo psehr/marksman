@@ -18,7 +18,7 @@ export default function HuntingSlots({ userId }: { userId: string }) {
     <div
       role="group"
       aria-label="Hunting slots"
-      className="flex h-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded border border-border bg-card px-3 py-1"
+      className="flex h-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded shadow-lg shadow-black/30 ring-1 ring-border/30 bg-card px-3 py-1"
     >
       {status === "error" ? (
         <button

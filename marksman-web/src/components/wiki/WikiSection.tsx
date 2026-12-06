@@ -13,7 +13,7 @@ export function WikiSection({
     <SectionAnchor
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="flex flex-col gap-4 w-full max-w-2xl bg-surface border border-border data-[selected=true]:border-accent scroll-mt-4 rounded p-2 px-4 text-justify"
+      className="flex flex-col gap-4 w-full max-w-2xl bg-surface shadow-lg shadow-black/30 data-[selected=true]:outline data-[selected=true]:outline-accent scroll-mt-4 rounded p-2 px-4 text-justify"
     >
       <h2
         id={`${id}-heading`}

@@ -69,7 +69,7 @@ export default function NavBar() {
           menuButton.current?.focus();
         }
       }}
-      className="border-border bg-surface flex min-h-16 w-full flex-wrap items-center border-b px-4 py-3 md:flex-nowrap"
+      className="bg-surface flex min-h-16 w-full flex-wrap items-center px-4 py-3 shadow-lg shadow-black/30 md:flex-nowrap"
     >
       <div className="flex min-w-0 flex-1 place-content-start md:flex-none md:shrink-0">
         <Link
@@ -151,7 +151,7 @@ export default function NavBar() {
                     : undefined
                 }
                 onClick={closeMenu}
-                className={`flex h-12 w-full min-w-36 max-w-full items-center justify-between gap-3 rounded border border-border bg-card px-3 py-1 text-right hover:border-accent focus-visible:outline-2 focus-visible:outline-accent md:w-auto md:min-w-0 ${aes_font.className} font-bold`}
+                className={`flex h-12 w-full min-w-36 max-w-full items-center justify-between gap-3 rounded shadow-lg shadow-black/30 ring-1 ring-border/30 bg-card px-3 py-1 text-right hover:outline hover:outline-accent focus-visible:outline-2 focus-visible:outline-accent md:w-auto md:min-w-0 ${aes_font.className} font-bold`}
               >
                 <Image
                   src={`https://a.ppy.sh/${user.identity.osuUserId}`}

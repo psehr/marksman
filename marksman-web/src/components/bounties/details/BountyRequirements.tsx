@@ -11,7 +11,7 @@ export default function BountyRequirements({ bounty }: { bounty: ExtendedBounty 
     minimumGrade !== undefined || minimumAccuracy !== undefined;
 
   return (
-    <section className="min-w-0 rounded border border-border bg-surface px-4 py-3 text-left">
+    <section className="min-w-0 rounded shadow-lg shadow-black/30 bg-surface px-4 py-3 text-left">
       <h2 className={`${base_font.className} mb-3 border-b border-border/50 pb-2 text-xs font-semibold text-foreground-muted`}>
         Requirements
       </h2>

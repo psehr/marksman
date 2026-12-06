@@ -104,7 +104,7 @@ export default function BountyDetailsPage() {
                   <div
                     role="group"
                     aria-label="Bounty views"
-                    className="flex w-full flex-col sm:flex-row flex-wrap justify-center items-center bg-surface rounded border border-border"
+                    className="flex w-full flex-col sm:flex-row flex-wrap justify-center items-center bg-surface rounded shadow-lg shadow-black/30"
                   >
                     {(
                       [
@@ -135,6 +135,7 @@ export default function BountyDetailsPage() {
                   </div>
                   {view === "attempts" ? (
                     <InfoSection
+                      appearance="shadow"
                       title="Recent Attempts"
                       className="min-h-0 lg:flex-1"
                       contentClassName="mx-4 my-2 flex min-w-0 flex-1 flex-col items-stretch justify-start text-foreground-muted"
@@ -142,7 +143,7 @@ export default function BountyDetailsPage() {
                       <BountyRecentAttempts bounty={bounty} />
                     </InfoSection>
                   ) : view === "activity" ? (
-                    <InfoSection title="Recent Activity">
+                    <InfoSection title="Recent Activity" appearance="shadow">
                       This section is not ready yet
                     </InfoSection>
                   ) : (
@@ -153,7 +154,7 @@ export default function BountyDetailsPage() {
                   )}
                 </div>
               </div>
-              <InfoSection title="Comments" className="mt-4 min-w-0 lg:col-span-2">
+              <InfoSection title="Comments" appearance="shadow" className="mt-4 min-w-0 lg:col-span-2">
                 <p>Comments coming soon.</p>
               </InfoSection>
             </>

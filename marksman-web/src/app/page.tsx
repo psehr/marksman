@@ -8,7 +8,7 @@ import ActionIcon from "@/components/ui/ActionIcon";
 export default function Home() {
   return (
     <main className="flex flex-col items-center py-12 sm:py-24 gap-12 px-4">
-      <div className="flex flex-col items-center gap-2 sm:gap-8 p-6 sm:p-12 text-center border border-border rounded w-full max-w-2xl bg-surface">
+      <div className="flex flex-col items-center gap-2 sm:gap-8 p-6 sm:p-12 text-center shadow-lg shadow-black/30 rounded w-full max-w-2xl bg-surface">
         <h1>
           <MarksmanLogo size="lg" />
         </h1>
@@ -45,7 +45,7 @@ export default function Home() {
           How does it work?
         </Link>
       </div>
-      <InfoSection title="Disclaimer ⚠️" className="w-full max-w-lg text-sm">
+      <InfoSection title="Disclaimer ⚠️" appearance="shadow" className="w-full max-w-lg text-sm">
         <p>This project is currently in alpha-state.</p>
         <p>Expect game-breaking bugs and potential resets.</p>
         <p className="font-bold text-foreground">Have fun!</p>

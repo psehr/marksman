@@ -25,9 +25,9 @@ export function UserCard({
           ? `${user.username}'s osu! profile (opens in a new tab)`
           : `${user.username}'s Marksman profile`
       }
-      className="flex w-full lg:flex-1 min-w-0 min-h-18 self-stretch wrap-anywhere text-xl focus-visible:outline-2 focus-visible:outline-accent rounded"
+      className="flex w-full lg:flex-1 min-w-0 min-h-18 self-stretch wrap-anywhere text-xl shadow-lg shadow-black/30 hover:outline hover:outline-accent focus-visible:outline-2 focus-visible:outline-accent rounded"
     >
-      <div className="relative isolate overflow-hidden flex size-full place-content-between bg-card-darker rounded border border-border hover:border-accent  transition-all">
+      <div className="relative isolate overflow-hidden flex size-full place-content-between bg-card-darker rounded transition-all">
         {user.coverUrl && (
           <Image
             src={user.coverUrl}
