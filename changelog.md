@@ -23,6 +23,7 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Fixes
 
+- fix: limit the additional-filters disclosure click area to its label to prevent accidental toggles near the Huntable checkbox.
 - b28d6d9 — fix: default completed bounties to newest completion, reset sorting when switching status filters and preserve explicit sort choices with a single browser-history entry per switch.
 - 3f8a061 — fix: fall back to the base beatmap cover in bounty attempts when a higher-resolution cover is unavailable.
 - de72291 — fix: remove the redundant D minimum grade choice from bounty creation and update the wiki's selectable grade list.
@@ -31,7 +32,7 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Styles
 
-- style: use shared background-colored checkboxes with accent checkmarks, visible keyboard focus and native forced-colors support across filters and creation forms.
+- 178cc31 — style: use shared background-colored checkboxes with accent checkmarks, visible keyboard focus and native forced-colors support across filters and creation forms.
 - 02d34e3 — style: show locale-formatted bounty counts to the left of the board's top and bottom pagination, hiding counts when pagination is absent or no bounties match.
 - 32042c3 — style: align the bounty board's top and bottom page controls to the right edge.
 - f7ebbbe — style: arrange additional bounty filters into fixed-width grids for reward tiers, goal types and mods.

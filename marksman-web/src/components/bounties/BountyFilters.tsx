@@ -242,7 +242,7 @@ export default function BountyFilters(props: {
       </div>
       <div className="grid grid-cols-1 gap-y-3 border-t border-border pt-4 sm:grid-cols-[1fr_auto]">
         <details className="col-span-full row-start-2 min-w-0 sm:row-start-1">
-          <summary className="cursor-pointer text-foreground-muted sm:pr-40">
+          <summary className="w-fit max-w-full cursor-pointer text-foreground-muted">
             Show additional filters
           </summary>
 
