@@ -20,7 +20,7 @@ export function BeatmapCard({
   variant = "beatmap",
 }: {
   beatmapMetadata: BountyBeatmapMetadata | null;
-  variant?: "bounty" | "beatmap" | "beatmapset";
+  variant?: "bounty" | "beatmap";
 }) {
   const covers = beatmapMetadata?.covers;
   const coverUrl = covers ? (covers["cover@2x"] ?? covers.cover) : null;

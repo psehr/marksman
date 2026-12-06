@@ -36,7 +36,8 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Refactoring
 
-- refactor: render the beatmap card directly in bounty details and remove its redundant wrapper component.
+- refactor: remove the unimplemented beatmapset variant from the beatmap card's accepted props.
+- f5da658 — refactor: render the beatmap card directly in bounty details and remove its redundant wrapper component.
 
 ## Alpha - Update 4 — 2026-12-02
 
