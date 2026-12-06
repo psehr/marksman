@@ -8,7 +8,7 @@ import BountyActions, {
   type AvailableActions,
 } from "@/components/bounties/details/BountyActions";
 import BountyRequirements from "@/components/bounties/details/BountyRequirements";
-import BeatmapRequirement from "@/components/bounties/details/BeatmapRequirement";
+import { BeatmapCard } from "@/components/beatmaps/BeatmapCard";
 import { useBountyDetails } from "@/hooks/useBountyDetails";
 import BountyCard from "@/components/bounties/BountyCard";
 import { InfoSection } from "@/components/ui/InfoSection";
@@ -69,7 +69,7 @@ export default function BountyDetailsPage() {
 
                   {bounty.beatmap && (
                     <section aria-label="Beatmap requirement" className="min-w-0 font-bold">
-                      <BeatmapRequirement bounty={bounty} />
+                      <BeatmapCard beatmapMetadata={bounty.beatmap} />
                     </section>
                   )}
                   <div className="grid grid-cols-2 w-full gap-4 lg:flex-1">

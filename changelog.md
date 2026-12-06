@@ -30,9 +30,13 @@ are marked until deployment is confirmed. Deployment names increment as
 - 75bf2e4 — style: widen the stable combo threshold slider across mobile and desktop bounty creation layouts and highlight its threshold and required combo.
 - 8ee9093 — style: widen the minimum accuracy slider across mobile and desktop bounty creation layouts and highlight its selected threshold.
 - 440e112 — style: show the selected bounty sort icon inside the sorting dropdown.
-- style: expand the bounty share action across the full row when no funding action is present.
+- e0e116b — style: expand the bounty share action across the full row when no funding action is present.
 - e326ff8 — style: outline the beatmap search button in bounty creation.
 - 8e00ac2 — style: refine bounty list empty messages with bold muted typography and bracketed labels.
+
+### Refactoring
+
+- refactor: render the beatmap card directly in bounty details and remove its redundant wrapper component.
 
 ## Alpha - Update 4 — 2026-12-02
 
