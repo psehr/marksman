@@ -190,7 +190,7 @@ export default function BountyFilters(props: {
             </span>
             <select
               id="bounty-sort"
-              className="rounded border text-foreground-muted border-border bg-surface h-10 text-sm pl-10 pr-8"
+              className="rounded border text-foreground-muted border-border bg-surface h-10 text-sm pl-10 pr-8 font-[inherit] [&>option]:font-[inherit]"
               value={props.selectedSortingMethod.type}
               onChange={(event) => {
                 const type = event.currentTarget.value;

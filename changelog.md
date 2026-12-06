@@ -20,7 +20,8 @@ are marked until deployment is confirmed. Deployment names increment as
 - b28d6d9 — fix: default completed bounties to newest completion, reset sorting when switching status filters and preserve explicit sort choices with a single browser-history entry per switch.
 - 3f8a061 — fix: fall back to the base beatmap cover in bounty attempts when a higher-resolution cover is unavailable.
 - de72291 — fix: remove the redundant D minimum grade choice from bounty creation and update the wiki's selectable grade list.
-- fix: open beatmap card links to osu! in a new tab.
+- fix: inherit the surrounding font in the bounty sort selector and its options.
+- 11e549e — fix: open beatmap card links to osu! in a new tab.
 
 ### Styles
 
