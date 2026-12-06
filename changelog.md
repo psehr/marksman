@@ -13,7 +13,7 @@ are marked until deployment is confirmed. Deployment names increment as
 
 - c73cb32 — feat: reorganize bounty details with compact requirements, separate Attempts/Activity/Funding views, full-width Comments, grouped beatmap actions and four entries per page for attempts and contributors.
 - 7bc53b4 — feat: reorganize bounty creation into responsive columns with separate search and beatmap preview panels, an evenly spaced reward tier grid, a bottom-aligned create button and a pulsing search outline until a beatmap is selected.
-- feat: add Hunter and Creator rankings with lifetime earnings and successful funding totals, shared ranks, completed bounty counts, profile links, locale-formatted numbers and pagination; keep results visible while loading replacements.
+- d51f2d6 — feat: add Hunter and Creator rankings with lifetime earnings and successful funding totals, shared ranks, completed bounty counts, profile links, locale-formatted numbers and pagination; keep results visible while loading replacements.
 - eeae136 — feat: add shared loading spinners to page and panel loading messages and pending actions, with accessible labels and reduced-motion support.
 - 0b518c7 — feat: expose hunter and funder rankings through a validated, paginated API with shared response contracts and a fixed page size.
 - ab677cb — feat: add frontend rankings data loading with validated responses, request cancellation, stale-response protection and retry support.
@@ -30,6 +30,7 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Styles
 
+- style: refine the rankings table card with a subtle shadow, wider horizontal padding and no outer border.
 - 7587e12 — style: align Attempts and Funding pagination to panel bottoms and standardize detail and profile pagination with labeled arrows, bold page numbers and disabled boundary controls.
 - 9040b97 — style: anchor bounty board pagination at the bottom of the content area and use labeled arrow buttons with a refined page indicator.
 - e37d16d — style: add a centered lighter background panel with subtle side shadows and spacing below the navbar and above the footer, excluding the homepage.

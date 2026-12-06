@@ -68,7 +68,7 @@ export default function RankingsPage() {
       {(isLoading || rankings.entries.length > 0) && (
         <div className="flex w-full max-w-6xl place-content-center">
           <div
-            className="relative w-full bg-surface border border-border rounded p-2 overflow-x-auto min-w-0"
+            className="relative w-full bg-surface rounded px-4 py-2 shadow-lg shadow-black/30 overflow-x-auto min-w-0"
             aria-busy={isLoading}
           >
             <table className="w-full text-foreground-muted border-separate border-spacing-x-0 border-spacing-y-1">
