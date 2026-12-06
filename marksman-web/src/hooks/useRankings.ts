@@ -16,6 +16,8 @@ export function useRankings(type: RankingsType, page = 1) {
     key: string;
     status: "complete" | "errored";
     data?: RankingsPage;
+    dataType?: RankingsType;
+    dataPage?: number;
   } | null>(null);
 
   useEffect(() => {
@@ -24,10 +26,10 @@ export function useRankings(type: RankingsType, page = 1) {
 
     getRankings(type, page, controller.signal).then(
       (data) => {
-        if (!ignore) setState({ key, status: "complete", data });
+        if (!ignore) setState({ key, status: "complete", data, dataType: type, dataPage: page });
       },
       () => {
-        if (!ignore) setState({ key, status: "errored" });
+        if (!ignore) setState((previous) => ({ ...previous, key, status: "errored" }));
       },
     );
 
@@ -39,8 +41,11 @@ export function useRankings(type: RankingsType, page = 1) {
 
   const current = state?.key === key;
   return {
-    entries: current ? (state.data?.entries ?? []) : [],
-    totalCount: current ? (state.data?.totalCount ?? 0) : 0,
+    entries: state?.data?.entries ?? [],
+    totalCount: state?.data?.totalCount ?? 0,
+    displayedType: state?.dataType ?? type,
+    displayedPage: state?.dataPage ?? page,
+    hasData: state?.data !== undefined,
     pageSize: RANKINGS_PAGE_SIZE,
     queryStatus: current ? state.status : ("loading" as const),
     refreshRankings: () => setRevision((value) => value + 1),
