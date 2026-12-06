@@ -136,6 +136,43 @@ function Bounties() {
     });
   }
 
+  const pagination = (
+    queryStatus === "complete" && (totalPages > 1 || page > 1) ? (
+      <nav
+        aria-label="Bounty pagination"
+        className="flex flex-wrap items-center justify-center gap-2 text-xs text-foreground-muted"
+          >
+        <Button
+          size="sm"
+          aria-label="Previous page"
+          disabled={page <= 1}
+          onClick={() =>
+            updateFilters({ page: page === 2 ? null : String(page - 1) })
+          }
+        >
+          <ActionIcon action="back" />
+        </Button>
+        <span className="text-foreground-muted">
+          Page <span className="font-bold">{page}</span> of{" "}
+          <span className="font-bold">{totalPages}</span>
+        </span>
+        <Button
+          size="sm"
+          aria-label="Next page"
+          disabled={page >= totalPages}
+          onClick={() => updateFilters({ page: String(page + 1) })}
+        >
+          <ActionIcon action="continue" />
+        </Button>
+        {page > totalPages ? (
+          <Button size="sm" onClick={() => updateFilters({ page: null })}>
+            First page
+          </Button>
+        ) : null}
+      </nav>
+        ) : null
+  );
+
   return (
     <div className="flex flex-1 flex-col w-full items-center gap-8 py-12 px-4">
       <h1 className="sr-only">Bounty Board</h1>
@@ -197,6 +234,7 @@ function Bounties() {
             }}
           />
         </div>
+        {pagination}
         <div className="w-full max-w-6xl flex place-content-center items-center">
           {queryStatus === "complete" ? (
             <BountyList
@@ -209,38 +247,7 @@ function Bounties() {
           ) : null}
           {queryStatus === "errored" ? <p>Failed to load bounties</p> : null}
         </div>
-        {queryStatus === "complete" && (totalPages > 1 || page > 1) ? (
-          <nav
-            aria-label="Bounty pagination"
-            className="mt-auto flex flex-wrap items-center justify-center gap-4"
-          >
-            <Button
-              aria-label="Previous page"
-              disabled={page <= 1}
-              onClick={() =>
-                updateFilters({ page: page === 2 ? null : String(page - 1) })
-              }
-            >
-              <ActionIcon action="back" />
-            </Button>
-            <span className="text-foreground-muted">
-              Page <span className="font-bold">{page}</span> of{" "}
-              <span className="font-bold">{totalPages}</span>
-            </span>
-            <Button
-              aria-label="Next page"
-              disabled={page >= totalPages}
-              onClick={() => updateFilters({ page: String(page + 1) })}
-            >
-              <ActionIcon action="continue" />
-            </Button>
-            {page > totalPages ? (
-              <Button onClick={() => updateFilters({ page: null })}>
-                First page
-              </Button>
-            ) : null}
-          </nav>
-        ) : null}
+        {pagination && <div className="mt-auto">{pagination}</div>}
       </div>
     </div>
   );

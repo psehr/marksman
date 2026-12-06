@@ -30,7 +30,8 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Styles
 
-- style: refine the rankings table card with a subtle shadow, wider horizontal padding and no outer border.
+- style: match bounty board pagination sizing to Rankings and add navigation above the list alongside the existing bottom controls.
+- bd771e5 — style: refine the rankings table card with a subtle shadow, wider horizontal padding and no outer border.
 - 7587e12 — style: align Attempts and Funding pagination to panel bottoms and standardize detail and profile pagination with labeled arrows, bold page numbers and disabled boundary controls.
 - 9040b97 — style: anchor bounty board pagination at the bottom of the content area and use labeled arrow buttons with a refined page indicator.
 - e37d16d — style: add a centered lighter background panel with subtle side shadows and spacing below the navbar and above the footer, excluding the homepage.
