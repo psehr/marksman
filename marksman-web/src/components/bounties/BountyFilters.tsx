@@ -247,34 +247,36 @@ export default function BountyFilters(props: {
             <legend className="mb-2 text-foreground-muted font-bold">
               Reward Tier
             </legend>
-            <div className="flex flex-wrap gap-2">
-              {tierOptions.map((tier) => (
-                <IconFilterButton
-                  onClick={() => props.onToggleTier(tier)}
-                  pressed={props.selectedFilters.tiers.has(tier)}
-                  key={tier}
-                >
-                  <BountyTierBadge tier={tier} size="md" />
-                </IconFilterButton>
-              ))}
+            <div className="overflow-x-auto">
+              <div className="grid w-max grid-cols-[repeat(3,6rem)] gap-2">
+                {tierOptions.map((tier) => (
+                  <IconFilterButton
+                    onClick={() => props.onToggleTier(tier)}
+                    pressed={props.selectedFilters.tiers.has(tier)}
+                    key={tier}
+                  >
+                    <BountyTierBadge tier={tier} size="md" className="w-full" />
+                  </IconFilterButton>
+                ))}
+              </div>
             </div>
           </fieldset>
           <fieldset className="min-w-0">
             <legend className="mb-2 text-foreground-muted font-bold">
               Goal Type
             </legend>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid w-max grid-cols-[repeat(2,7rem)] gap-2">
               <IconFilterButton
                 onClick={() => props.onToggleGoal("full_combo")}
                 pressed={props.selectedFilters.goals.has("full_combo")}
-                className="px-4 border border-accent text-accent rounded-xs h-8"
+                className="bg-card font-bold w-full px-4 border border-accent text-accent rounded-xs h-8"
               >
                 Full-Combo
               </IconFilterButton>
               <IconFilterButton
                 onClick={() => props.onToggleGoal("pass")}
                 pressed={props.selectedFilters.goals.has("pass")}
-                className="px-4 border border-danger text-danger rounded-xs h-8"
+                className="bg-card font-bold w-full px-4 border border-danger text-danger rounded-xs h-8"
               >
                 Clear/Pass
               </IconFilterButton>
@@ -284,15 +286,18 @@ export default function BountyFilters(props: {
             <legend className="mb-2 text-foreground-muted font-bold">
               Mods
             </legend>
-            {modOptions.map((mod) => (
-              <IconFilterButton
-                onClick={() => props.onToggleMod(mod)}
-                pressed={props.selectedFilters.mods.has(mod)}
-                key={mod}
-              >
-                <ModIcon mod={mod} size="md" />
-              </IconFilterButton>
-            ))}
+            <div className="grid w-max grid-cols-[repeat(4,3rem)] gap-2">
+              {modOptions.map((mod) => (
+                <IconFilterButton
+                  onClick={() => props.onToggleMod(mod)}
+                  pressed={props.selectedFilters.mods.has(mod)}
+                  key={mod}
+                  className="flex w-full items-center justify-center"
+                >
+                  <ModIcon mod={mod} size="md" />
+                </IconFilterButton>
+              ))}
+            </div>
           </fieldset>
         </div>
       </details>
