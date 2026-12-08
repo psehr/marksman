@@ -7,6 +7,12 @@ commits are excluded from these public release notes. Pending sections
 are marked until deployment is confirmed. Deployment names increment as
 **Alpha - Update 1**, **Alpha - Update 2**, and so on.
 
+## Alpha - Update 6 — Pending
+
+### Features
+
+- feat: add bounty tag contracts and persistence.
+
 ## Alpha - Update 5 — 2026-12-06
 
 ### Features

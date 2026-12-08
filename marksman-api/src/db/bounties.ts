@@ -49,6 +49,7 @@ export function toBounty(row: typeof bounties.$inferSelect): Bounty {
     status: row.status,
     rewardBp: row.rewardBp,
     goal: { ...row.goal, beatmapChecksum: row.goal.beatmapChecksum ?? null },
+    tags: row.tags,
     creatorOsuUserId: row.creatorOsuUserId,
     completedByOsuUserId: row.completedByOsuUserId,
     completionScoreId: row.completionScoreId,
@@ -295,6 +296,7 @@ export async function createBounty(
       status: "open",
       rewardBp: input.rewardBp,
       goal: input.goal,
+      tags: input.tags,
       creatorOsuUserId,
     })
     .returning();

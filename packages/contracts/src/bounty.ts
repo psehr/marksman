@@ -4,6 +4,7 @@ import { bountyBeatmapMetadataSchema } from "./beatmap";
 import { userIdentitySchema } from "./user";
 import { osuGradeSchema, scoreResponseSchema } from "./score";
 import { bountyTierSchema } from "./bounty-tiers";
+import { bountyTagListSchema } from "./bounty-tags";
 
 export const MAX_BOUNTY_REWARD_BP = 1_000_000;
 
@@ -65,6 +66,7 @@ export const bountySchema = z.object({
 
   // the goal requirements for the bounty completion to be valid
   goal: bountyGoalSchema,
+  tags: bountyTagListSchema.default([]),
   creatorOsuUserId: z.number().int().positive(),
   completedByOsuUserId: z.number().int().positive().nullable(),
   completionScoreId: z.number().int().positive().nullable(),
@@ -78,6 +80,7 @@ export const createBountySchema = bountySchema
     // the user only has to supply the following fields when creating a bounty, the rest will be implied serverside
     rewardBp: true,
     goal: true,
+    tags: true,
   })
   .extend({
     rewardBp: z.number().int().positive().max(MAX_BOUNTY_REWARD_BP),
@@ -129,10 +132,12 @@ const bountyTypeEnum = z.enum(["full_combo", "pass"]);
 
 export const bountySearchQuerySchema = z.object({
   status: z.enum(["open", "completed", "cancelled"]).default("open"),
-  huntable: z.union([
-    z.boolean(),
-    z.enum(["true", "false"]).transform((value) => value === "true"),
-  ]).optional(),
+  huntable: z
+    .union([
+      z.boolean(),
+      z.enum(["true", "false"]).transform((value) => value === "true"),
+    ])
+    .optional(),
   goals: z
     .string()
     .default("")

@@ -1,0 +1,1 @@
+ALTER TABLE "bounties" ADD COLUMN "tags" jsonb DEFAULT '[]'::jsonb NOT NULL;

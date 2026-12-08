@@ -30,6 +30,7 @@ export function qualifyingBounty(): Bounty {
     id: "11111111-1111-4111-8111-111111111111",
     status: "open",
     rewardBp: 30,
+    tags: [],
     completedByOsuUserId: null,
     completionScoreId: null,
     completedAt: null,

@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { metadata } from "./fixtures/completion";
 import { createTestDatabase } from "./fixtures/test-database";
 import { after, before, beforeEach, mock, test } from "node:test";
@@ -13,6 +15,7 @@ import {
 } from "../src/db/schema";
 import {
   createBountySchema,
+  predefinedBountyTags,
   osuBeatmapMetadatatoBountyBeatmapMetadata,
 } from "@marksman/contracts";
 import { InsufficientBpError } from "../src/services/errors";
@@ -32,6 +35,8 @@ Object.assign(process.env, {
 const { db } = require("../src/db") as typeof import("../src/db");
 const { createFundedBounty } =
   require("../src/services/bounties") as typeof import("../src/services/bounties");
+const { findBountyById } =
+  require("../src/db/bounties") as typeof import("../src/db/bounties");
 
 const creatorOsuUserId = 12345;
 const testDatabase = createTestDatabase(db);
@@ -181,6 +186,57 @@ test("funding creates one bounty and deducts reward plus fee", async () => {
   assert.equal(savedMetadata.metadata.version.name, metadata.version);
   assert.equal(savedMetadata.metadata.specs.od, metadata.accuracy);
   assert.equal(savedMetadata.metadata.song, null);
+});
+
+test("creation persists five mixed predefined and custom tags and retrieves them", async () => {
+  await seedCreator(100);
+  const tags = [
+    ...predefinedBountyTags.slice(0, 4),
+    { name: "Custom challenge", description: null },
+  ];
+  const input = createBountySchema.parse({ ...bountyInput(30), tags });
+  const created = await createFundedBounty(input, creatorOsuUserId);
+  const [stored] = await assertDatabaseState(67, 1);
+  assert.deepEqual(created.tags, tags);
+  assert.deepEqual(stored.tags, tags);
+  const retrieved = await findBountyById(db, created.id);
+  assert.ok(retrieved);
+  assert.deepEqual(retrieved.tags, tags);
+});
+
+test("creation without tags persists and retrieves an empty list", async () => {
+  await seedCreator(100);
+  const created = await createFundedBounty(bountyInput(30), creatorOsuUserId);
+  const [stored] = await assertDatabaseState(67, 1);
+  assert.deepEqual(created.tags, []);
+  assert.deepEqual(stored.tags, []);
+  assert.deepEqual((await findBountyById(db, created.id))?.tags, []);
+});
+
+test("tag migration backfills existing rows and defaults new rows to an empty list", async () => {
+  const migration = readFileSync(
+    resolve(__dirname, "../drizzle/0025_young_fantastic_four.sql"),
+    "utf8",
+  );
+  // Replay the actual column migration against a temporary pre-migration table.
+  // Its name is replaced so the migrated application table stays untouched.
+  const client = await db.$client.connect();
+  try {
+    await client.query("BEGIN");
+    await client.query("CREATE TEMP TABLE test_legacy_bounties (id integer) ON COMMIT DROP");
+    await client.query("INSERT INTO test_legacy_bounties (id) VALUES (1)");
+    await client.query(migration.replace('"bounties"', '"test_legacy_bounties"'));
+    await client.query("INSERT INTO test_legacy_bounties (id) VALUES (2)");
+    const { rows } = await client.query("SELECT tags FROM test_legacy_bounties ORDER BY id");
+    assert.deepEqual(rows, [{ tags: [] }, { tags: [] }]);
+    await assert.rejects(
+      () => client.query("INSERT INTO test_legacy_bounties (id, tags) VALUES (3, NULL)"),
+      (error: unknown) => (error as { code?: string }).code === "23502",
+    );
+  } finally {
+    await client.query("ROLLBACK");
+    client.release();
+  }
 });
 
 test("insufficient funds leave the balance and bounties unchanged", async () => {

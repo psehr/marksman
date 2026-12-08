@@ -21,6 +21,7 @@ import {
   HuntAttemptScoreEvidence,
   HuntAttemptVerificationResult,
   BountyBeatmapMetadata,
+  BountyTagList,
 } from "@marksman/contracts";
 import { primaryKey } from "drizzle-orm/pg-core";
 import { date } from "drizzle-orm/pg-core";
@@ -42,6 +43,7 @@ export const bounties = pgTable(
     status: bountyStatus("status").notNull(),
     rewardBp: integer("reward_bp").notNull(),
     goal: jsonb("goal").$type<Bounty["goal"]>().notNull(),
+    tags: jsonb("tags").$type<BountyTagList>().notNull().default([]),
     creatorOsuUserId: integer("creator_osu_user_id").notNull(),
     completedByOsuUserId: integer("completed_by_osu_user_id"),
     completionScoreId: bigint("completion_score_id", { mode: "number" }),

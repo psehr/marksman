@@ -11,3 +11,4 @@ export * from "./bounty-tiers";
 export * from "./pagination";
 export * from "./economy";
 export * from "./rankings";
+export * from "./bounty-tags";
