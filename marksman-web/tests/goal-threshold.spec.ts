@@ -5,7 +5,7 @@ const bounty: ExtendedBounty = {
   id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
   status: "open",
   rewardBp: 300,
-  creatorOsuUserId: 67890,
+  tags: [], creatorOsuUserId: 67890,
   createdAt: "2025-01-02T00:00:00.000Z",
   completedAt: null,
   cancelledAt: null,

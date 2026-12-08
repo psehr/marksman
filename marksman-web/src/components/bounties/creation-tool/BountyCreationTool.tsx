@@ -9,6 +9,7 @@ import BeatmapSearch from "./BeatmapSearch";
 import GoalStep from "./GoalStep";
 import ModsStep from "./ModsStep";
 import {
+  BountyTagList,
   ExtendedBounty,
   createBountySchema,
   modSettingsSchema,
@@ -33,6 +34,7 @@ import { useBountyCreation } from "@/hooks/useBountyCreation";
 import { BountyCardDisplay } from "../BountyCard";
 import BountyPreview from "./BountyPreview";
 import { aes_font } from "@/lib/fonts";
+import TagsStep from "./TagsStep";
 
 export default function BountyCreationTool() {
   const {
@@ -167,6 +169,8 @@ export default function BountyCreationTool() {
       : modValidation.error.issues.map((issue) => issue.message),
   };
 
+  const [tags, setTags] = useState<BountyTagList>([]);
+
   const [reward, setReward] = useState(100);
   const balance = user?.stats.bpBalance ?? null;
   const rewardValidity = evaluateRewardValidity(balance, reward);
@@ -217,6 +221,7 @@ export default function BountyCreationTool() {
   const finalInput = createBountySchema.safeParse({
     rewardBp: reward,
     goal: previewCardContent?.goal,
+    tags,
   });
   const submissionErrors = [
     ...(finalInput.success || !previewCardContent
@@ -323,11 +328,6 @@ export default function BountyCreationTool() {
         <ModsStep props={modsStepProps} />,
         "lg:col-start-1 lg:row-start-2",
       )}
-      {renderSection(
-        "Completion Goal",
-        <GoalStep props={goalStepProps} />,
-        "lg:col-start-1 lg:row-start-3",
-      )}
       <div className="flex min-w-0 lg:col-start-2 lg:row-start-3">
         {renderSection(
           "Reward Selection",
@@ -339,6 +339,16 @@ export default function BountyCreationTool() {
           </div>,
         )}
       </div>
+      {renderSection(
+        "Completion Goal",
+        <GoalStep props={goalStepProps} />,
+        "lg:col-start-1 lg:row-start-3",
+      )}
+      {renderSection(
+        "Tags (optional)",
+        <TagsStep tags={tags} setTags={setTags} />,
+        "lg:col-span-2 lg:row-start-4",
+      )}
     </div>
   );
 }

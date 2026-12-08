@@ -9,7 +9,7 @@ const user: User = {
 function bounty(index: number, username: string, status: ExtendedBounty["status"], rewardBp: number): ExtendedBounty {
   return {
     id: `00000000-0000-4000-8000-00000000000${index}`,
-    status, rewardBp, creatorOsuUserId: index === 1 ? 123 : 456,
+    status, rewardBp, tags: [], creatorOsuUserId: index === 1 ? 123 : 456,
     createdAt: `2026-01-0${index}T00:00:00.000Z`, completedAt: null,
     cancelledAt: null, completedByOsuUserId: null, completionScoreId: null,
     goal: { type: "pass", beatmapId: 42, beatmapChecksum: null,

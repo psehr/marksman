@@ -11,7 +11,8 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Features
 
-- feat: add bounty tag contracts and persistence.
+- feat: add bounty tag picker and detail display.
+- 4ecb709 — feat: add bounty tag contracts and persistence.
 
 ## Alpha - Update 5 — 2026-12-06
 

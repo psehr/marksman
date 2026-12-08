@@ -12,7 +12,7 @@ const rules: ExtendedBounty["goal"]["modRequirement"][] = [
 const rewards = [300, 1000, 100, 300, 10000, 1];
 const fixtures: ExtendedBounty[] = rules.map((modRequirement, index) => ({
   id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`,
-  status: "open", rewardBp: rewards[index], creatorOsuUserId: 42,
+  status: "open", rewardBp: rewards[index], tags: [], creatorOsuUserId: 42,
   createdAt: `2026-01-0${index + 1}T00:00:00.000Z`,
   completedAt: null, cancelledAt: null, completedByOsuUserId: null, completionScoreId: null,
   goal: index % 2 === 0

@@ -188,10 +188,10 @@ test("funding creates one bounty and deducts reward plus fee", async () => {
   assert.equal(savedMetadata.metadata.song, null);
 });
 
-test("creation persists five mixed predefined and custom tags and retrieves them", async () => {
+test("creation persists eight mixed predefined and custom tags and retrieves them", async () => {
   await seedCreator(100);
   const tags = [
-    ...predefinedBountyTags.slice(0, 4),
+    ...predefinedBountyTags.slice(0, 7),
     { name: "Custom challenge", description: null },
   ];
   const input = createBountySchema.parse({ ...bountyInput(30), tags });

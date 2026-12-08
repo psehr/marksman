@@ -12,7 +12,7 @@ const other: User = { ...owner, identity: { coverUrl: null, countryCode: null, c
 function pair(index: number): UserHuntedBounties[number] {
   const bounty: ExtendedBounty = {
     id: `00000000-0000-4000-8000-${index.toString().padStart(12, "0")}`,
-    status: "open", rewardBp: index === 1 ? 12000 : 300, creatorOsuUserId: 43,
+    status: "open", rewardBp: index === 1 ? 12000 : 300, tags: [], creatorOsuUserId: 43,
     createdAt: "2026-01-02T00:00:00.000Z", completedAt: null, cancelledAt: null,
     completedByOsuUserId: null, completionScoreId: null,
     goal: { type: "pass", minimumGrade: "A", beatmapId: index,

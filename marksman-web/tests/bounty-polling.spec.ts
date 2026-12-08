@@ -3,7 +3,7 @@ import type { ExtendedBounty } from "@marksman/contracts";
 
 const bounty: ExtendedBounty = {
   id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
-  status: "open", rewardBp: 100, creatorOsuUserId: 123,
+  status: "open", rewardBp: 100, tags: [], creatorOsuUserId: 123,
   createdAt: "2026-01-01T00:00:00.000Z", completedAt: null,
   cancelledAt: null, completedByOsuUserId: null, completionScoreId: null,
   goal: { type: "pass", beatmapId: 42, beatmapChecksum: null,

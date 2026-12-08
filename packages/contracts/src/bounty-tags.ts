@@ -5,7 +5,9 @@ export const bountyTagSchema = z.object({
   description: z.string().trim().min(1).nullable(),
 });
 
-export const bountyTagListSchema = z.array(bountyTagSchema).max(5);
+export const MAX_BOUNTY_TAGS = 8;
+
+export const bountyTagListSchema = z.array(bountyTagSchema).max(MAX_BOUNTY_TAGS);
 
 export type BountyTag = z.infer<typeof bountyTagSchema>;
 export type BountyTagList = z.infer<typeof bountyTagListSchema>;
