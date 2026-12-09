@@ -12,7 +12,7 @@ export const bountyTagListSchema = z.array(bountyTagSchema).max(MAX_BOUNTY_TAGS)
 export type BountyTag = z.infer<typeof bountyTagSchema>;
 export type BountyTagList = z.infer<typeof bountyTagListSchema>;
 
-export const predefinedBountyTags = [
+export const predefinedBountyTags = ([
   {
     name: "Jumps",
     description:
@@ -168,4 +168,6 @@ export const predefinedBountyTags = [
     name: "Short",
     description: "Maps with a short duration, offering a quick challenge.",
   },
-] as const satisfies readonly BountyTag[];
+] as const satisfies readonly BountyTag[]).slice().sort((a, b) =>
+  a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
+);

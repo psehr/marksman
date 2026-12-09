@@ -32,7 +32,7 @@ export default function TagsStep({
         {tags.length === 0 ? (
           <span className="text-foreground-muted">[ None ]</span>
         ) : null}
-        {tags.map((tag) => (
+        {[...tags].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" })).map((tag) => (
           <div className="flex items-center" key={tag.name}>
             <BadgeLabel
               label={tag.description ?? ""}

@@ -37,7 +37,7 @@ export default function BountyTags({
         Tags
       </h2>
       <ul className="flex min-w-0 flex-wrap gap-2">
-        {visibleTags.map((tag) => (
+        {[...visibleTags].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" })).map((tag) => (
           <li
             key={tag.name}
             className="flex min-w-0 max-w-full items-center gap-1"

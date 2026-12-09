@@ -262,7 +262,9 @@ export function BountyCardContent({
         <BadgeLabel
           label="A full-combo is required."
           text="Full-Combo"
+          shape="square"
           color="accent"
+          style={{ backgroundColor: "color-mix(in srgb, var(--color-accent) 20%, black)" }}
         />
       );
       break;
@@ -272,7 +274,9 @@ export function BountyCardContent({
         <BadgeLabel
           label={`Clear/Pass the map without using No-Fail`}
           text="Clear/Pass"
+          shape="square"
           color="danger"
+          style={{ backgroundColor: "color-mix(in srgb, var(--color-danger) 20%, black)" }}
         />
       );
       break;
@@ -291,6 +295,8 @@ export function BountyCardContent({
       <BadgeLabel
         label={`A minimum accuracy of ${content.goal.minimumAccuracy}% is required.`}
         color="info"
+        shape="square"
+        style={{ backgroundColor: "color-mix(in srgb, var(--color-info) 20%, black)" }}
         text={`Acc. ≥${content.goal.minimumAccuracy}%`}
       />
     );

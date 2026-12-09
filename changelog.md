@@ -11,9 +11,13 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Features
 
-- feat: add creator tag editing with immediate saves and all-selected-tag board filters; expand predefined tags and refine their detail layout and colors.
+- 4e4289c — feat: add creator tag editing with immediate saves and all-selected-tag board filters; expand predefined tags and refine their detail layout and colors.
 - 3d214da — feat: add bounty tag picker and detail display.
 - 4ecb709 — feat: add bounty tag contracts and persistence.
+
+### Styles
+
+- style: sort tags alphabetically and refine goal and accuracy badges.
 
 ### Refactoring
 
