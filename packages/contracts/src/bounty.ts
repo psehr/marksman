@@ -4,7 +4,7 @@ import { bountyBeatmapMetadataSchema } from "./beatmap";
 import { userIdentitySchema } from "./user";
 import { osuGradeSchema, scoreResponseSchema } from "./score";
 import { bountyTierSchema } from "./bounty-tiers";
-import { bountyTagListSchema } from "./bounty-tags";
+import { bountyTagListSchema, predefinedBountyTags } from "./bounty-tags";
 
 export const MAX_BOUNTY_REWARD_BP = 1_000_000;
 
@@ -156,6 +156,19 @@ export const bountySearchQuerySchema = z.object({
     .transform((mods) =>
       mods.includes("NM") ? ["NM" as const] : [...new Set(mods)],
     ),
+  tags: z
+    .string()
+    .default("")
+    .transform((value) => value === "" ? [] : value.split(","))
+    .pipe(z.array(z.string().trim().min(1).max(30).transform((name, ctx) => {
+      const tag = predefinedBountyTags.find((tag) => tag.name.toLowerCase() === name.toLowerCase());
+      if (!tag) {
+        ctx.addIssue({ code: "custom", message: "Unknown predefined tag" });
+        return z.NEVER;
+      }
+      return tag.name;
+    })))
+    .transform((tags) => [...new Set(tags)]),
   search: z.string().trim().default(""),
   sort: z.enum(["date", "reward", "hunters"]).default("date"),
   order: z.enum(["asc", "desc"]).default("desc"),

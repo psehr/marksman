@@ -12,6 +12,8 @@ import {
   type BountyListResponse,
   type BountySearchQuery,
   bountyFundingBreakdownSchema,
+  bountyTagListSchema,
+  type BountyTagList,
 } from "@marksman/contracts";
 import { apiFetch } from "./client";
 import { z } from "zod";
@@ -57,6 +59,17 @@ export async function setBountyBookmark(bountyId: string, bookmarked: boolean) {
     `/bounties/${encodeURIComponent(bountyId)}/${bookmarked ? "bookmark" : "unbookmark"}`,
     { method: "POST" },
   );
+}
+
+export async function updateBountyTags(
+  bountyId: string,
+  tags: BountyTagList,
+): Promise<void> {
+  await apiFetch(`/bounties/${encodeURIComponent(bountyId)}/tags`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ tags: bountyTagListSchema.parse(tags) }),
+  });
 }
 
 export async function getBounty(bountyId: string) {

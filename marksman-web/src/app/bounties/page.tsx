@@ -11,6 +11,7 @@ import BountyFilters, {
 import { useBounties } from "@/hooks/useBounties";
 import {
   tierOptions,
+  tagOptions,
   goalOptions,
   modOptions,
   parseSelection,
@@ -51,6 +52,7 @@ function Bounties() {
       : null;
 
   const selectedFilters = {
+    tags: parseSelection(searchParams.get("tags"), tagOptions),
     tiers: parseSelection(searchParams.get("tiers"), tierOptions),
     goals: parseSelection(searchParams.get("goals"), goalOptions),
     mods: parseModSelection(searchParams.get("mods")),
@@ -86,6 +88,7 @@ function Bounties() {
         ? "reward"
         : selectedSortingMethod.type,
     order: selectedSortingMethod.order,
+    tags: [...selectedFilters.tags],
     tiers: [...selectedFilters.tiers],
     goals: [...selectedFilters.goals],
     mods: [...selectedFilters.mods],
@@ -94,6 +97,7 @@ function Bounties() {
   const hasFilters = Boolean(
     searchInput.trim() ||
     huntable ||
+    selectedFilters.tags.size ||
     selectedFilters.tiers.size ||
     selectedFilters.goals.size ||
     selectedFilters.mods.size ||
@@ -216,6 +220,13 @@ function Bounties() {
               updateFilters({
                 goals: toggleSelection(current, goal, goalOptions),
               });
+            }}
+            onToggleTag={(tag) => {
+              const current = parseSelection(
+                new URL(window.location.href).searchParams.get("tags"),
+                tagOptions,
+              );
+              updateFilters({ tags: toggleSelection(current, tag, tagOptions) });
             }}
             onToggleMod={toggleMod}
             searchInput={searchInput}

@@ -13,7 +13,7 @@ const rules: ExtendedBounty["goal"]["modRequirement"][] = [
 const rewards = [300, 1000, 100, 300, 10000, 1];
 const fixtures: ExtendedBounty[] = rules.map((modRequirement, index) => ({
   id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`,
-  status: "open", rewardBp: rewards[index], tags: [], creatorOsuUserId: 42,
+  status: "open", rewardBp: rewards[index], tags: index === 0 ? [{ name: "Streams", description: null }, { name: "Marathon", description: null }] : index === 1 ? [{ name: "Streams", description: null }] : [], creatorOsuUserId: 42,
   createdAt: `2026-01-0${index + 1}T00:00:00.000Z`,
   completedAt: null, cancelledAt: null, completedByOsuUserId: null, completionScoreId: null,
   goal: index % 2 === 0
@@ -152,4 +152,31 @@ test("signed-out personal-filter fallback still respects additional filters", as
   await expect(cards(page)).toHaveText([/Player2/]);
   await expect(group(page, "Show").getByRole("button", { name: "All", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(group(page, "Show").getByRole("button", { name: "Bookmarked", exact: true })).toBeDisabled();
+});
+
+
+test("tag filters require all selections, reset page, and follow browser history", async ({ page }) => {
+  await setup(page);
+  await page.goto("/bounties?page=2");
+  await page.getByText("Show additional filters", { exact: true }).click();
+  const tags = group(page, "Tags");
+  const streams = tags.getByRole("button", { name: "Streams", exact: true });
+  const marathon = tags.getByRole("button", { name: "Marathon", exact: true });
+  await streams.click();
+  await expect(streams).toHaveAttribute("aria-pressed", "true");
+  await expect(page).not.toHaveURL(/page=/);
+  await expect(cards(page)).toHaveCount(2);
+  await marathon.click();
+  await expect(cards(page)).toHaveCount(1);
+  await expect(marathon).toHaveAttribute("aria-pressed", "true");
+  await page.goBack();
+  await expect(cards(page)).toHaveCount(2);
+  await expect(marathon).toHaveAttribute("aria-pressed", "false");
+  await page.goForward();
+  await expect(cards(page)).toHaveCount(1);
+  await marathon.click();
+  await streams.click();
+  await expect(page).not.toHaveURL(/tags=/);
+  await expect(cards(page)).toHaveCount(fixtures.length);
+  await expect(tags.getByRole("searchbox")).toHaveCount(0);
 });

@@ -25,7 +25,7 @@ export function BadgeLabel({
     <span
       title={label}
       style={style}
-      className={`${colors[color]} bg-surface relative inline-flex h-6 min-w-8 shrink-0 items-center justify-center rounded-xs border px-2 text-xs leading-none font-bold tracking-wide ${className}`}
+      className={`${colors[color]} bg-surface relative inline-flex h-6 min-w-8 shrink-0 items-center justify-center rounded-full border px-2 text-xs leading-none font-bold tracking-wide ${className}`}
     >
       {text}
     </span>

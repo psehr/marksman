@@ -8,6 +8,7 @@ import BountyActions, {
   type AvailableActions,
 } from "@/components/bounties/details/BountyActions";
 import BountyRequirements from "@/components/bounties/details/BountyRequirements";
+import BountyTags from "@/components/bounties/details/BountyTags";
 import { BeatmapCard } from "@/components/beatmaps/BeatmapCard";
 import { useBountyDetails } from "@/hooks/useBountyDetails";
 import BountyCard from "@/components/bounties/BountyCard";
@@ -68,12 +69,31 @@ export default function BountyDetailsPage() {
                   </BountyFunding>
 
                   {bounty.beatmap && (
-                    <section aria-label="Beatmap requirement" className="min-w-0 font-bold">
+                    <section
+                      aria-label="Beatmap requirement"
+                      className="min-w-0 font-bold"
+                    >
                       <BeatmapCard beatmapMetadata={bounty.beatmap} />
                     </section>
                   )}
-                  <div className="grid grid-cols-2 w-full gap-4 lg:flex-1">
-                    <UserStatsCardContainer cols={1} size="lg" className="lg:h-auto lg:min-h-26">
+                  <BountyTags
+                    key={`${bounty.id}:${user?.identity.id ?? "guest"}`}
+                    bountyId={bounty.id}
+                    tags={bounty.tags}
+                    refresh={refreshFunding}
+                    canEdit={isOwner}
+                  />
+                </div>
+              </div>
+              <div className="flex min-w-0 flex-col gap-4 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
+                <BountyRequirements bounty={bounty} />
+                <div className="flex min-w-0 flex-col gap-4">
+                  <div className="grid grid-cols-2 w-full gap-4">
+                    <UserStatsCardContainer
+                      cols={1}
+                      size="lg"
+                      className="lg:h-auto lg:min-h-26"
+                    >
                       <StatContainer
                         stat={bounty.engagement.hunterCount}
                         title={
@@ -84,7 +104,11 @@ export default function BountyDetailsPage() {
                         unit="count"
                       />
                     </UserStatsCardContainer>
-                    <UserStatsCardContainer cols={1} size="lg" className="lg:h-auto lg:min-h-26">
+                    <UserStatsCardContainer
+                      cols={1}
+                      size="lg"
+                      className="lg:h-auto lg:min-h-26"
+                    >
                       <StatContainer
                         stat={bounty.engagement.bookmarkCount}
                         title={
@@ -96,11 +120,6 @@ export default function BountyDetailsPage() {
                       />
                     </UserStatsCardContainer>
                   </div>
-                </div>
-              </div>
-              <div className="flex min-w-0 flex-col gap-4 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
-                <BountyRequirements bounty={bounty} />
-                <div className="flex min-w-0 flex-col gap-4">
                   <div
                     role="group"
                     aria-label="Bounty views"
@@ -154,12 +173,18 @@ export default function BountyDetailsPage() {
                   )}
                 </div>
               </div>
-              <InfoSection title="Comments" appearance="shadow" className="mt-4 min-w-0 lg:col-span-2">
+              <InfoSection
+                title="Comments"
+                appearance="shadow"
+                className="mt-4 min-w-0 lg:col-span-2"
+              >
                 <p>Comments coming soon.</p>
               </InfoSection>
             </>
           ) : null}
-          {queryStatus === "loading" ? <LoadingStatus>Loading bounty...</LoadingStatus> : null}
+          {queryStatus === "loading" ? (
+            <LoadingStatus>Loading bounty...</LoadingStatus>
+          ) : null}
           {queryStatus === "errored" ? <p>Could not load bounty</p> : null}
         </div>
       </div>

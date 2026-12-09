@@ -4,20 +4,25 @@ import GradeIcon from "@/components/osu/GradeIcon";
 import GoalCategory from "./GoalCategory";
 import ModsRequirement from "./ModsRequirement";
 import RequirementRow from "./RequirementRow";
-import BountyTags from "./BountyTags";
 
-export default function BountyRequirements({ bounty }: { bounty: ExtendedBounty }) {
+export default function BountyRequirements({
+  bounty,
+}: {
+  bounty: ExtendedBounty;
+}) {
   const { minimumGrade, minimumAccuracy } = bounty.goal;
   const hasAdditionalRequirements =
     minimumGrade !== undefined || minimumAccuracy !== undefined;
 
   return (
-    <div className={`grid min-w-0 gap-3 ${bounty.tags.length ? "sm:grid-cols-[minmax(0,1fr)_9rem]" : ""}`}>
+    <div className="flex min-w-0 flex-col gap-2">
       <section className="@container min-w-0 rounded shadow-lg shadow-black/30 bg-surface px-4 py-3 text-left">
-        <h2 className={`${base_font.className} mb-3 border-b border-border/50 pb-2 text-xs font-semibold text-foreground-muted`}>
+        <h2
+          className={`${base_font.className} mb-2 border-b border-border/50 pb-2 text-xs font-semibold text-foreground-muted`}
+        >
           Requirements
         </h2>
-        <div className="flex min-w-0 flex-col gap-3">
+        <div className="flex min-w-0 flex-col gap-2">
           <RequirementRow label="Goal">
             <GoalCategory bounty={bounty} />
           </RequirementRow>
@@ -32,7 +37,8 @@ export default function BountyRequirements({ bounty }: { bounty: ExtendedBounty 
                 )}
                 {minimumAccuracy !== undefined && (
                   <p className="text-foreground-muted">
-                    Minimum accuracy <strong className="text-accent">{minimumAccuracy}%</strong>
+                    Minimum accuracy{" "}
+                    <strong className="text-accent">{minimumAccuracy}%</strong>
                   </p>
                 )}
               </div>
@@ -41,7 +47,6 @@ export default function BountyRequirements({ bounty }: { bounty: ExtendedBounty 
           <ModsRequirement bounty={bounty} />
         </div>
       </section>
-      <BountyTags tags={bounty.tags} />
     </div>
   );
 }

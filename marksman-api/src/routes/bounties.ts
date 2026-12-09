@@ -6,6 +6,7 @@ import {
   bountyCompletionRequestSchema,
   bountyContributionRequestSchema,
   bountySearchQuerySchema,
+  bountyTagListSchema,
   createBountySchema,
 } from "@marksman/contracts";
 import { osuIdParamSchema, uuidSchema } from "../models/common";
@@ -47,6 +48,8 @@ import {
   getBountyFundingBreakdown,
 } from "../services/bounty-contributions";
 import { getBountyAttempts } from "../services/bounty-attempts";
+import z from "zod";
+import { updateTags } from "../db/bounty-tags";
 
 export const bountiesRouter = Router();
 
@@ -652,5 +655,48 @@ bountiesRouter.post(
       }
       throw error;
     }
+  },
+);
+
+bountiesRouter.patch(
+  "/:id/tags",
+  requireAuth,
+  requireTrustedOrigin,
+  async (req, res) => {
+    const parsedBountyId = uuidSchema.safeParse(req.params.id);
+    if (!parsedBountyId.success) {
+      return res
+        .status(400)
+        .json({ code: "MALFORMED_BOUNTY_ID", error: "Malformed bounty ID" });
+    }
+
+    const parsedBody = z
+      .object({ tags: bountyTagListSchema })
+      .safeParse(req.body);
+    if (!parsedBody.success) {
+      return res.status(400).json({
+        code: "MALFORMED_BODY",
+        error: "Malformed bounty tag list supplied, please try again.",
+      });
+    }
+
+    const identity = res.locals.user.identity;
+
+    const bounty = await findBountyById(db, parsedBountyId.data);
+    if (!bounty) {
+      return res
+        .status(404)
+        .json({ code: "BOUNTY_NOT_FOUND", error: "Bounty not found" });
+    }
+
+    if (bounty.creatorOsuUserId !== identity.osuUserId) {
+      return res.status(403).json({
+        code: "USER_NOT_OWNER",
+        error: "User is not the bounty owner.",
+      });
+    }
+
+    await updateTags(db, parsedBody.data.tags, bounty.id);
+    return res.status(204).send();
   },
 );

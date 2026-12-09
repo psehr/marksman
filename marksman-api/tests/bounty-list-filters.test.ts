@@ -480,3 +480,37 @@ test("bookmark enrichment uses the viewer on hunt cards and preserves anonymous 
   assert.equal((await enrichBounties([toBounty(selected)]))[0]!.engagement.isBookmarkedByCurrentUser, null);
   assert.deepEqual(await enrichBounties([], bob.id), []);
 });
+
+
+test("tag query defaults, canonicalizes names and rejects invalid query shapes", () => {
+  assert.deepEqual(bountySearchQuerySchema.parse({}).tags, []);
+  assert.deepEqual(bountySearchQuerySchema.parse({ tags: " streams ,MARATHON,Streams" }).tags, ["Streams", "Marathon"]);
+  for (const tags of ["Unknown", "Streams,", ["Streams"], { name: "Streams" }]) {
+    assert.equal(bountySearchQuerySchema.safeParse({ tags }).success, false);
+  }
+});
+
+test("tag filters require all names, ignore descriptions/case and combine with other filters", async () => {
+  const both = await seed({ tags: [{ name: "streams", description: "Custom description" }, { name: "Marathon", description: null }] });
+  const onlyStreams = await seed({ tags: [{ name: "Streams", description: null }] });
+  await seed({ tags: [{ name: "Marathon", description: null }] });
+  await seed();
+  await seed({ status: "completed", tags: both.tags });
+  await expectIds({ tags: "Streams,Marathon" }, [both.id]);
+  await expectIds({ tags: "STREAMS" }, [both.id, onlyStreams.id]);
+  await expectIds({ tags: "Streams,Marathon", goals: both.goal.type }, [both.id]);
+  await expectIds({ tags: "Streams,Marathon", goals: both.goal.type === "pass" ? "full_combo" : "pass" }, []);
+  await expectIds({ tags: "Short" }, []);
+});
+
+test("tag filtering is applied before pagination and total counting", async () => {
+  for (let i = 0; i < 21; i++) await seed({ tags: [{ name: "Marathon", description: null }] });
+  for (let i = 0; i < 3; i++) await seed();
+  const first = await list({ tags: "Marathon" });
+  const second = await list({ tags: "Marathon", page: "2" });
+  assert.equal(first.total, 21);
+  assert.equal(second.total, 21);
+  assert.equal(first.items.length, 20);
+  assert.equal(second.items.length, 1);
+  assert.equal(new Set([...first.items, ...second.items].map(row => row.id)).size, 21);
+});

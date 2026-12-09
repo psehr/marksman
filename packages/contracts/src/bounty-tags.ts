@@ -133,4 +133,39 @@ export const predefinedBountyTags = [
     description:
       "Maps featuring tempo changes that require adapting tapping and aim timing.",
   },
+  {
+    name: "Aimslop",
+    description:
+      "Aim farm maps with optimized jump patterns, straightforward rhythms, and occasional cross-screen jumps, associated with mapping trends around 2024.",
+  },
+  {
+    name: "2B",
+    description: "Features two or more hit objects timed to be played simultaneously.",
+  },
+  {
+    name: "Simple",
+    description: "Straightforward mapping with an accessible, easy-to-follow design.",
+  },
+  {
+    name: "Chaotic",
+    description: "Unpredictable mapping that challenges unusual combinations of skills.",
+  },
+  {
+    name: "TAG4",
+    description:
+      "Designed for four players to share the map cooperatively in multiplayer tag mode.",
+  },
+  {
+    name: "Aspire",
+    description:
+      "Experimental mapping inspired by the Aspire contest, using intentionally unrankable techniques for unusual gameplay or visual effects.",
+  },
+  {
+    name: "Marathon",
+    description: "Maps with more than five minutes of drain time.",
+  },
+  {
+    name: "Short",
+    description: "Maps with a short duration, offering a quick challenge.",
+  },
 ] as const satisfies readonly BountyTag[];

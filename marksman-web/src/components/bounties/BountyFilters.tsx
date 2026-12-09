@@ -1,13 +1,15 @@
+import { getBountyTagColor } from "@/lib/bounty-tag-colors";
 import Checkbox from "@/components/ui/Checkbox";
 import { aes_font } from "@/lib/fonts";
 import { useAuth } from "../auth/AuthProvider";
 import BountyTierBadge from "./BountyTierBadge";
-import type { BountyTier } from "@marksman/contracts";
+import { predefinedBountyTags, type BountyTier } from "@marksman/contracts";
 import {
   tierOptions,
   modOptions,
   type AdditionalBountyFilters,
   type BountyGoal,
+  type BountyTagFilter,
   type BountyModFilter,
 } from "@/lib/bounty-filters";
 import ModIcon from "../osu/ModIcon";
@@ -94,6 +96,7 @@ export default function BountyFilters(props: {
   onToggleTier: (tier: BountyTier) => void;
   onToggleGoal: (goal: BountyGoal) => void;
   onToggleMod: (mod: BountyModFilter) => void;
+  onToggleTag: (tag: BountyTagFilter) => void;
 }) {
   const { user } = useAuth();
   const isLogged = user?.identity !== undefined;
@@ -300,6 +303,31 @@ export default function BountyFilters(props: {
                   >
                     <ModIcon mod={mod} size="md" />
                   </IconFilterButton>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset className="min-w-0 lg:col-span-3">
+              <legend className="mb-2 text-foreground-muted font-bold">
+                Tags
+              </legend>
+              <p className="mb-2 text-xs text-foreground-muted">Must include all selected tags.</p>
+              <div className="flex flex-wrap gap-2">
+                {predefinedBountyTags.map((tag) => (
+                  <button
+                    key={tag.name}
+                    type="button"
+                    title={tag.description}
+                    aria-pressed={props.selectedFilters.tags.has(tag.name)}
+                    onClick={() => props.onToggleTag(tag.name)}
+                    style={{
+                      color: getBountyTagColor(tag.name),
+                      borderColor: getBountyTagColor(tag.name),
+                      backgroundColor: `color-mix(in srgb, ${getBountyTagColor(tag.name)} 20%, black)`,
+                    }}
+                    className="cursor-pointer rounded-full border px-3 py-1 text-xs font-bold opacity-50 aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {tag.name}
+                  </button>
                 ))}
               </div>
             </fieldset>

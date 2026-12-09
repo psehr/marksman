@@ -9,6 +9,7 @@ export function listResponse(rows: ExtendedBounty[], url: string, viewerOsuId?: 
     if (query.relationship === "bookmarked" && !bookmarkedIds.includes(row.id)) return false;
     if (query.tiers.length && !query.tiers.includes(getBountyTier(row.rewardBp))) return false;
     if (query.goals.length && !query.goals.includes(row.goal.type)) return false;
+    if (!query.tags.every(name => row.tags.some(tag => tag.name.toLowerCase() === name.toLowerCase()))) return false;
     const requirement = row.goal.modRequirement;
     if (query.mods.includes("NM")) {
       if (requirement.allowOtherMods || requirement.required.length) return false;

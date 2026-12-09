@@ -1,4 +1,4 @@
-import type { BountyTier, ExtendedBounty } from "@marksman/contracts";
+import { predefinedBountyTags, type BountyTier, type ExtendedBounty, type BountySearchQuery } from "@marksman/contracts";
 
 export const tierOptions: readonly BountyTier[] = [
   "Easy",
@@ -26,7 +26,11 @@ export const modOptions: readonly BountyModFilter[] = [
   "NM",
 ];
 
+export type BountyTagFilter = BountySearchQuery["tags"][number];
+export const tagOptions: readonly BountyTagFilter[] = predefinedBountyTags.map((tag) => tag.name);
+
 export type AdditionalBountyFilters = {
+  tags: ReadonlySet<BountyTagFilter>;
   tiers: ReadonlySet<BountyTier>;
   goals: ReadonlySet<BountyGoal>;
   mods: ReadonlySet<BountyModFilter>;

@@ -118,6 +118,14 @@ export async function listBounties(
       ? and(eq(allowOtherMods, false), sql`${requiredMods} = '[]'::jsonb`)
       : sql`${requiredMods} @> ${JSON.stringify(query.mods)}::jsonb`;
 
+  // Match every selected name, independently of stored descriptions and casing.
+  const tagsFilter = query.tags.length
+    ? and(...query.tags.map((name) => sql`exists (
+        select 1 from jsonb_array_elements(${bounties.tags}) as tag
+        where lower(tag->>'name') = lower(${name})
+      )`))
+    : undefined;
+
   const escapedSearch = query.search.replace(/[\\%_]/g, "\\$&");
   const searchPattern = `%${escapedSearch}%`;
   const searchFilter =
@@ -189,6 +197,7 @@ export async function listBounties(
     goalFilter,
     tierFilter,
     modsFilter,
+    tagsFilter,
     creatorFilter,
     winnerFilter,
   );
