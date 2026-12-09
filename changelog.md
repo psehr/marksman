@@ -11,8 +11,12 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Features
 
-- feat: add bounty tag picker and detail display.
+- 3d214da — feat: add bounty tag picker and detail display.
 - 4ecb709 — feat: add bounty tag contracts and persistence.
+
+### Refactoring
+
+- refactor: extract bounty tags component.
 
 ## Alpha - Update 5 — 2026-12-06
 
