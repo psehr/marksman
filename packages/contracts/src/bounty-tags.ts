@@ -9,6 +9,11 @@ export const MAX_BOUNTY_TAGS = 8;
 
 export const bountyTagListSchema = z.array(bountyTagSchema).max(MAX_BOUNTY_TAGS);
 
+export const uniqueBountyTagListSchema = bountyTagListSchema.refine(
+  (tags) => new Set(tags.map((tag) => tag.name.toLowerCase())).size === tags.length,
+  { message: "Tag names must be unique (case-insensitive)." },
+);
+
 export type BountyTag = z.infer<typeof bountyTagSchema>;
 export type BountyTagList = z.infer<typeof bountyTagListSchema>;
 

@@ -6,7 +6,7 @@ import {
   bountyCompletionRequestSchema,
   bountyContributionRequestSchema,
   bountySearchQuerySchema,
-  bountyTagListSchema,
+  uniqueBountyTagListSchema,
   createBountySchema,
 } from "@marksman/contracts";
 import { osuIdParamSchema, uuidSchema } from "../models/common";
@@ -671,7 +671,7 @@ bountiesRouter.patch(
     }
 
     const parsedBody = z
-      .object({ tags: bountyTagListSchema })
+      .object({ tags: uniqueBountyTagListSchema })
       .safeParse(req.body);
     if (!parsedBody.success) {
       return res.status(400).json({

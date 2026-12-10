@@ -7,6 +7,7 @@ import { after, before, beforeEach, mock, test } from "node:test";
 import { bounties, bountyBookmarks, bountyBeatmaps, sessions, users } from "../src/db/schema";
 import { createTestDatabase } from "./fixtures/test-database";
 import { qualifyingBounty } from "./fixtures/completion";
+import { bountyTagListSchema } from "@marksman/contracts";
 
 // Configure the isolated database before importing the application/pool.
 Object.assign(process.env, {
@@ -137,4 +138,45 @@ test("missing bounties, malformed IDs and invalid tag bodies are rejected", asyn
   for (const tags of [null, "TAG4", [{ name: " ", description: null }], [{ name: "x".repeat(31), description: null }], Array(9).fill({ name: "TAG4", description: null })]) {
     assert.equal((await edit(row.id, tags, cookie)).status, 400);
   }
+});
+
+test("creation and editing reject duplicate tag names without changing stored data", async () => {
+  const cookie = await cookieFor(creator.id);
+  const row = await seed({ tags: [{ name: "Original", description: null }] });
+  for (const [first, second] of [
+    ["Streams", "Streams"],
+    ["Streams", "sTrEaMs"],
+    [" Streams ", "streams"],
+    [" My custom tag ", "my CUSTOM tag "],
+  ]) {
+    const tags = [
+      { name: first, description: "First description" },
+      { name: second, description: null },
+    ];
+    const edited = await edit(row.id, tags, cookie);
+    assert.equal(edited.status, 400);
+    assert.equal((await edited.json()).code, "MALFORMED_BODY");
+    const created = await httpFetch(`${baseUrl}/bounties`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Origin: "http://localhost:3000", cookie },
+      body: JSON.stringify({ rewardBp: 30, goal: qualifyingBounty().goal, tags }),
+      signal: AbortSignal.timeout(5000),
+    });
+    assert.equal(created.status, 400);
+    const body = await created.json();
+    assert.equal(body.code, "INVALID_CREATE_BOUNTY_INPUT");
+    assert.ok(body.details.some((issue: { message: string }) => issue.message.includes("unique")));
+  }
+  assert.deepEqual(await db.select().from(bounties), [row]);
+});
+
+test("distinct tag names remain valid and legacy duplicate lists remain readable", async () => {
+  const row = await seed();
+  const tags = [{ name: " Streams ", description: null }, { name: " Custom ", description: null }];
+  assert.equal((await edit(row.id, tags, await cookieFor(creator.id))).status, 204);
+  const [updated] = await db.select().from(bounties).where(eq(bounties.id, row.id));
+  assert.deepEqual(updated.tags, [{ name: "Streams", description: null }, { name: "Custom", description: null }]);
+  assert.equal(bountyTagListSchema.safeParse([
+    { name: "Streams", description: null }, { name: "streams", description: null },
+  ]).success, true);
 });

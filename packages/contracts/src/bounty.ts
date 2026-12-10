@@ -4,7 +4,7 @@ import { bountyBeatmapMetadataSchema } from "./beatmap";
 import { userIdentitySchema } from "./user";
 import { osuGradeSchema, scoreResponseSchema } from "./score";
 import { bountyTierSchema } from "./bounty-tiers";
-import { bountyTagListSchema, predefinedBountyTags } from "./bounty-tags";
+import { bountyTagListSchema, uniqueBountyTagListSchema, predefinedBountyTags } from "./bounty-tags";
 
 export const MAX_BOUNTY_REWARD_BP = 1_000_000;
 
@@ -84,6 +84,7 @@ export const createBountySchema = bountySchema
   })
   .extend({
     rewardBp: z.number().int().positive().max(MAX_BOUNTY_REWARD_BP),
+    tags: uniqueBountyTagListSchema.default([]),
   });
 
 export const bountyEngagementSchema = z.object({
