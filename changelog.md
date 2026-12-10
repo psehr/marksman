@@ -11,13 +11,14 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Features
 
+- feat: add Wide Aim, Cross-screen, Linear Aim, Fast Bursts, Accel/Decel and Iconic bounty tags with descriptions.
 - 4e4289c — feat: add creator tag editing with immediate saves and all-selected-tag board filters; expand predefined tags and refine their detail layout and colors.
 - 3d214da — feat: add bounty tag picker and detail display.
 - 4ecb709 — feat: add bounty tag contracts and persistence.
 
 ### Fixes
 
-- fix: prioritize exact tag search matches so Enter selects the intended tag.
+- 0505eb0 — fix: prioritize exact tag search matches so Enter selects the intended tag.
 
 ### Styles
 

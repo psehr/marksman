@@ -168,6 +168,34 @@ export const predefinedBountyTags = ([
     name: "Short",
     description: "Maps with a short duration, offering a quick challenge.",
   },
+  {
+    name: "Wide Aim",
+    description: "Patterns, usually jumps, with heavy use of wide-angle movement.",
+  },
+  {
+    name: "Cross-screen",
+    description:
+      "Patterns requiring large cursor movements between opposite sides of the playfield.",
+  },
+  {
+    name: "Linear Aim",
+    description:
+      "Patterns, usually jumps, requiring continuous movement in a straight or nearly straight line.",
+  },
+  {
+    name: "Fast Bursts",
+    description:
+      "Bursts that are fast relative to the rest of the map, typically using 1/6 or 1/8 rhythms.",
+  },
+  {
+    name: "Accel/Decel",
+    description: "Streams with gradual increases or decreases in spacing.",
+  },
+  {
+    name: "Iconic",
+    description:
+      "Maps widely recognized in the osu! community for their memorable gameplay, notable scores, or historical significance.",
+  },
 ] as const satisfies readonly BountyTag[]).slice().sort((a, b) =>
   a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
 );

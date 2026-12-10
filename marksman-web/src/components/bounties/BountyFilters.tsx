@@ -316,7 +316,7 @@ export default function BountyFilters(props: {
                   <button
                     key={tag.name}
                     type="button"
-                    title={tag.description}
+                    title={tag.description ?? undefined}
                     aria-pressed={props.selectedFilters.tags.has(tag.name)}
                     onClick={() => props.onToggleTag(tag.name)}
                     style={{

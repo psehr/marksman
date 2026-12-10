@@ -133,7 +133,7 @@ export default function BountyTagPicker({
             <button
               key={tag.name}
               type="button"
-              title={tag.description}
+              title={tag.description ?? undefined}
               style={{
                 backgroundColor: `color-mix(in srgb, ${getBountyTagColor(tag.name)} 20%, black)`,
                 color: getBountyTagColor(tag.name),
