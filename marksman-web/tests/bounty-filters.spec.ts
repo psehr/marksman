@@ -160,6 +160,10 @@ test("tag filters require all selections, reset page, and follow browser history
   await page.goto("/bounties?page=2");
   await page.getByText("Show additional filters", { exact: true }).click();
   const tags = group(page, "User tags");
+  await expect(tags.getByRole("button")).toHaveCount(40);
+  for (const name of ["Wide Aim", "Cross-screen", "Linear Aim", "Fast Bursts", "Accel/Decel", "Iconic"]) {
+    await expect(tags.getByRole("button", { name, exact: true })).toBeVisible();
+  }
   const streams = tags.getByRole("button", { name: "Streams", exact: true });
   const marathon = tags.getByRole("button", { name: "Marathon", exact: true });
   await streams.click();

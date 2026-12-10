@@ -145,3 +145,22 @@ test('exact tag search matches appear first and Enter selects the exact match', 
   await expect(panel.getByRole('button', { name: 'Add tag (1/8)', exact: true })).toBeEnabled();
   expect(state.bounty.tags.map(tag => tag.name)).toEqual(['Streams']);
 });
+
+test('detail tag limit unlocks after removal and reaches zero after clearing', async ({ page }) => {
+  const state = await setupDetail(page, true);
+  const names = ['Wide Aim', 'Cross-screen', 'Linear Aim', 'Fast Bursts', 'Accel/Decel', 'Iconic', 'Streams', 'Custom'];
+  state.bounty.tags = names.map(name => ({ name, description: null }));
+  await page.route(`**/bounties/${bounty.id}/tags`, async route => {
+    state.bounty.tags = route.request().postDataJSON().tags;
+    await route.fulfill({ status: 204 });
+  });
+  await page.goto(`/bounties/${bounty.id}`);
+  const panel = page.getByRole('region', { name: 'User tags' });
+  await panel.getByRole('checkbox', { name: 'Edit tags' }).check();
+  await expect(panel.getByRole('button', { name: 'Add tag (8/8)', exact: true })).toBeDisabled();
+  for (const [index, name] of names.entries()) {
+    await panel.getByRole('button', { name: `Remove ${name}`, exact: true }).click();
+    await expect(panel.getByRole('button', { name: `Add tag (${7 - index}/8)`, exact: true })).toBeEnabled();
+  }
+  expect(state.bounty.tags).toEqual([]);
+});

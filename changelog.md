@@ -27,7 +27,11 @@ are marked until deployment is confirmed. Deployment names increment as
 - 7332b2f — style: rename tag sections to User tags across bounty details, filters and creation.
 - 3bc45e2 — style: show selected tag count on picker button and simplify the creation tag section.
 - a0ac1f3 — style: clarify predefined-tag actions, place empty search feedback above custom tag creation, and match tag remove buttons.
-- style: align detail tag badges and remove buttons with the creation tool.
+- 593a334 — style: align detail tag badges and remove buttons with the creation tool.
+
+### Tests
+
+- test: cover bounty tag creation on desktop and mobile, expanded filter choices and tag limits.
 
 ### Refactoring
 
