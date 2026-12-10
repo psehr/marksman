@@ -2,14 +2,15 @@
 
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useBeatmapMetadata } from "@/hooks/useBeatmapMetadata";
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
+import { useCreationDraft } from "@/hooks/useCreationDraft";
+import LoadingStatus from "@/components/ui/LoadingStatus";
 import LoginStep from "./LoginStep";
 import BeatmapStep from "./BeatmapStep";
 import BeatmapSearch from "./BeatmapSearch";
 import GoalStep from "./GoalStep";
 import ModsStep from "./ModsStep";
 import {
-  BountyTagList,
   ExtendedBounty,
   createBountySchema,
   modSettingsSchema,
@@ -17,11 +18,9 @@ import {
 } from "@marksman/contracts";
 import type {
   BeatmapStepProps,
-  BountyType,
   GoalStepProps,
   ModsStepProps,
   RewardStepProps,
-  ModRequirement,
 } from "./creation-tool.types";
 import {
   beatmapIdFromInput,
@@ -52,7 +51,23 @@ export default function BountyCreationTool() {
     refreshUser,
   };
 
-  const [beatmapInput, setBeatmapInput] = useState<string>("");
+  const { draft, field, clearDraft, ready } = useCreationDraft(user?.identity.id);
+  const {
+    beatmapInput, selectedBountyType, selectedMinimumGrade,
+    selectedMinimumComboPercentage, requireMinimumGrade, requireMinimumAccuracy,
+    selectedMinimumAccuracy, customizeStableComboThreshold, modSettings, tags, reward,
+  } = draft;
+  const setBeatmapInput = field("beatmapInput");
+  const setSelectedBountyType = field("selectedBountyType");
+  const setSelectedMinimumGrade = field("selectedMinimumGrade");
+  const setSelectedMinimumComboPercentage = field("selectedMinimumComboPercentage");
+  const setRequireMinimumGrade = field("requireMinimumGrade");
+  const setRequireMinimumAccuracy = field("requireMinimumAccuracy");
+  const setSelectedMinimumAccuracy = field("selectedMinimumAccuracy");
+  const setCustomizeStableComboThreshold = field("customizeStableComboThreshold");
+  const setModSettings = field("modSettings");
+  const setTags = field("tags");
+  const setReward = field("reward");
   const beatmapId = beatmapIdFromInput(beatmapInput);
 
   const {
@@ -80,21 +95,6 @@ export default function BountyCreationTool() {
     beatmapValidity,
   };
 
-  const [selectedBountyType, setSelectedBountyType] =
-    useState<BountyType>("full_combo");
-
-  const [selectedMinimumGrade, setSelectedMinimumGrade] =
-    useState<GoalStepProps["selectedMinimumGrade"]>("A");
-
-  const [selectedMinimumComboPercentage, setSelectedMinimumComboPercentage] =
-    useState(99);
-  const [requireMinimumGrade, setRequireMinimumGrade] = useState(false);
-  const [requireMinimumAccuracy, setRequireMinimumAccuracy] = useState(false);
-  const [selectedMinimumAccuracy, setSelectedMinimumAccuracy] = useState(95);
-
-  const [customizeStableComboThreshold, setCustomizeStableComboThreshold] =
-    useState(false);
-
   const goalStepProps: GoalStepProps = {
     selectedBountyType,
     selectedMinimumComboPercentage,
@@ -120,12 +120,6 @@ export default function BountyCreationTool() {
     customizeStableComboThreshold,
     setCustomizeStableComboThreshold,
   };
-
-  const [modSettings, setModSettings] = useState<ModRequirement>({
-    required: [],
-    forbidden: [],
-    allowOtherMods: false,
-  });
 
   const modValidation = modSettingsSchema.safeParse(modSettings);
 
@@ -170,9 +164,6 @@ export default function BountyCreationTool() {
       : modValidation.error.issues.map((issue) => issue.message),
   };
 
-  const [tags, setTags] = useState<BountyTagList>([]);
-
-  const [reward, setReward] = useState(100);
   const balance = user?.stats.bpBalance ?? null;
   const rewardValidity = evaluateRewardValidity(balance, reward);
   const validationErrors =
@@ -218,7 +209,9 @@ export default function BountyCreationTool() {
     };
   }
 
-  const creation = useBountyCreation(refreshUser, refreshBalance);
+  const creation = useBountyCreation(refreshUser, refreshBalance, {
+    error: draft.error, setError: field("error"), onCreated: clearDraft,
+  });
   const finalInput = createBountySchema.safeParse({
     rewardBp: reward,
     goal: previewCardContent?.goal,
@@ -266,6 +259,8 @@ export default function BountyCreationTool() {
       </section>
     );
   }
+
+  if (!ready) return <LoadingStatus>Loading draft…</LoadingStatus>;
 
   function renderSection(title: string, content: ReactNode, className = "") {
     return (

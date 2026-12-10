@@ -9,12 +9,13 @@ import type { CreateBountyInput } from "@marksman/contracts";
 export function useBountyCreation(
   refreshUser: () => Promise<void>,
   refreshBalance: () => Promise<void>,
+  draft: { error: string | null; setError: (error: string | null) => void; onCreated: () => void },
 ) {
   const router = useRouter();
   const busy = useRef(false);
   const created = useRef(false);
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { error, setError, onCreated } = draft;
 
   async function submit(input: CreateBountyInput) {
     if (busy.current || created.current) return;
@@ -24,6 +25,7 @@ export function useBountyCreation(
     try {
       const bounty = await createBounty(input);
       created.current = true;
+      onCreated();
       await refreshUser();
       router.push(`/bounties/${bounty.id}`);
     } catch (error) {
