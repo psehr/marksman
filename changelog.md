@@ -15,12 +15,16 @@ are marked until deployment is confirmed. Deployment names increment as
 - 3d214da — feat: add bounty tag picker and detail display.
 - 4ecb709 — feat: add bounty tag contracts and persistence.
 
+### Fixes
+
+- fix: prioritize exact tag search matches so Enter selects the intended tag.
+
 ### Styles
 
 - cdc1f57 — style: sort tags alphabetically and refine goal and accuracy badges.
 - 7332b2f — style: rename tag sections to User tags across bounty details, filters and creation.
 - 3bc45e2 — style: show selected tag count on picker button and simplify the creation tag section.
-- style: clarify predefined-tag actions, place empty search feedback above custom tag creation, and match tag remove buttons.
+- a0ac1f3 — style: clarify predefined-tag actions, place empty search feedback above custom tag creation, and match tag remove buttons.
 
 ### Refactoring
 

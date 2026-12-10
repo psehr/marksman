@@ -123,3 +123,25 @@ test('tag edits autosave, lock while pending, preserve failed removals and survi
   await expect(panel.getByText('Hybrid', { exact: true })).toHaveCount(0);
   expect(requests).toBe(3);
 });
+
+test('exact tag search matches appear first and Enter selects the exact match', async ({ page }) => {
+  const state = await setupDetail(page, true);
+  await page.route(`**/bounties/${bounty.id}/tags`, async route => {
+    state.bounty.tags = route.request().postDataJSON().tags;
+    await route.fulfill({ status: 204 });
+  });
+  await page.goto(`/bounties/${bounty.id}`);
+  const panel = page.getByRole('region', { name: 'User tags' });
+  await panel.getByRole('checkbox', { name: 'Edit tags' }).check();
+  await panel.getByRole('button', { name: 'Add tag (0/8)', exact: true }).click();
+  const picker = page.getByRole('group', { name: 'Predefined tags' });
+  const search = picker.getByRole('searchbox', { name: 'Search tags' });
+  await search.fill('  sTrEaMs  ');
+  await expect(picker.getByRole('button')).toHaveText([
+    'Streams', 'Cutstreams', 'Deathstreams', 'Spaced Streams', '+ Add tag: Streams',
+  ]);
+  await search.press('Enter');
+  await expect(panel.getByRole('button', { name: 'Remove Streams', exact: true })).toBeVisible();
+  await expect(panel.getByRole('button', { name: 'Add tag (1/8)', exact: true })).toBeEnabled();
+  expect(state.bounty.tags.map(tag => tag.name)).toEqual(['Streams']);
+});

@@ -41,9 +41,13 @@ export default function BountyTagPicker({
   const addButton = useRef<HTMLButtonElement>(null);
   const picker = useRef<HTMLDivElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
-  const filteredTags = predefinedBountyTags.filter((tag) =>
-    tag.name.toLowerCase().includes(search.trim().toLowerCase()),
-  );
+  const normalizedSearch = search.trim().toLowerCase();
+  const filteredTags = predefinedBountyTags
+    .filter((tag) => tag.name.toLowerCase().includes(normalizedSearch))
+    .sort((a, b) =>
+      Number(b.name.toLowerCase() === normalizedSearch) -
+      Number(a.name.toLowerCase() === normalizedSearch),
+    );
   const customName = search.trim();
   const matchingPredefinedTag = predefinedBountyTags.find(
     ({ name }) => name.toLowerCase() === customName.toLowerCase(),
