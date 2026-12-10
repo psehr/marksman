@@ -45,10 +45,10 @@ export default function TagsStep({
               <button
                 type="button"
                 aria-label={`Remove ${tag.name}`}
-                className="font-bold cursor-pointer rounded px-2 focus-visible:outline-2 focus-visible:outline-accent"
+                className="shrink-0 cursor-pointer rounded px-1 text-sm font-bold text-foreground-muted hover:text-danger focus-visible:outline-2 focus-visible:outline-accent"
                 onClick={() => removeTag(tag.name, tags, setTags)}
               >
-                x
+                ×
               </button>
             </div>
           ))}

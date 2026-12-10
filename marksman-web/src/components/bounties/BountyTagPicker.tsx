@@ -45,9 +45,10 @@ export default function BountyTagPicker({
     tag.name.toLowerCase().includes(search.trim().toLowerCase()),
   );
   const customName = search.trim();
-  const customTag = predefinedBountyTags.find(
+  const matchingPredefinedTag = predefinedBountyTags.find(
     ({ name }) => name.toLowerCase() === customName.toLowerCase(),
-  ) ?? { name: customName, description: null };
+  );
+  const customTag = matchingPredefinedTag ?? { name: customName, description: null };
   const canAddCustom =
     !disabled &&
     tags.length < MAX_BOUNTY_TAGS &&
@@ -149,13 +150,18 @@ export default function BountyTagPicker({
               {tag.name}
             </button>
           ))}
+          {filteredTags.length === 0 && (
+            <p className="col-span-full text-sm text-foreground-muted">No matching tags.</p>
+          )}
           <button
             type="button"
             disabled={!canAddCustom}
             onClick={addCustomTag}
             className="col-span-full min-w-0 rounded border border-dashed border-border bg-card px-2 py-2 text-center text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {customName
+            {matchingPredefinedTag
+              ? `+ Add tag: ${matchingPredefinedTag.name}`
+              : customName
               ? `+ Add custom tag: ${customName}`
               : "+ Add custom tag (type a name above)"}
           </button>
@@ -164,9 +170,6 @@ export default function BountyTagPicker({
           <p role="alert" className="mt-2 text-sm text-danger">
             Tag names must be 30 characters or fewer.
           </p>
-        )}
-        {filteredTags.length === 0 && (
-          <p className="text-sm text-foreground-muted">No matching tags.</p>
         )}
       </div>
     </div>
