@@ -28,13 +28,13 @@ export default function BountyTags({
 
   return (
     <section
-      aria-label="Bounty tags"
+      aria-label="User tags"
       className="flex min-w-0 flex-col rounded shadow-lg shadow-black/30 bg-surface px-3 py-3 text-left"
     >
       <h2
         className={`${base_font.className} mb-3 border-b border-border/50 pb-2 text-xs font-semibold text-foreground-muted`}
       >
-        Tags
+        User tags
       </h2>
       <ul className="flex min-w-0 flex-wrap gap-2">
         {[...visibleTags].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" })).map((tag) => (

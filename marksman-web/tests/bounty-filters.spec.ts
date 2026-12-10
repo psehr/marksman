@@ -159,7 +159,7 @@ test("tag filters require all selections, reset page, and follow browser history
   await setup(page);
   await page.goto("/bounties?page=2");
   await page.getByText("Show additional filters", { exact: true }).click();
-  const tags = group(page, "Tags");
+  const tags = group(page, "User tags");
   const streams = tags.getByRole("button", { name: "Streams", exact: true });
   const marathon = tags.getByRole("button", { name: "Marathon", exact: true });
   await streams.click();

@@ -345,7 +345,7 @@ export default function BountyCreationTool() {
         "lg:col-start-1 lg:row-start-3",
       )}
       {renderSection(
-        "Tags (optional)",
+        "User tags (optional)",
         <TagsStep tags={tags} setTags={setTags} />,
         "lg:col-span-2 lg:row-start-4",
       )}

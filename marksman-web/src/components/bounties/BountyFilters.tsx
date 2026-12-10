@@ -308,7 +308,7 @@ export default function BountyFilters(props: {
             </fieldset>
             <fieldset className="min-w-0 lg:col-span-3">
               <legend className="mb-2 text-foreground-muted font-bold">
-                Tags
+                User tags
               </legend>
               <p className="mb-2 text-xs text-foreground-muted">Must include all selected tags.</p>
               <div className="flex flex-wrap gap-2">

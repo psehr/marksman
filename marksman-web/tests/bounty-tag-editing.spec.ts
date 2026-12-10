@@ -98,7 +98,7 @@ test('tag edits autosave, lock while pending, preserve failed removals and survi
     return route.fulfill({ status: 204 });
   });
   await page.goto(`/bounties/${bounty.id}`);
-  const panel = page.getByRole('region', { name: 'Bounty tags' });
+  const panel = page.getByRole('region', { name: 'User tags' });
   const checkbox = panel.getByRole('checkbox', { name: 'Edit tags' });
   await checkbox.check();
   await panel.getByRole('button', { name: 'Add tag', exact: true }).click();
