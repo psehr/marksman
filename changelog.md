@@ -18,7 +18,8 @@ are marked until deployment is confirmed. Deployment names increment as
 ### Styles
 
 - cdc1f57 — style: sort tags alphabetically and refine goal and accuracy badges.
-- style: rename tag sections to User tags across bounty details, filters and creation.
+- 7332b2f — style: rename tag sections to User tags across bounty details, filters and creation.
+- style: show selected tag count on picker button and simplify the creation tag section.
 
 ### Refactoring
 

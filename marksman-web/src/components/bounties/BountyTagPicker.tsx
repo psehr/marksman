@@ -81,7 +81,7 @@ export default function BountyTagPicker({
       >
         <div className="flex items-center gap-2 text-foreground-muted">
           <ActionIcon action="create" />
-          <span>Add tag</span>
+          <span>Add tag ({tags.length}/{MAX_BOUNTY_TAGS})</span>
         </div>
       </Button>
       <div

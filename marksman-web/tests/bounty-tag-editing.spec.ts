@@ -101,7 +101,7 @@ test('tag edits autosave, lock while pending, preserve failed removals and survi
   const panel = page.getByRole('region', { name: 'User tags' });
   const checkbox = panel.getByRole('checkbox', { name: 'Edit tags' });
   await checkbox.check();
-  await panel.getByRole('button', { name: 'Add tag', exact: true }).click();
+  await panel.getByRole('button', { name: 'Add tag (1/8)', exact: true }).click();
   await page.getByRole('group', { name: 'Predefined tags' }).getByRole('button', { name: 'TAG4', exact: true }).click();
   try {
     await expect(checkbox).toBeDisabled();
@@ -109,12 +109,15 @@ test('tag edits autosave, lock while pending, preserve failed removals and survi
     expect(requests).toBe(1);
   } finally { release(); }
   await expect(panel.getByRole('button', { name: 'Remove TAG4' })).toBeEnabled();
+  await expect(panel.getByRole('button', { name: 'Add tag (2/8)', exact: true })).toBeEnabled();
   await panel.getByRole('button', { name: 'Remove Hybrid' }).click();
   await expect(panel.getByRole('alert')).toHaveText('Edit rejected');
   await expect(panel.getByRole('button', { name: 'Remove Hybrid' })).toBeVisible();
+  await expect(panel.getByRole('button', { name: 'Add tag (2/8)', exact: true })).toBeEnabled();
   await panel.getByRole('button', { name: 'Remove Hybrid' }).click();
   await expect(panel.getByRole('button', { name: 'Remove Hybrid' })).toHaveCount(0);
   await expect(checkbox).toBeEnabled();
+  await expect(panel.getByRole('button', { name: 'Add tag (1/8)', exact: true })).toBeEnabled();
   await checkbox.uncheck();
   await expect(panel.getByText('TAG4', { exact: true })).toBeVisible();
   await expect(panel.getByText('Hybrid', { exact: true })).toHaveCount(0);
