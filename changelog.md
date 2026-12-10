@@ -18,7 +18,7 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Fixes
 
-- fix: reject duplicate bounty tag names after trimming and ignoring case during creation and editing.
+- c4823cb — fix: reject duplicate bounty tag names after trimming and ignoring case during creation and editing.
 - 0505eb0 — fix: prioritize exact tag search matches so Enter selects the intended tag.
 
 ### Styles
@@ -27,6 +27,7 @@ are marked until deployment is confirmed. Deployment names increment as
 - 7332b2f — style: rename tag sections to User tags across bounty details, filters and creation.
 - 3bc45e2 — style: show selected tag count on picker button and simplify the creation tag section.
 - a0ac1f3 — style: clarify predefined-tag actions, place empty search feedback above custom tag creation, and match tag remove buttons.
+- style: align detail tag badges and remove buttons with the creation tool.
 
 ### Refactoring
 

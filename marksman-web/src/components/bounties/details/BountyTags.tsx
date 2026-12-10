@@ -40,9 +40,9 @@ export default function BountyTags({
         {[...visibleTags].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" })).map((tag) => (
           <li
             key={tag.name}
-            className="flex min-w-0 max-w-full items-center gap-1"
+            className="flex min-w-0 max-w-full items-center"
           >
-            <div className="min-w-0 flex-1">
+            <div className="flex min-w-0 flex-1">
               <BadgeLabel
                 text={tag.name}
                 label={tag.description ?? ""}
