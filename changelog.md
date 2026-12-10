@@ -18,6 +18,7 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Fixes
 
+- fix: preserve the creation draft after insufficient funds and handle balance refresh failures with retry feedback.
 - c4823cb — fix: reject duplicate bounty tag names after trimming and ignoring case during creation and editing.
 - 0505eb0 — fix: prioritize exact tag search matches so Enter selects the intended tag.
 
@@ -31,7 +32,7 @@ are marked until deployment is confirmed. Deployment names increment as
 
 ### Tests
 
-- test: cover bounty tag creation on desktop and mobile, expanded filter choices and tag limits.
+- caabd2e — test: cover bounty tag creation on desktop and mobile, expanded filter choices and tag limits.
 
 ### Refactoring
 

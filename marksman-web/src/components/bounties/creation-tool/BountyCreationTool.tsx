@@ -42,6 +42,7 @@ export default function BountyCreationTool() {
     loading: accountLoading,
     error: accountError,
     refreshUser,
+    refreshBalance,
   } = useAuth();
 
   const loginProps = {
@@ -217,7 +218,7 @@ export default function BountyCreationTool() {
     };
   }
 
-  const creation = useBountyCreation(refreshUser);
+  const creation = useBountyCreation(refreshUser, refreshBalance);
   const finalInput = createBountySchema.safeParse({
     rewardBp: reward,
     goal: previewCardContent?.goal,
