@@ -22,11 +22,14 @@ export function useBountyDetails(bountyId: string) {
     const revision = ++detailsRevision.current;
     const engagement = ++engagementRevision.current;
     const updated = await getBounty(bountyId);
-    if (generation.current !== current || detailsRevision.current !== revision) return;
+    if (generation.current !== current || detailsRevision.current !== revision)
+      return;
     detailsRevision.current++;
-    setBounty((previous) => engagementRevision.current !== engagement && previous
-      ? { ...updated, engagement: previous.engagement }
-      : updated);
+    setBounty((previous) =>
+      engagementRevision.current !== engagement && previous
+        ? { ...updated, engagement: previous.engagement }
+        : updated,
+    );
   };
   const refreshEngagement = async () => {
     const current = generation.current;
@@ -42,14 +45,43 @@ export function useBountyDetails(bountyId: string) {
       previous ? { ...previous, engagement: updated.engagement } : previous,
     );
   };
-  const { user } = useAuth();
-  useEffect(() => subscribeBountyActions((event) => {
-    if (event.type === "hunt-invalidated") return;
-    const id = event.type === "hunt" ? event.hunt.bountyId : event.bountyId;
-    if (event.userId === user?.identity.id && id === bountyId) {
-      void refreshEngagement().catch(() => {});
+  const { user, refreshBalance } = useAuth();
+
+  const balanceRefreshes = useRef(new Set<string>());
+
+  useEffect(() => {
+    if (
+      !user ||
+      !bounty ||
+      bounty.id !== bountyId ||
+      bounty.status !== "completed" ||
+      bounty.completedByOsuUserId !== user.identity.osuUserId
+    ) {
+      return;
     }
-  }), [bountyId, user?.identity.id]);
+
+    const key = `${bounty.id}:${user.identity.id}`;
+
+    if (balanceRefreshes.current.has(key)) return;
+
+    balanceRefreshes.current.add(key);
+
+    void refreshBalance().catch(() => {
+      // Keep the bounty visible if this background refresh fails.
+    });
+  }, [bounty, bountyId, user, refreshBalance]);
+
+  useEffect(
+    () =>
+      subscribeBountyActions((event) => {
+        if (event.type === "hunt-invalidated") return;
+        const id = event.type === "hunt" ? event.hunt.bountyId : event.bountyId;
+        if (event.userId === user?.identity.id && id === bountyId) {
+          void refreshEngagement().catch(() => {});
+        }
+      }),
+    [bountyId, user?.identity.id],
+  );
 
   const AUTOMATIC_POLLING_INTERVAL = 5_000;
 
@@ -66,11 +98,12 @@ export function useBountyDetails(bountyId: string) {
         const bounty = await getBounty(bountyId);
         if (ignore) return;
 
-        if (details === detailsRevision.current) setBounty((previous) =>
-          revision !== engagementRevision.current && previous
-            ? { ...bounty, engagement: previous.engagement }
-            : bounty,
-        );
+        if (details === detailsRevision.current)
+          setBounty((previous) =>
+            revision !== engagementRevision.current && previous
+              ? { ...bounty, engagement: previous.engagement }
+              : bounty,
+          );
         setQueryStatus("complete");
 
         hasLoaded = true;
@@ -101,5 +134,11 @@ export function useBountyDetails(bountyId: string) {
     };
   }, [bountyId, refresh, user?.identity.id]);
 
-  return { bounty, queryStatus, refreshBounty, refreshEngagement, refreshFunding };
+  return {
+    bounty,
+    queryStatus,
+    refreshBounty,
+    refreshEngagement,
+    refreshFunding,
+  };
 }
