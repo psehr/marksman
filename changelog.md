@@ -15,7 +15,8 @@ are marked until deployment is confirmed. Deployment names increment as
 - 4e4289c — feat: add creator tag editing with immediate saves and all-selected-tag board filters; expand predefined tags and refine their detail layout and colors.
 - 3d214da — feat: add bounty tag picker and detail display.
 - 4ecb709 — feat: add bounty tag contracts and persistence.
-- feat: add a resumable Featured Artist pool checker for five Ranked/Approved osu!standard sets, with FA-ID searches and failure reporting.
+- feat: add shared daily quest definition contracts for six quests, paired reward tiers, Spotlight identities and independent BP rewards.
+- d798582 — feat: add a resumable Featured Artist pool checker for five Ranked/Approved osu!standard sets, with FA-ID searches and failure reporting.
 - 254ba69 — feat: add a Featured Artist catalogue parser with configurable minimum track counts and JSON output.
 
 ### Fixes

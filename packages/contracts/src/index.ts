@@ -12,3 +12,4 @@ export * from "./pagination";
 export * from "./economy";
 export * from "./rankings";
 export * from "./bounty-tags";
+export * from "./quests";
