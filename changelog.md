@@ -15,12 +15,13 @@ are marked until deployment is confirmed. Deployment names increment as
 - 4e4289c — feat: add creator tag editing with immediate saves and all-selected-tag board filters; expand predefined tags and refine their detail layout and colors.
 - 3d214da — feat: add bounty tag picker and detail display.
 - 4ecb709 — feat: add bounty tag contracts and persistence.
+- feat: add a Featured Artist catalogue parser with configurable minimum track counts and JSON output.
 
 ### Fixes
 
 - 3f760bf — fix: restore creation drafts and errors after session expiry and same-account re-login; clear saved drafts after successful creation or an account change.
 - 9a2e4c2 — fix: preserve the creation draft after insufficient funds and handle balance refresh failures with retry feedback.
-- fix: refresh winner balance after bounty completion.
+- 894404e — fix: refresh winner balance after bounty completion.
 - c4823cb — fix: reject duplicate bounty tag names after trimming and ignoring case during creation and editing.
 - 0505eb0 — fix: prioritize exact tag search matches so Enter selects the intended tag.
 
